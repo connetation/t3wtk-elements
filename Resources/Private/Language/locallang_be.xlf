@@ -1196,6 +1196,12 @@
             <trans-unit id="pages.card_link.description">
                 <source>Empty = the card links to this page.</source>
             </trans-unit>
+            <trans-unit id="pages.card_link_label">
+                <source>Card link label</source>
+            </trans-unit>
+            <trans-unit id="pages.card_link_label.description">
+                <source>Button text for this card. Empty = the card link's title, then the element's link label, then "More".</source>
+            </trans-unit>
             <trans-unit id="pages.card_media">
                 <source>Card image</source>
             </trans-unit>

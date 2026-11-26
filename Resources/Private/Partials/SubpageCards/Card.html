@@ -66,8 +66,9 @@
                 <f:variable name="linkClass">btn btn-sm btn-outline-primary</f:variable>
                 <f:if condition="{settings.linkStyle}"><f:variable name="linkClass">{settings.linkStyle} btn-sm</f:variable></f:if>
                 <f:link.typolink parameter="{card.link}" class="{linkClass} conn-card-group__visit-link" additionalAttributes="{tabindex: '-1', 'aria-hidden': 'true'}">
-                    <f:if condition="{settings.linkLabel}">
-                        <f:then>{settings.linkLabel}</f:then>
+                    <f:if condition="{card.linkLabel}">
+                        <f:then>{card.linkLabel}</f:then>
+                        <f:else if="{settings.linkLabel}">{settings.linkLabel}</f:else>
                         <f:else><f:translate key="subpage_cards.more" extensionName="conn_t3wtk_elements" default="More" /></f:else>
                     </f:if>
                 </f:link.typolink>

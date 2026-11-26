@@ -15,6 +15,14 @@
                 <source>Shown on "Subpage Cards" elements. Empty = the page subtitle is used.</source>
                 <target>Wird in „Subpage Cards“-Elementen angezeigt. Leer = Untertitel der Seite wird verwendet.</target>
             </trans-unit>
+            <trans-unit id="pages.card_link_label">
+                <source>Card link label</source>
+                <target>Karten-Linktext</target>
+            </trans-unit>
+            <trans-unit id="pages.card_link_label.description">
+                <source>Button text for this card. Empty = the card link's title, then the element's link label, then "More".</source>
+                <target>Buttontext für diese Karte. Leer = Titel des Karten-Links, dann Linktext des Elements, sonst „Mehr“.</target>
+            </trans-unit>
             <trans-unit id="align.auto">
                 <source>Auto (same as title)</source>
                 <target>Automatisch (wie Titel)</target>

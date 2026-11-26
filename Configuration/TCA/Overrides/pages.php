@@ -60,6 +60,17 @@ ExtensionManagementUtility::addTCAcolumns('pages', [
             'type' => 'link',
         ],
     ],
+    'tx_conn_t3wtk_elements_card_link_label' => [
+        'exclude'     => true,
+        'label'       => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:pages.card_link_label',
+        'description' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:pages.card_link_label.description',
+        'config'      => [
+            'type' => 'input',
+            'size' => 30,
+            'max'  => 255,
+            'eval' => 'trim',
+        ],
+    ],
     'tx_conn_t3wtk_elements_card_media' => [
         'exclude'     => true,
         'label'       => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:pages.card_media',
@@ -72,10 +83,16 @@ ExtensionManagementUtility::addTCAcolumns('pages', [
     ],
 ]);
 
+// Card link + its button label side by side
+$GLOBALS['TCA']['pages']['palettes']['tx_conn_t3wtk_elements_card_link'] = [
+    'showitem' => 'tx_conn_t3wtk_elements_card_link,tx_conn_t3wtk_elements_card_link_label',
+];
+
 ExtensionManagementUtility::addToAllTCAtypes(
     'pages',
     '--div--;LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:pages.tab.card,
-        tx_conn_t3wtk_elements_card_subtitle,tx_conn_t3wtk_elements_card_teaser,tx_conn_t3wtk_elements_card_link,tx_conn_t3wtk_elements_card_media',
+        tx_conn_t3wtk_elements_card_subtitle,tx_conn_t3wtk_elements_card_teaser,
+        --palette--;;tx_conn_t3wtk_elements_card_link,tx_conn_t3wtk_elements_card_media',
     // Only the doktypes the element renders as cards
     implode(',', [
         PageRepository::DOKTYPE_DEFAULT,

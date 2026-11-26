@@ -32,6 +32,7 @@ use Connetation\T3wtkBase\Utility\FontWeightOptions;
 use TYPO3\CMS\Core\Cache\CacheTag;
 use TYPO3\CMS\Core\Context\Context;
 use TYPO3\CMS\Core\Domain\Repository\PageRepository;
+use TYPO3\CMS\Core\LinkHandling\TypoLinkCodecService;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use Connetation\T3wtkBase\Utility\ResponsiveValue;
 use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
@@ -47,6 +48,8 @@ use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
  *
  * Card data comes from the page's "Card" tab; teaser and media fall back to
  * the page's abstract/media fields, the link falls back to the page itself.
+ * Button label: page's card link label → the card link's own title →
+ * element's link label → "More".
  *
  * Pages are fetched through PageRepository::getMenu()/getMenuForPages(), so
  * enable fields, fe_group access, workspace and language overlays behave
@@ -321,12 +324,28 @@ final class SubpageCardsProcessor extends AbstractItemsProcessor
                 'subtitle'  => $subtitle !== '' ? $subtitle : trim((string)($page['subtitle'] ?? '')),
                 'teaser'    => $teaser !== '' ? $teaser : trim((string)($page['abstract'] ?? '')),
                 'link'      => $link !== '' ? $link : 't3://page?uid=' . $uid,
+                'linkLabel' => $this->resolveCardLinkLabel($page, $link),
                 'imageFile' => $cardMedia[$referenceUid][0] ?? $pageMedia[$referenceUid][0] ?? null,
                 'page'      => $page,
             ];
         }
 
         return $cards;
+    }
+
+    /**
+     * Card-level button label: the explicit label field, else the title part
+     * of the card link (t3://page?uid=5 - - "Title"), else '' so the
+     * template falls back to the element's link label / "More".
+     */
+    private function resolveCardLinkLabel(array $page, string $link): string
+    {
+        $label = trim((string)($page['tx_conn_t3wtk_elements_card_link_label'] ?? ''));
+        if ($label !== '' || $link === '') {
+            return $label;
+        }
+
+        return trim(GeneralUtility::makeInstance(TypoLinkCodecService::class)->decode($link)['title'] ?? '');
     }
 
     /**
