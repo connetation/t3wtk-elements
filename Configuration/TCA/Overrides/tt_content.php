@@ -75,7 +75,7 @@ $GLOBALS['TCA']['tt_content']['columns']['CType']['config']['itemGroups']['conn_
 $GLOBALS['TCA']['tt_content']['columns']['CType']['config']['itemGroups']['conn_interactive'] =
     'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce_group.conn_interactive';
 
-// conn_layout: the 5 Bootstrap Grid containers only — kept standalone
+// conn_layout: the 6 Bootstrap Grid containers only — kept standalone
 $GLOBALS['TCA']['tt_content']['columns']['CType']['config']['itemGroups']['conn_layout'] =
     'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce_group.conn_layout';
 
@@ -1368,6 +1368,21 @@ $GLOBALS['TCA']['tt_content']['types']['conn_feature_grid'] = [
 
 // ─── Bootstrap Grid containers (b13/container) ───────────────────
 $registry = GeneralUtility::makeInstance(Registry::class);
+
+$registry->configureContainer(
+    (new ContainerConfiguration(
+        'conn_grid_1col',
+        'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.grid_1col',
+        'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.grid_1col.description',
+        [
+            [
+                ['name' => 'Column 1', 'colPos' => 250, 'colspan' => 12],
+            ],
+        ]
+    ))
+    ->setIcon('EXT:conn_t3wtk_elements/Resources/Public/Icons/grid-1col-ce.svg')
+    ->setGroup('conn_layout')
+);
 
 $registry->configureContainer(
     (new ContainerConfiguration(

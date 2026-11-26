@@ -111,6 +111,12 @@
                 <source>Data &amp; Social Proof</source>
             </trans-unit>
             <!-- Bootstrap Grid container content elements -->
+            <trans-unit id="ce.grid_1col">
+                <source>1 Column</source>
+            </trans-unit>
+            <trans-unit id="ce.grid_1col.description">
+                <source>Single full-width column (12)</source>
+            </trans-unit>
             <trans-unit id="ce.grid_2col">
                 <source>2 Columns</source>
             </trans-unit>

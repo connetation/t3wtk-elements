@@ -96,7 +96,13 @@ $GLOBALS['TYPO3_CONF_VARS']['BE']['defaultPageTSconfig'] .=
         tt_content_defValues.CType = conn_swiper_parallax_slider
     }
      mod.wizards.newContentElement.wizardItems.conn_grid.header = LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce_group.conn_grid
-     mod.wizards.newContentElement.wizardItems.conn_grid.show = conn_grid_2col,conn_grid_3col,conn_grid_4col,conn_grid_4_8,conn_grid_8_4
+     mod.wizards.newContentElement.wizardItems.conn_grid.show = conn_grid_1col,conn_grid_2col,conn_grid_3col,conn_grid_4col,conn_grid_4_8,conn_grid_8_4
+     mod.wizards.newContentElement.wizardItems.conn_grid.elements.conn_grid_1col {
+        iconIdentifier = conn_grid_1col
+        title = LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.grid_1col
+        description = LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.grid_1col.description
+        tt_content_defValues.CType = conn_grid_1col
+    }
      mod.wizards.newContentElement.wizardItems.conn_grid.elements.conn_grid_2col {
         iconIdentifier = conn_grid_2col
         title = LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.grid_2col

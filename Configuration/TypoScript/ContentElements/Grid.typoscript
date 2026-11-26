@@ -3,6 +3,23 @@
 # Powered by b13/container
 # ─────────────────────────────────────────────
 
+# ── 1 column (col-12) ────────────────────────
+tt_content.conn_grid_1col =< lib.conn_t3wtk_elements_ce
+tt_content.conn_grid_1col {
+    templateName = Grid1Col
+    variables {
+        column1 = CONTENT
+        column1 {
+            table = tt_content
+            select {
+                orderBy = sorting
+                where = tx_container_parent={field:uid} AND colPos=250
+                where.insertData = 1
+            }
+        }
+    }
+}
+
 # ── 2 equal columns (col-md-6 / col-md-6) ────
 tt_content.conn_grid_2col =< lib.conn_t3wtk_elements_ce
 tt_content.conn_grid_2col {
