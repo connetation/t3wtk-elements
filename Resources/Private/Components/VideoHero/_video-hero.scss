@@ -98,6 +98,17 @@
         background: #000;
     }
 
+    // ── AI label ──
+    > .conn-ai__badge {
+        z-index: 4;
+    }
+
+    &--playing > .conn-ai__badge.conn-ai__badge--bottom-left,
+    &--playing > .conn-ai__badge.conn-ai__badge--bottom-right {
+        top: var(--conn-ai-offset);
+        bottom: auto;
+    }
+
     // Self-hosted click-to-play video: object-fit works directly.
     video.conn-video-hero__player {
         inset: 0;
