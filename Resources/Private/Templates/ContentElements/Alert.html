@@ -64,7 +64,7 @@
     <div class="conn-alert alert alert-{settings.style}{f:if(condition: settings.dismissible, then: ' alert-dismissible fade show')} d-flex align-items-{settings.contentAlign}" role="alert" id="conn-alert-{data.uid}" data-radius="{settings.borderRadius}" style="{customStyle}"
          data-remember-dismiss="{f:if(condition: dismissKey, then: '1', else: '0')}" data-dismiss-key="{dismissKey}">
         <f:if condition="{settings.icon} && {hasCustomImage}">
-            <f:image image="{customIconImage}" class="conn-alert__icon-image" alt="" />
+            <f:image image="{customIconImage}" class="conn-alert__icon-image" alt="{conn:aiAlt(file: customIconImage, alt: '')}" />
         </f:if>
         <f:if condition="{settings.icon} && {hasIcon} && !{hasCustomImage}">
             <i class="conn-alert__icon bi {iconClass}" style="{iconStyle}" aria-hidden="true"></i>
@@ -128,7 +128,7 @@
                         aria-controls="conn-alert-float-panel-{data.uid}"
                         aria-label="{expandLabel}">
                     <f:if condition="{hasCustomImage}">
-                        <f:then><f:image image="{customIconImage}" class="conn-alert-positioned__toggle-image" alt="" /></f:then>
+                        <f:then><f:image image="{customIconImage}" class="conn-alert-positioned__toggle-image" alt="{conn:aiAlt(file: customIconImage, alt: '')}" /></f:then>
                         <f:else><i class="bi {toggleIconClass}" aria-hidden="true"></i></f:else>
                     </f:if>
                 </button>

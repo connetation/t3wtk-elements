@@ -10,6 +10,7 @@
                 <f:variable name="slideImgAlt" value="{slide.title}" />
                 <f:if condition="{slide.imageFile.alternative}"><f:variable name="slideImgAlt" value="{slide.imageFile.alternative}" /></f:if>
                 <div class="ratio ratio-16x9 overflow-hidden rounded-top conn-card-design__media">
+                    {conn:aiLabel(file: slide.imageFile, labelledByAlt: 1)}
                     <conn:responsiveImage image="{slide.imageFile}"
                                         class="object-fit-cover w-100 h-100"
                                         alt="{slideImgAlt}"

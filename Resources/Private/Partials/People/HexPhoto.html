@@ -6,12 +6,18 @@
     <f:then>
         <f:variable name="personImgAlt" value="{person.name}" />
         <f:if condition="{person.imageFile.alternative}"><f:variable name="personImgAlt" value="{person.imageFile.alternative}" /></f:if>
-        <conn:responsiveImage image="{person.imageFile}"
-                            class="{cssClass}"
-                            alt="{personImgAlt}"
-                            title="{person.imageFile.title}"
-                            widths="{widths}"
-                            sizes="{sizes}" />
+        <f:switch expression="{aiLabel}">
+            <f:case value="wrap">
+                <conn:aiLabel file="{person.imageFile}"><f:render section="Photo" arguments="{_all}" /></conn:aiLabel>
+            </f:case>
+            <f:case value="none">
+                <f:render section="Photo" arguments="{_all}" />
+            </f:case>
+            <f:defaultCase>
+                <f:render section="Photo" arguments="{_all}" />
+                {conn:aiLabel(file: person.imageFile, labelledByAlt: 1)}
+            </f:defaultCase>
+        </f:switch>
     </f:then>
     <f:else>
         <div class="{cssClass} conn-people__photo-placeholder d-flex align-items-center justify-content-center">
@@ -19,5 +25,14 @@
         </div>
     </f:else>
 </f:if>
+
+<f:section name="Photo">
+    <conn:responsiveImage image="{person.imageFile}"
+                        class="{cssClass}"
+                        alt="{personImgAlt}"
+                        title="{person.imageFile.title}"
+                        widths="{widths}"
+                        sizes="{sizes}" />
+</f:section>
 
 </html>

@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:conn="http://typo3.org/ns/Connetation/T3wtkBase/ViewHelpers"
       data-namespace-typo3-fluid="true">
 
 <f:if condition="{item.imageFile}">
@@ -23,6 +24,7 @@
                         </f:if>
                     </div>
                 </f:if>
+                {conn:aiLabel(file: item.imageFile)}
             </div>
         </div>
     </div>

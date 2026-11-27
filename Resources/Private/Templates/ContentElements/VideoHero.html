@@ -100,6 +100,7 @@
     </f:if>
 
     <div class="conn-video-hero__overlay" aria-hidden="true"></div>
+    <f:if condition="{showPosterAsBackground} && {poster}">{conn:aiLabel(file: poster)}</f:if>
 
     <f:if condition="{settings.tag}">
         <span class="conn-video-hero__tag">{settings.tag}</span>

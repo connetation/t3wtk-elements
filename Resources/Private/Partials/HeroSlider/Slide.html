@@ -18,6 +18,7 @@
                                     breakpoints="{0: {cropVariant: 'base', maxWidth: 575.98}, 1: {cropVariant: 'sm', maxWidth: 767.98}, 2: {cropVariant: 'md', maxWidth: 991.98}, 3: {cropVariant: 'lg', maxWidth: 1199.98}, 4: {cropVariant: 'xl', maxWidth: 1399.98}}"
                                     loading="{f:if(condition: isFirst, then: 'eager', else: 'lazy')}"
                                     fetchpriority="{f:if(condition: isFirst, then: 'high', else: '')}" />
+                {conn:aiLabel(file: slide.imageFile, labelledByAlt: 1)}
             </div>
         </f:then>
         <f:else>

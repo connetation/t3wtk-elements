@@ -15,12 +15,14 @@
                         <f:variable name="itemImgAlt" value="{item.title}" />
                         <f:if condition="{item.imageFile.alternative}"><f:variable name="itemImgAlt" value="{item.imageFile.alternative}" /></f:if>
                         <div class="conn-timeline__image">
-                            <conn:responsiveImage image="{item.imageFile}"
-                                                class="img-fluid rounded"
-                                                alt="{itemImgAlt}"
-                                                title="{item.imageFile.title}"
-                                                widths="480,640,800,1200,1600"
-                                                sizes="(max-width: 767px) 100vw, 50vw" />
+                            <conn:aiLabel file="{item.imageFile}">
+                                <conn:responsiveImage image="{item.imageFile}"
+                                                    class="img-fluid rounded"
+                                                    alt="{itemImgAlt}"
+                                                    title="{item.imageFile.title}"
+                                                    widths="480,640,800,1200,1600"
+                                                    sizes="(max-width: 767px) 100vw, 50vw" />
+                            </conn:aiLabel>
                         </div>
                     </f:if>
                     <f:render partial="Shared/HeadingSwitch" arguments="{text: item.title, layout: item.title_layout, class: 'conn-timeline__title {item.title_class}', defaultTag: 'h3'}" />

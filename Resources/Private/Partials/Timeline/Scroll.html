@@ -23,11 +23,13 @@
                         <f:variable name="itemImgAlt" value="{item.title}" />
                         <f:if condition="{item.imageFile.alternative}"><f:variable name="itemImgAlt" value="{item.imageFile.alternative}" /></f:if>
                         <div class="conn-timeline__card-image">
-                            <conn:responsiveImage image="{item.imageFile}"
-                                                alt="{itemImgAlt}"
-                                                title="{item.imageFile.title}"
-                                                widths="300,600,900"
-                                                sizes="300px" />
+                            <conn:aiLabel file="{item.imageFile}">
+                                <conn:responsiveImage image="{item.imageFile}"
+                                                    alt="{itemImgAlt}"
+                                                    title="{item.imageFile.title}"
+                                                    widths="300,600,900"
+                                                    sizes="300px" />
+                            </conn:aiLabel>
                         </div>
                     </f:if>
                     <div class="conn-timeline__card-content">

@@ -13,6 +13,7 @@
                                 title="{item.imageFile.title}"
                                 widths="480,600,900,1200"
                                 sizes="(max-width: 767px) 90vw, 600px" />
+            {conn:aiLabel(file: item.imageFile, labelledByAlt: 1)}
         </f:if>
         <div class="conn-card-stack__card-body">
             <f:variable name="subtitleWeightClass"><f:if condition="{item.subtitle_eyebrow}"><f:then>conn-card-eyebrow {item.eyebrowAlignClass}</f:then><f:else>{settings.subtitleWeight}</f:else></f:if></f:variable>

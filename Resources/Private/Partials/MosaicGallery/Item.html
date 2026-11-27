@@ -35,6 +35,9 @@
                                         sizes="(max-width: 575px) 100vw, (max-width: 991px) 50vw, 33vw" />
                 </f:else>
             </f:if>
+            <f:variable name="aiPosition" value="" />
+            <f:if condition="{settings.showCaptions} && {settings.captionStyle} == 'below'"><f:variable name="aiPosition" value="top-right" /></f:if>
+            {conn:aiLabel(file: item.imageFile, labelledByAlt: 1, position: aiPosition)}
 
             <f:if condition="{settings.showCaptions} && ({item.title} || {itemCaption})">
                 <div class="conn-mosaic-gallery__caption conn-mosaic-gallery__caption--{settings.captionStyle}">

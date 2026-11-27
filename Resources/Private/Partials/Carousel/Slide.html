@@ -33,6 +33,7 @@
                                     fetchpriority="{f:if(condition: isFirst, then: 'high', else: '')}" />
             </f:else>
         </f:if>
+        {conn:aiLabel(file: item.imageFile, labelledByAlt: 1)}
     </f:if>
     <f:if condition="{item.title} || {slideCaption}">
         <div class="carousel-caption">

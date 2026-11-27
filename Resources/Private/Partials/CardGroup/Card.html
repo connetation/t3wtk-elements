@@ -10,6 +10,7 @@
                 <f:variable name="cardImgAlt" value="{card.title}" />
                 <f:if condition="{card.imageFile.alternative}"><f:variable name="cardImgAlt" value="{card.imageFile.alternative}" /></f:if>
                 <div class="ratio ratio-16x9 overflow-hidden rounded-top conn-card-design__media">
+                    {conn:aiLabel(file: card.imageFile, labelledByAlt: 1)}
                     <conn:responsiveImage image="{card.imageFile}"
                                         class="object-fit-cover w-100 h-100"
                                         alt="{cardImgAlt}"

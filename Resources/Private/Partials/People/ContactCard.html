@@ -6,7 +6,7 @@
     <f:for each="{people}" as="person">
         <div class="{settings.colClass} conn-people__col">
             <div class="conn-people__row">
-                <div class="conn-people__thumb">
+                <div class="conn-people__thumb position-relative">
                     <f:if condition="{person.imageFile}">
                         <f:then>
                             <f:variable name="personImgAlt" value="{person.name}" />
@@ -17,6 +17,7 @@
                                                 title="{person.imageFile.title}"
                                                 widths="120,180,240"
                                                 sizes="144px" />
+                            {conn:aiLabel(file: person.imageFile, labelledByAlt: 1)}
                         </f:then>
                         <f:else>
                             <div class="conn-people__thumb-placeholder">

@@ -55,11 +55,11 @@
                         <f:then>
                             <f:variable name="directionsLabel"><f:if condition="{settings.directionsLabel}"><f:then>{settings.directionsLabel}</f:then><f:else><f:translate key="contact_info.directions" extensionName="conn_t3wtk_elements" /></f:else></f:if></f:variable>
                             <f:link.typolink parameter="{settings.contact.address.url}" target="_blank" class="conn-map__illustration-link" additionalAttributes="{'aria-label': directionsLabel}">
-                                <conn:responsiveImage image="{illustrationImage}" class="conn-map__illustration-img" alt="{illustrationImage.alternative}" widths="600,900,1200" sizes="(min-width: 768px) 58vw, 100vw" />
+                                <conn:aiLabel file="{illustrationImage}" class="position-absolute top-0 start-0 w-100 h-100 z-0"><conn:responsiveImage image="{illustrationImage}" class="conn-map__illustration-img" alt="{illustrationImage.alternative}" widths="600,900,1200" sizes="(min-width: 768px) 58vw, 100vw" /></conn:aiLabel>
                             </f:link.typolink>
                         </f:then>
                         <f:else>
-                            <conn:responsiveImage image="{illustrationImage}" class="conn-map__illustration-img" alt="{illustrationImage.alternative}" widths="600,900,1200" sizes="(min-width: 768px) 58vw, 100vw" />
+                            <conn:aiLabel file="{illustrationImage}" class="position-absolute top-0 start-0 w-100 h-100 z-0"><conn:responsiveImage image="{illustrationImage}" class="conn-map__illustration-img" alt="{illustrationImage.alternative}" widths="600,900,1200" sizes="(min-width: 768px) 58vw, 100vw" /></conn:aiLabel>
                         </f:else>
                     </f:if>
                 </f:if>

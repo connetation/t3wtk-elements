@@ -1,4 +1,5 @@
 <html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:conn="http://typo3.org/ns/Connetation/T3wtkBase/ViewHelpers"
       data-namespace-typo3-fluid="true">
 
 <f:layout name="Default" />
@@ -44,7 +45,7 @@
             <f:then>
                 <div class="conn-logo-wall__track">
                     <f:for each="{logos}" as="logo">
-                        <div class="conn-logo-wall__item">
+                        <div class="conn-logo-wall__item position-relative">
                             <f:if condition="{logo.link}">
                                 <f:then>
                                     <f:link.typolink parameter="{logo.link}"
@@ -52,16 +53,17 @@
                                         target="_blank"
                                         additionalAttributes="{rel: 'noopener'}">
                                         <f:if condition="{logo.imageFile}">
-                                            <f:image image="{logo.imageFile}" class="conn-logo-wall__logo" alt="{logo.alt}" />
+                                            <f:image image="{logo.imageFile}" class="conn-logo-wall__logo" alt="{conn:aiAlt(file: logo.imageFile, alt: logo.alt)}" />
                                         </f:if>
                                     </f:link.typolink>
                                 </f:then>
                                 <f:else>
                                     <f:if condition="{logo.imageFile}">
-                                        <f:image image="{logo.imageFile}" class="conn-logo-wall__logo" alt="{logo.alt}" />
+                                        <f:image image="{logo.imageFile}" class="conn-logo-wall__logo" alt="{conn:aiAlt(file: logo.imageFile, alt: logo.alt)}" />
                                     </f:if>
                                 </f:else>
                             </f:if>
+                            <f:if condition="{logo.imageFile}">{conn:aiLabel(file: logo.imageFile, labelledByAlt: 1)}</f:if>
                         </div>
                     </f:for>
                 </div>

@@ -33,7 +33,7 @@
             <f:if condition="{data.tx_conn_t3wtk_elements_quote_author}">
                 <footer class="conn-quote__author">
                     <f:if condition="{authorImage}">
-                        <f:image image="{authorImage}" class="conn-quote__author-image" alt="{authorImageAlt}" title="{authorImage.title}" />
+                        <f:image image="{authorImage}" class="conn-quote__author-image" alt="{conn:aiAlt(file: authorImage, alt: authorImageAlt)}" title="{authorImage.title}" />
                     </f:if>
                     <span class="conn-quote__author-info">
                         <cite class="conn-quote__author-name">{f:if(condition: authorImage, then: '', else: '— ')}{data.tx_conn_t3wtk_elements_quote_author}</cite>

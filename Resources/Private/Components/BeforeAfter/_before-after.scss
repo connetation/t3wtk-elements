@@ -41,7 +41,7 @@
         position: absolute;
         inset: 0;
 
-        img {
+        img:not(.conn-ai__icon) {
             width: 100%;
             height: 100%;
             object-fit: cover;
@@ -200,4 +200,10 @@
 
     &__label--before { left: 1rem; }
     &__label--after  { right: 1rem; }
+
+    // ── AI label ──
+    &__image--before:has(.conn-before-after__label) > .conn-ai__badge--bottom-left,
+    &__image--after:has(.conn-before-after__label) > .conn-ai__badge--bottom-right {
+        bottom: 3.25rem;
+    }
 }
