@@ -31,7 +31,7 @@ $EM_CONF[$_EXTKEY] = [
         'depends' => [
             'typo3'           => '14.0.0-14.99.99',
             'container'       => '3.2.0-3.99.99',
-            'conn_t3wtk_base' => '3.0.0-3.99.99',
+            'conn_t3wtk_base' => '3.2.0-3.99.99',
         ],
     ],
 ];
