@@ -1275,6 +1275,39 @@
                 <source>Auto (same as title)</source>
             </trans-unit>
             <!-- Grid layout options -->
+            <trans-unit id="grid.preview">
+                <source>Preview</source>
+            </trans-unit>
+            <trans-unit id="grid.preview.desktop">
+                <source>Desktop</source>
+            </trans-unit>
+            <trans-unit id="grid.preview.mobile">
+                <source>Mobile</source>
+            </trans-unit>
+            <trans-unit id="grid.preview.column">
+                <source>Column</source>
+            </trans-unit>
+            <trans-unit id="grid.preview.empty">
+                <source>empty</source>
+            </trans-unit>
+            <trans-unit id="grid.preview.more">
+                <source>+ %d more</source>
+            </trans-unit>
+            <trans-unit id="grid.preview.stacked_below">
+                <source>Columns stacked below %dpx</source>
+            </trans-unit>
+            <trans-unit id="grid.preview.side_by_side_from">
+                <source>Columns side by side from %dpx</source>
+            </trans-unit>
+            <trans-unit id="grid.reverse">
+                <source>Reverse order on mobile</source>
+            </trans-unit>
+            <trans-unit id="grid.reverse.description">
+                <source>When the columns are stacked, column 2 is shown above column 1</source>
+            </trans-unit>
+            <trans-unit id="grid.preview.reversed">
+                <source>column 2 first</source>
+            </trans-unit>
             <trans-unit id="grid.palette">
                 <source>Grid layout</source>
             </trans-unit>

@@ -28,9 +28,10 @@ use TYPO3\CMS\Frontend\ContentObject\DataProcessorInterface;
 
 /**
  * Builds the Bootstrap row/column classes for the grid containers from the
- * "Grid" palette fields (gutter, vertical align, stack breakpoint, ratio).
+ * "Grid" palette fields (gutter, vertical align, stack breakpoint, ratio,
+ * reverse order on mobile).
  *
- * The field defaults (gutter 4, no align, breakpoint md, ratio 6)
+ * The field defaults (gutter 4, no align, breakpoint md, ratio 6, no reverse)
  * reproduce the markup the grids rendered before these fields existed, so
  * existing records render unchanged.
  *
@@ -42,6 +43,7 @@ final class GridLayoutProcessor implements DataProcessorInterface
     public const FIELD_GUTTER = 'tx_conn_t3wtk_elements_grid_gutter';
     public const FIELD_ALIGN = 'tx_conn_t3wtk_elements_grid_align';
     public const FIELD_BREAKPOINT = 'tx_conn_t3wtk_elements_grid_breakpoint';
+    public const FIELD_REVERSE = 'tx_conn_t3wtk_elements_grid_reverse';
 
     public const RATIOS = [3, 4, 5, 6, 7, 8, 9];
     private const GUTTERS = [0, 1, 2, 3, 4, 5];
@@ -78,15 +80,22 @@ final class GridLayoutProcessor implements DataProcessorInterface
             : self::DEFAULT_BREAKPOINT;
 
         $spans = self::FIXED_SPANS[$cType] ?? [$ratio, 12 - $ratio];
+        // Only meaningful with exactly two columns: swap them while stacked.
+        $reverse = count($spans) === 2 && (bool)($data[self::FIELD_REVERSE] ?? false);
 
         $columns = [];
-        foreach ($spans as $span) {
+        foreach ($spans as $index => $span) {
             $classes = ['col-12'];
             // 4 columns keep their 2×2 step on small screens, as before.
             if ($cType === 'conn_grid_4col' && $breakpoint !== 'sm') {
                 $classes[] = 'col-sm-6';
             }
             $classes[] = 'col-' . $breakpoint . '-' . $span;
+            if ($reverse) {
+                // Stacked: column 2 first. From the breakpoint up: source order.
+                $classes[] = 'order-' . (2 - $index);
+                $classes[] = 'order-' . $breakpoint . '-' . ($index + 1);
+            }
             $columns[] = implode(' ', $classes);
         }
 

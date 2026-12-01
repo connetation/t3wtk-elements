@@ -49,6 +49,50 @@
                 <target>Automatisch (wie Titel)</target>
             </trans-unit>
             <!-- Grid layout options -->
+            <trans-unit id="grid.preview">
+                <source>Preview</source>
+                <target>Vorschau</target>
+            </trans-unit>
+            <trans-unit id="grid.preview.desktop">
+                <source>Desktop</source>
+                <target>Desktop</target>
+            </trans-unit>
+            <trans-unit id="grid.preview.mobile">
+                <source>Mobile</source>
+                <target>Mobil</target>
+            </trans-unit>
+            <trans-unit id="grid.preview.column">
+                <source>Column</source>
+                <target>Spalte</target>
+            </trans-unit>
+            <trans-unit id="grid.preview.empty">
+                <source>empty</source>
+                <target>leer</target>
+            </trans-unit>
+            <trans-unit id="grid.preview.more">
+                <source>+ %d more</source>
+                <target>+ %d weitere</target>
+            </trans-unit>
+            <trans-unit id="grid.preview.stacked_below">
+                <source>Columns stacked below %dpx</source>
+                <target>Spalten untereinander unter %dpx</target>
+            </trans-unit>
+            <trans-unit id="grid.preview.side_by_side_from">
+                <source>Columns side by side from %dpx</source>
+                <target>Spalten nebeneinander ab %dpx</target>
+            </trans-unit>
+            <trans-unit id="grid.reverse">
+                <source>Reverse order on mobile</source>
+                <target>Reihenfolge mobil umkehren</target>
+            </trans-unit>
+            <trans-unit id="grid.reverse.description">
+                <source>When the columns are stacked, column 2 is shown above column 1</source>
+                <target>Wenn die Spalten untereinander stehen, wird Spalte 2 über Spalte 1 angezeigt</target>
+            </trans-unit>
+            <trans-unit id="grid.preview.reversed">
+                <source>column 2 first</source>
+                <target>Spalte 2 zuerst</target>
+            </trans-unit>
             <trans-unit id="grid.palette">
                 <source>Grid layout</source>
                 <target>Raster-Layout</target>

@@ -1398,6 +1398,8 @@ $registry->configureContainer(
     ))
     ->setIcon('EXT:conn_t3wtk_elements/Resources/Public/Icons/grid-2col-ce.svg')
     ->setGroup('conn_layout')
+    // Page module shows the columns at the chosen ratio (tx_conn_t3wtk_elements_grid_ratio).
+    ->setGridTemplate('EXT:conn_t3wtk_elements/Resources/Private/Templates/Backend/Container/RatioGrid.html')
 );
 
 $registry->configureContainer(
@@ -1479,8 +1481,23 @@ $registry->configureContainer(
 // (row g-4, col-md-*, 6/6), so existing grids render unchanged.
 // Rendered by \Connetation\T3wtkElements\DataProcessing\GridLayoutProcessor.
 $connGridTypes = 'conn_grid_2col,conn_grid_3col,conn_grid_4col,conn_grid_4_8,conn_grid_8_4';
+$connTwoColumnCond = [
+    'OR' => [
+        'FIELD:CType:=:conn_grid_2col',
+        'FIELD:CType:=:conn_grid_4_8',
+        'FIELD:CType:=:conn_grid_8_4',
+    ],
+];
 
 ExtensionManagementUtility::addTCAcolumns('tt_content', [
+    'tx_conn_t3wtk_elements_grid_preview' => [
+        'label'  => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:grid.preview',
+        'config' => [
+            // Virtual field: no database column. Live diagram, see GridPreviewElement.
+            'type'       => 'none',
+            'renderType' => 'connGridPreview',
+        ],
+    ],
     'tx_conn_t3wtk_elements_grid_ratio' => [
         'label'       => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:grid.ratio',
         'description' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:grid.ratio.description',
@@ -1544,6 +1561,16 @@ ExtensionManagementUtility::addTCAcolumns('tt_content', [
             ],
         ],
     ],
+    'tx_conn_t3wtk_elements_grid_reverse' => [
+        'label'       => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:grid.reverse',
+        'description' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:grid.reverse.description',
+        'displayCond' => $connTwoColumnCond,
+        'config' => [
+            'type'       => 'check',
+            'renderType' => 'checkboxToggle',
+            'default'    => 0,
+        ],
+    ],
 ]);
 
 $GLOBALS['TCA']['tt_content']['palettes']['connGrid'] = [
@@ -1551,7 +1578,9 @@ $GLOBALS['TCA']['tt_content']['palettes']['connGrid'] = [
     'showitem' => '
         tx_conn_t3wtk_elements_grid_ratio, tx_conn_t3wtk_elements_grid_gutter, tx_conn_t3wtk_elements_grid_align,
         --linebreak--,
-        tx_conn_t3wtk_elements_grid_breakpoint
+        tx_conn_t3wtk_elements_grid_breakpoint, tx_conn_t3wtk_elements_grid_reverse,
+        --linebreak--,
+        tx_conn_t3wtk_elements_grid_preview
     ',
 ];
 

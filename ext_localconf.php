@@ -41,3 +41,9 @@ $GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['nodeRegistry'][1752000003] = [
     'class'     => \Connetation\T3wtkElements\Form\Element\ResponsiveRangeElement::class,
 ];
 
+$GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['nodeRegistry'][1752000004] = [
+    'nodeName' => 'connGridPreview',
+    'priority'  => 40,
+    'class'     => \Connetation\T3wtkElements\Form\Element\GridPreviewElement::class,
+];
+
