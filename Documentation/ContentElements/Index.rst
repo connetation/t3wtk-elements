@@ -399,6 +399,50 @@ only after consent).
 
 ----
 
+Layout: Grid containers
+=========================
+
+Containers (``b13/container``) that place other content elements next to
+each other. All of them render a Bootstrap ``row`` with ``col-*`` columns.
+
+.. _ce-grid:
+
+1 / 2 / 3 / 4 Columns
+------------------------
+
+:CType: ``conn_grid_1col``, ``conn_grid_2col``, ``conn_grid_3col``, ``conn_grid_4col``
+
+The 2-, 3- and 4-column grids share a "Grid layout" palette in the General
+tab:
+
+- **Column ratio** (2 columns only): 6/6, 7/5, 5/7, 8/4, 4/8, 9/3, 3/9
+- **Gutter**: Bootstrap ``g-0`` to ``g-5`` (default 4)
+- **Vertical alignment**: stretch (equal height, default), top, center, bottom
+- **Columns side by side from**: ``sm``, ``md`` (default) or ``lg``; below
+  that width the columns stack
+- **Reverse order on mobile** (2 columns only): when stacked, column 2 is
+  shown above column 1
+
+A live diagram under the palette shows the result while editing, with a
+desktop/mobile toggle and the resulting classes. In the page module the
+2-column grid is drawn at its ratio. The defaults render the same markup as
+before these options existed (``row g-4``, ``col-md-*``).
+
+Frontend classes are built by ``GridLayoutProcessor`` and available in the
+templates as ``{grid.row}`` and ``{grid.columns.N}``. Sitepackages that
+override :file:`Grid2Col.html`, :file:`Grid3Col.html` or :file:`Grid4Col.html`
+need to use these variables for the options to take effect.
+
+.. note::
+
+   "Narrow + Wide" (``conn_grid_4_8``) and "Wide + Narrow"
+   (``conn_grid_8_4``) are deprecated: they no longer appear in the new
+   content element wizard but still render. The upgrade wizard
+   ``connElementsConsolidateTwoColumnGrids`` converts them to
+   ``conn_grid_2col`` with ratio 4/8 or 8/4, see :ref:`upgrade-3-3`.
+
+----
+
 Specialty
 ============
 

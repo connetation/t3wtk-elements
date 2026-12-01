@@ -58,5 +58,6 @@ scaffold CLI for adding new ones consistently.
 
    Introduction/Index
    Installation/Index
+   Upgrade/Index
    ContentElements/Index
    DeveloperGuide/Index

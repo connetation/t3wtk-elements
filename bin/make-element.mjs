@@ -542,45 +542,54 @@ function patchSql(pascal, snake, hasItems) {
     writeFileSync(abs, src, 'utf8');
 }
 
-function patchLocalconf(pascal, snake, ctype, kebab, group) {
-    const abs = join(ROOT, 'ext_localconf.php');
+// Page module preview (Templates/Backend/Preview/<Name>.html), registered in
+// Configuration/page.tsconfig. The wizard group itself lives only in TCA
+// ('group' in patchTtContent) — there is no page TSconfig wizard config anymore.
+function genPreview(pascal, snake, ctype) {
+    return `<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Page module preview for ${ctype} (registered in Configuration/page.tsconfig).
+    Gets {record} (resolved Record). Keep it defensive: a PHP \\Error here breaks the whole page module.
+</f:comment>
+<f:variable name="L" value="LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:preview." />
+<f:variable name="items" value="{record.tx_conn_t3wtk_elements_${snake}_items}" />
+<div class="conn-be-preview">
+    <f:if condition="{items}">
+        <f:then>
+            <ol class="conn-be-preview__list">
+                <f:for each="{items}" as="item" iteration="it">
+                    <f:if condition="{it.index} < 6"><li>{item.title}</li></f:if>
+                </f:for>
+            </ol>
+            <f:variable name="count"><f:count>{items}</f:count></f:variable>
+            <f:if condition="{count} > 6"><p class="conn-be-preview__more"><f:translate key="{L}more" arguments="{0: '{count - 6}'}" /></p></f:if>
+        </f:then>
+        <f:else><p class="conn-be-preview__empty"><f:translate key="{L}no_items" /></p></f:else>
+    </f:if>
+    <ul class="conn-be-preview__facts">
+        <li><f:translate key="{L}items" />: <strong><f:count>{items}</f:count></strong></li>
+    </ul>
+</div>
+</html>
+`;
+}
+
+function patchPageTsconfig(pascal, ctype) {
+    const abs = join(ROOT, 'Configuration/page.tsconfig');
     let src = readFileSync(abs, 'utf8');
-
-    // Add wizard entry before closing ';
-    const wizardEntry = `\n     mod.wizards.newContentElement.wizardItems.${group}.elements.${ctype} {\n        iconIdentifier = conn-ce-${kebab}\n        title = LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.${snake}\n        description = LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.${snake}.description\n        tt_content_defValues.CType = ${ctype}\n    }`;
-
-    if (src.includes(`tt_content_defValues.CType = ${ctype}`)) {
-        warn(`ext_localconf.php already has wizard entry for ${ctype}, skipping`);
-    } else {
-        // Replace the LAST '; in the file (the closing quote of the PageTSconfig string)
-        const lastQuote = src.lastIndexOf("';");
-        src = src.slice(0, lastQuote) + wizardEntry + src.slice(lastQuote);
-        ok(`patched: ext_localconf.php (wizard entry)`);
+    if (src.includes(`    ${ctype} = `)) {
+        warn(`page.tsconfig already has a preview for ${ctype}, skipping`);
+        return;
     }
-
-    // Update show list for the group — handles both assignment styles:
-    //   mod.wizards.newContentElement.wizardItems.<group>.show = a,b,c
-    //   mod.wizards.newContentElement.wizardItems.<group>.show := addToList(a,b,c)
-    const showPatternEquals    = new RegExp(`(mod\\.wizards\\.newContentElement\\.wizardItems\\.${group}\\.show = [^\\n]+)`);
-    const showPatternAddToList = new RegExp(`(mod\\.wizards\\.newContentElement\\.wizardItems\\.${group}\\.show := addToList\\()([^)]*)(\\))`);
-    const showMatchEquals    = src.match(showPatternEquals);
-    const showMatchAddToList = src.match(showPatternAddToList);
-
-    if (showMatchAddToList && !showMatchAddToList[2].includes(ctype)) {
-        src = src.replace(showMatchAddToList[0], `${showMatchAddToList[1]}${showMatchAddToList[2]},${ctype}${showMatchAddToList[3]}`);
-        ok(`patched: ext_localconf.php (show list for ${group})`);
-    } else if (showMatchAddToList) {
-        warn(`ext_localconf.php show list for ${group} already has ${ctype}, skipping`);
-    } else if (showMatchEquals && !showMatchEquals[1].includes(ctype)) {
-        src = src.replace(showMatchEquals[1], `${showMatchEquals[1]},${ctype}`);
-        ok(`patched: ext_localconf.php (show list for ${group})`);
-    } else if (showMatchEquals) {
-        warn(`ext_localconf.php show list for ${group} already has ${ctype}, skipping`);
-    } else {
-        info(`No show list found for group ${group} — add manually if needed`);
+    const line = `    ${ctype} = EXT:conn_t3wtk_elements/Resources/Private/Templates/Backend/Preview/${pascal}.html\n`;
+    const close = src.lastIndexOf('}');
+    if (close === -1) {
+        info(`No preview block found in page.tsconfig — add manually: ${line.trim()}`);
+        return;
     }
-
+    src = src.slice(0, close) + line + src.slice(close);
     writeFileSync(abs, src, 'utf8');
+    ok('patched: Configuration/page.tsconfig (page module preview)');
 }
 
 function patchTtContent(pascal, snake, ctype, kebab, group, hasItems) {
@@ -738,21 +747,25 @@ async function main() {
     const typeChoice = await ask('Type: [1] Simple (FlexForm only)  [2] With inline child records', '1');
     const hasItems   = typeChoice === '2';
 
-    const groups    = { '1': 'conn_bootstrap', '2': 'conn', '3': 'conn_swiper', '4': 'conn_grid', '5': 'default' };
-    const groupList = '  [1] conn_bootstrap  [2] conn  [3] conn_swiper  [4] conn_grid  [5] default (Typical page content)';
-    const groupChoice = await ask(`CE group:\n${groupList}\n  Choice`, '1');
-    const group = groups[groupChoice] ?? 'conn_bootstrap';
-
-    // CType prefix follows the chosen group, matching existing element names:
-    // conn_bootstrap → conn_bs_*, conn_swiper → conn_swiper_*, conn_grid → conn_grid_*, conn/default → conn_*
-    const ctypePrefixes = {
-        conn_bootstrap: 'conn_bs_',
-        conn_swiper:    'conn_swiper_',
-        conn_grid:      'conn_grid_',
-        conn:           'conn_',
-        default:        'conn_',
+    // New content element wizard groups (TCA itemGroups, see Configuration/TCA/Overrides/tt_content.php).
+    const groups = {
+        '1': 'conn_content',
+        '2': 'conn_hero',
+        '3': 'conn_marketing',
+        '4': 'conn_media',
+        '5': 'conn_interactive',
+        '6': 'default',
     };
-    const ctype = `${ctypePrefixes[group] ?? 'conn_'}${snake}`;
+    const groupList = '  [1] Content  [2] Hero & Header  [3] Marketing  [4] Sliders & Galleries  [5] Interactive  [6] default (Typical page content)';
+    const groupChoice = await ask(`CE group:\n${groupList}\n  Choice`, '1');
+    const group = groups[groupChoice] ?? 'conn_content';
+
+    // The CType prefix is independent of the group: "conn_bs_" only for elements that
+    // render a Bootstrap component, "conn_swiper_" for Swiper sliders, otherwise "conn_".
+    const prefixes   = { '1': 'conn_', '2': 'conn_bs_', '3': 'conn_swiper_' };
+    const prefixList = '  [1] conn_ (default)  [2] conn_bs_ (renders a Bootstrap component)  [3] conn_swiper_ (Swiper slider)';
+    const prefixChoice = await ask(`CType prefix:\n${prefixList}\n  Choice`, '1');
+    const ctype = `${prefixes[prefixChoice] ?? 'conn_'}${snake}`;
 
     console.log(`\n  CType      : ${c.bold}${ctype}${c.reset}`);
 
@@ -792,6 +805,11 @@ async function main() {
     writeNew(`Resources/Public/Icons/${kebab}-ce.svg`,
         genIcon(pascal));
 
+    if (hasItems) {
+        writeNew(`Resources/Private/Templates/Backend/Preview/${pascal}.html`,
+            genPreview(pascal, snake, ctype));
+    }
+
     // ── Patch existing files ───────────────────────────────────────────────────
 
     console.log(`\n${c.bold}Patching existing files…${c.reset}\n`);
@@ -799,7 +817,9 @@ async function main() {
     patchIcons(pascal, kebab);
     patchBuildMjs(pascal, kebab, snake);
     patchSql(pascal, snake, hasItems);
-    patchLocalconf(pascal, snake, ctype, kebab, group);
+    if (hasItems) {
+        patchPageTsconfig(pascal, ctype);
+    }
     patchTtContent(pascal, snake, ctype, kebab, group, hasItems);
     patchXlf(pascal, snake, ctype, kebab, hasItems);
     patchTypoScriptSetup(pascal, ctype, kebab);

@@ -96,7 +96,13 @@ Either way you invoke it, the scaffold CLI asks three questions:
 1. **Element name** — e.g. ``Hero Banner``, ``Testimonial``, ``Pricing Table``
 2. **Type** — Simple (FlexForm settings only) or With inline child records
    (like Accordion / Cards)
-3. **CE group** — ``conn_bootstrap``, ``conn``, or ``conn_swiper``
+3. **CE group** — the group in the "New Content Element" wizard: Content,
+   Hero & Header, Marketing, Sliders & Galleries, Interactive, or core's
+   "Typical page content" (``default``). Stored as ``group`` in the TCA
+   select item; there is no page TSconfig wizard configuration.
+4. **CType prefix** — ``conn_`` (default), ``conn_bs_`` only if the element
+   renders a Bootstrap component, ``conn_swiper_`` for Swiper sliders. The
+   prefix is independent of the group.
 
 What gets generated
 --------------------
@@ -127,12 +133,16 @@ What gets generated
      - TypeScript component
    * - ``Resources/Public/Icons/<name>-ce.svg``
      - Icon placeholder (replace with real SVG)
+   * - ``Resources/Private/Templates/Backend/Preview/<Name>.html``
+     - Page module preview listing the item titles (with-items only), see
+       :ref:`page-module-previews`
 
 What gets patched automatically
 --------------------------------
 
 :file:`Configuration/Icons.php`, :file:`build.mjs`, :file:`ext_tables.sql`,
-:file:`ext_localconf.php`, :file:`Configuration/TCA/Overrides/tt_content.php`,
+:file:`Configuration/page.tsconfig` (with-items only),
+:file:`Configuration/TCA/Overrides/tt_content.php`,
 :file:`Resources/Private/Language/locallang_be.xlf`,
 :file:`Configuration/TypoScript/setup.typoscript`.
 
@@ -175,3 +185,38 @@ Customising the generated element
   at the bottom wires it to the DOM.
 - **Icon** — replace ``Resources/Public/Icons/<name>-ce.svg`` with your
   SVG (16×16 viewBox recommended).
+
+.. _page-module-previews:
+
+Page module previews
+=====================
+
+Every element whose content core cannot show by itself has a preview in the
+page module (Web > Page): thumbnails, item titles, values and the key
+settings, so editors see what is inside without opening the record.
+
+- Templates: :file:`Resources/Private/Templates/Backend/Preview/<Name>.html`
+- Registration: :file:`Configuration/page.tsconfig`
+  (``mod.web_layout.tt_content.preview.<CType> = EXT:...``)
+- Styles: :file:`Resources/Public/Css/page-layout-preview.css`, loaded in the
+  backend via ``$GLOBALS['TYPO3_CONF_VARS']['BE']['stylesheets']``
+
+The templates are rendered by core's ``FluidBasedContentPreviewRenderer`` and
+get one variable, ``{record}``: the resolved record, including inline child
+records (``{record.tx_conn_t3wtk_elements_<name>_items}``), file references
+and FlexForm values (``{record.<field>.settings.<name>}``). No PHP is needed;
+the one exception is ``PeopleInFolderViewHelper``, which loads the persons of
+a folder for :ref:`ce-people`.
+
+.. warning::
+
+   Core catches exceptions from a preview template, but not PHP errors
+   (``\Error``), for example when an object is output as a string. Such an
+   error breaks the **whole** page module, not just the one element. Only
+   output scalar values, loop over relations and file fields (they are
+   collections even with ``maxitems`` 1), and test every template in the
+   page module.
+
+A project can replace any preview with its own template by setting the same
+page TSconfig key in its sitepackage.
+
