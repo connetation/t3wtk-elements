@@ -533,3 +533,14 @@ CREATE TABLE tx_conn_t3wtk_elements_domain_model_flip_card_item (
     KEY parent (pid),
     KEY content_element (content_element)
 );
+
+--
+-- Grid containers: layout options (palette "connGrid").
+-- Defaults reproduce the pre-option markup (row g-4, col-md-*, equal 6/6).
+--
+CREATE TABLE tt_content (
+    tx_conn_t3wtk_elements_grid_ratio      tinyint(3) unsigned DEFAULT '6' NOT NULL,
+    tx_conn_t3wtk_elements_grid_gutter     tinyint(3) unsigned DEFAULT '4' NOT NULL,
+    tx_conn_t3wtk_elements_grid_align      varchar(10) DEFAULT '' NOT NULL,
+    tx_conn_t3wtk_elements_grid_breakpoint varchar(5) DEFAULT 'md' NOT NULL
+);

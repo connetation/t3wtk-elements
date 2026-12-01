@@ -4,11 +4,11 @@
 <f:layout name="Default" />
 
 <f:section name="Main">
-    <div class="row g-4">
-        <div class="col-12 col-md-4">
+    <div class="{grid.row}">
+        <div class="{grid.columns.0}">
             {column1 -> f:format.raw()}
         </div>
-        <div class="col-12 col-md-8">
+        <div class="{grid.columns.1}">
             {column2 -> f:format.raw()}
         </div>
     </div>

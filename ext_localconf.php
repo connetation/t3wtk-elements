@@ -96,7 +96,7 @@ $GLOBALS['TYPO3_CONF_VARS']['BE']['defaultPageTSconfig'] .=
         tt_content_defValues.CType = conn_swiper_parallax_slider
     }
      mod.wizards.newContentElement.wizardItems.conn_grid.header = LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce_group.conn_grid
-     mod.wizards.newContentElement.wizardItems.conn_grid.show = conn_grid_1col,conn_grid_2col,conn_grid_3col,conn_grid_4col,conn_grid_4_8,conn_grid_8_4
+     mod.wizards.newContentElement.wizardItems.conn_grid.show = conn_grid_1col,conn_grid_2col,conn_grid_3col,conn_grid_4col
      mod.wizards.newContentElement.wizardItems.conn_grid.elements.conn_grid_1col {
         iconIdentifier = conn_grid_1col
         title = LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.grid_1col
@@ -120,18 +120,6 @@ $GLOBALS['TYPO3_CONF_VARS']['BE']['defaultPageTSconfig'] .=
         title = LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.grid_4col
         description = LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.grid_4col.description
         tt_content_defValues.CType = conn_grid_4col
-    }
-     mod.wizards.newContentElement.wizardItems.conn_grid.elements.conn_grid_4_8 {
-        iconIdentifier = conn_grid_4_8
-        title = LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.grid_4_8
-        description = LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.grid_4_8.description
-        tt_content_defValues.CType = conn_grid_4_8
-    }
-     mod.wizards.newContentElement.wizardItems.conn_grid.elements.conn_grid_8_4 {
-        iconIdentifier = conn_grid_8_4
-        title = LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.grid_8_4
-        description = LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.grid_8_4.description
-        tt_content_defValues.CType = conn_grid_8_4
     }
      mod.wizards.newContentElement.wizardItems.conn_bootstrap.show = conn_bs_accordion,conn_bs_card_group,conn_bs_carousel,conn_bs_tabs
      mod.wizards.newContentElement.wizardItems.conn_bootstrap.elements.conn_bs_accordion {

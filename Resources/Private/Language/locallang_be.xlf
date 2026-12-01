@@ -121,7 +121,7 @@
                 <source>2 Columns</source>
             </trans-unit>
             <trans-unit id="ce.grid_2col.description">
-                <source>Two equal columns (6/6)</source>
+                <source>Two columns, ratio adjustable (6/6, 7/5, 8/4 …)</source>
             </trans-unit>
             <trans-unit id="ce.grid_3col">
                 <source>3 Columns</source>
@@ -136,13 +136,13 @@
                 <source>Four equal columns (3/3/3/3)</source>
             </trans-unit>
             <trans-unit id="ce.grid_4_8">
-                <source>Narrow + Wide</source>
+                <source>Narrow + Wide (deprecated)</source>
             </trans-unit>
             <trans-unit id="ce.grid_4_8.description">
                 <source>Sidebar left, content right (4/8)</source>
             </trans-unit>
             <trans-unit id="ce.grid_8_4">
-                <source>Wide + Narrow</source>
+                <source>Wide + Narrow (deprecated)</source>
             </trans-unit>
             <trans-unit id="ce.grid_8_4.description">
                 <source>Content left, sidebar right (8/4)</source>
@@ -1269,6 +1269,55 @@
             </trans-unit>
             <trans-unit id="align.auto">
                 <source>Auto (same as title)</source>
+            </trans-unit>
+            <!-- Grid layout options -->
+            <trans-unit id="grid.palette">
+                <source>Grid layout</source>
+            </trans-unit>
+            <trans-unit id="grid.ratio">
+                <source>Column ratio</source>
+            </trans-unit>
+            <trans-unit id="grid.ratio.description">
+                <source>Width of column 1 / column 2 in 12ths</source>
+            </trans-unit>
+            <trans-unit id="grid.gutter">
+                <source>Gutter</source>
+            </trans-unit>
+            <trans-unit id="grid.gutter.0">
+                <source>0 (none)</source>
+            </trans-unit>
+            <trans-unit id="grid.gutter.4">
+                <source>4 (default)</source>
+            </trans-unit>
+            <trans-unit id="grid.align">
+                <source>Vertical alignment</source>
+            </trans-unit>
+            <trans-unit id="grid.align.stretch">
+                <source>Stretch (equal height)</source>
+            </trans-unit>
+            <trans-unit id="grid.align.start">
+                <source>Top</source>
+            </trans-unit>
+            <trans-unit id="grid.align.center">
+                <source>Center</source>
+            </trans-unit>
+            <trans-unit id="grid.align.end">
+                <source>Bottom</source>
+            </trans-unit>
+            <trans-unit id="grid.breakpoint">
+                <source>Columns side by side from</source>
+            </trans-unit>
+            <trans-unit id="grid.breakpoint.description">
+                <source>Below this width the columns stack</source>
+            </trans-unit>
+            <trans-unit id="grid.breakpoint.sm">
+                <source>Small (≥576px)</source>
+            </trans-unit>
+            <trans-unit id="grid.breakpoint.md">
+                <source>Medium (≥768px, default)</source>
+            </trans-unit>
+            <trans-unit id="grid.breakpoint.lg">
+                <source>Large (≥992px)</source>
             </trans-unit>
         </body>
     </file>

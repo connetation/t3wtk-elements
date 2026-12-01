@@ -20,10 +20,14 @@ tt_content.conn_grid_1col {
     }
 }
 
-# ── 2 equal columns (col-md-6 / col-md-6) ────
+# ── 2 columns (ratio field, default 6/6) ─────
 tt_content.conn_grid_2col =< lib.conn_t3wtk_elements_ce
 tt_content.conn_grid_2col {
     templateName = Grid2Col
+    dataProcessing {
+        10 = Connetation\T3wtkElements\DataProcessing\GridLayoutProcessor
+        10.as = grid
+    }
     variables {
         column1 = CONTENT
         column1 {
@@ -50,6 +54,10 @@ tt_content.conn_grid_2col {
 tt_content.conn_grid_3col =< lib.conn_t3wtk_elements_ce
 tt_content.conn_grid_3col {
     templateName = Grid3Col
+    dataProcessing {
+        10 = Connetation\T3wtkElements\DataProcessing\GridLayoutProcessor
+        10.as = grid
+    }
     variables {
         column1 = CONTENT
         column1 {
@@ -85,6 +93,10 @@ tt_content.conn_grid_3col {
 tt_content.conn_grid_4col =< lib.conn_t3wtk_elements_ce
 tt_content.conn_grid_4col {
     templateName = Grid4Col
+    dataProcessing {
+        10 = Connetation\T3wtkElements\DataProcessing\GridLayoutProcessor
+        10.as = grid
+    }
     variables {
         column1 = CONTENT
         column1 {
@@ -125,10 +137,15 @@ tt_content.conn_grid_4col {
     }
 }
 
-# ── Narrow / Wide (col-md-4 / col-md-8) ──────
+# ── Narrow / Wide (4/8) — deprecated, use conn_grid_2col with ratio 4
+#    (ConsolidateTwoColumnGridsUpdate migrates existing records) ──
 tt_content.conn_grid_4_8 =< lib.conn_t3wtk_elements_ce
 tt_content.conn_grid_4_8 {
     templateName = Grid4_8
+    dataProcessing {
+        10 = Connetation\T3wtkElements\DataProcessing\GridLayoutProcessor
+        10.as = grid
+    }
     variables {
         column1 = CONTENT
         column1 {
@@ -151,10 +168,14 @@ tt_content.conn_grid_4_8 {
     }
 }
 
-# ── Wide / Narrow (col-md-8 / col-md-4) ──────
+# ── Wide / Narrow (8/4) — deprecated, use conn_grid_2col with ratio 8 ──
 tt_content.conn_grid_8_4 =< lib.conn_t3wtk_elements_ce
 tt_content.conn_grid_8_4 {
     templateName = Grid8_4
+    dataProcessing {
+        10 = Connetation\T3wtkElements\DataProcessing\GridLayoutProcessor
+        10.as = grid
+    }
     variables {
         column1 = CONTENT
         column1 {

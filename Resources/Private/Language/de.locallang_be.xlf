@@ -27,6 +27,71 @@
                 <source>Auto (same as title)</source>
                 <target>Automatisch (wie Titel)</target>
             </trans-unit>
+            <!-- Grid layout options -->
+            <trans-unit id="grid.palette">
+                <source>Grid layout</source>
+                <target>Raster-Layout</target>
+            </trans-unit>
+            <trans-unit id="grid.ratio">
+                <source>Column ratio</source>
+                <target>Spaltenverhältnis</target>
+            </trans-unit>
+            <trans-unit id="grid.ratio.description">
+                <source>Width of column 1 / column 2 in 12ths</source>
+                <target>Breite Spalte 1 / Spalte 2 in Zwölfteln</target>
+            </trans-unit>
+            <trans-unit id="grid.gutter">
+                <source>Gutter</source>
+                <target>Abstand zwischen Spalten</target>
+            </trans-unit>
+            <trans-unit id="grid.gutter.0">
+                <source>0 (none)</source>
+                <target>0 (keiner)</target>
+            </trans-unit>
+            <trans-unit id="grid.gutter.4">
+                <source>4 (default)</source>
+                <target>4 (Standard)</target>
+            </trans-unit>
+            <trans-unit id="grid.align">
+                <source>Vertical alignment</source>
+                <target>Vertikale Ausrichtung</target>
+            </trans-unit>
+            <trans-unit id="grid.align.stretch">
+                <source>Stretch (equal height)</source>
+                <target>Strecken (gleiche Höhe)</target>
+            </trans-unit>
+            <trans-unit id="grid.align.start">
+                <source>Top</source>
+                <target>Oben</target>
+            </trans-unit>
+            <trans-unit id="grid.align.center">
+                <source>Center</source>
+                <target>Mitte</target>
+            </trans-unit>
+            <trans-unit id="grid.align.end">
+                <source>Bottom</source>
+                <target>Unten</target>
+            </trans-unit>
+            <trans-unit id="grid.breakpoint">
+                <source>Columns side by side from</source>
+                <target>Spalten nebeneinander ab</target>
+            </trans-unit>
+            <trans-unit id="grid.breakpoint.description">
+                <source>Below this width the columns stack</source>
+                <target>Darunter werden die Spalten untereinander angezeigt</target>
+            </trans-unit>
+            <trans-unit id="grid.breakpoint.sm">
+                <source>Small (≥576px)</source>
+                <target>Klein (≥576px)</target>
+            </trans-unit>
+            <trans-unit id="grid.breakpoint.md">
+                <source>Medium (≥768px, default)</source>
+                <target>Mittel (≥768px, Standard)</target>
+            </trans-unit>
+            <trans-unit id="grid.breakpoint.lg">
+                <source>Large (≥992px)</source>
+                <target>Groß (≥992px)</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

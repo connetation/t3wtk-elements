@@ -1449,6 +1449,9 @@ $registry->configureContainer(
     ))
     ->setIcon('EXT:conn_t3wtk_elements/Resources/Public/Icons/grid-4-8-ce.svg')
     ->setGroup('conn_layout')
+    // Deprecated: superseded by conn_grid_2col + ratio. Still rendered so existing
+    // content keeps working until ConsolidateTwoColumnGridsUpdate has migrated it.
+    ->setRegisterInNewContentElementWizard(false)
 );
 
 $registry->configureContainer(
@@ -1465,8 +1468,99 @@ $registry->configureContainer(
     ))
     ->setIcon('EXT:conn_t3wtk_elements/Resources/Public/Icons/grid-8-4-ce.svg')
     ->setGroup('conn_layout')
+    // Deprecated: superseded by conn_grid_2col + ratio. Still rendered so existing
+    // content keeps working until ConsolidateTwoColumnGridsUpdate has migrated it.
+    ->setRegisterInNewContentElementWizard(false)
 );
 
+
+// ─── Grid layout options (all multi-column containers) ───────────
+// Defaults reproduce the markup rendered before these options existed
+// (row g-4, col-md-*, 6/6), so existing grids render unchanged.
+// Rendered by \Connetation\T3wtkElements\DataProcessing\GridLayoutProcessor.
+$connGridTypes = 'conn_grid_2col,conn_grid_3col,conn_grid_4col,conn_grid_4_8,conn_grid_8_4';
+
+ExtensionManagementUtility::addTCAcolumns('tt_content', [
+    'tx_conn_t3wtk_elements_grid_ratio' => [
+        'label'       => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:grid.ratio',
+        'description' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:grid.ratio.description',
+        'displayCond' => 'FIELD:CType:=:conn_grid_2col',
+        'config' => [
+            'type'       => 'select',
+            'renderType' => 'selectSingle',
+            'default'    => 6,
+            'items'      => [
+                ['label' => '6 / 6', 'value' => 6],
+                ['label' => '7 / 5', 'value' => 7],
+                ['label' => '5 / 7', 'value' => 5],
+                ['label' => '8 / 4', 'value' => 8],
+                ['label' => '4 / 8', 'value' => 4],
+                ['label' => '9 / 3', 'value' => 9],
+                ['label' => '3 / 9', 'value' => 3],
+            ],
+        ],
+    ],
+    'tx_conn_t3wtk_elements_grid_gutter' => [
+        'label'  => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:grid.gutter',
+        'config' => [
+            'type'       => 'select',
+            'renderType' => 'selectSingle',
+            'default'    => 4,
+            'items'      => [
+                ['label' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:grid.gutter.0', 'value' => 0],
+                ['label' => '1', 'value' => 1],
+                ['label' => '2', 'value' => 2],
+                ['label' => '3', 'value' => 3],
+                ['label' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:grid.gutter.4', 'value' => 4],
+                ['label' => '5', 'value' => 5],
+            ],
+        ],
+    ],
+    'tx_conn_t3wtk_elements_grid_align' => [
+        'label'  => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:grid.align',
+        'config' => [
+            'type'       => 'select',
+            'renderType' => 'selectSingle',
+            'default'    => '',
+            'items'      => [
+                ['label' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:grid.align.stretch', 'value' => ''],
+                ['label' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:grid.align.start', 'value' => 'start'],
+                ['label' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:grid.align.center', 'value' => 'center'],
+                ['label' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:grid.align.end', 'value' => 'end'],
+            ],
+        ],
+    ],
+    'tx_conn_t3wtk_elements_grid_breakpoint' => [
+        'label'       => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:grid.breakpoint',
+        'description' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:grid.breakpoint.description',
+        'config' => [
+            'type'       => 'select',
+            'renderType' => 'selectSingle',
+            'default'    => 'md',
+            'items'      => [
+                ['label' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:grid.breakpoint.sm', 'value' => 'sm'],
+                ['label' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:grid.breakpoint.md', 'value' => 'md'],
+                ['label' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:grid.breakpoint.lg', 'value' => 'lg'],
+            ],
+        ],
+    ],
+]);
+
+$GLOBALS['TCA']['tt_content']['palettes']['connGrid'] = [
+    'label'    => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:grid.palette',
+    'showitem' => '
+        tx_conn_t3wtk_elements_grid_ratio, tx_conn_t3wtk_elements_grid_gutter, tx_conn_t3wtk_elements_grid_align,
+        --linebreak--,
+        tx_conn_t3wtk_elements_grid_breakpoint
+    ',
+];
+
+ExtensionManagementUtility::addToAllTCAtypes(
+    'tt_content',
+    '--palette--;;connGrid',
+    $connGridTypes,
+    'after:header'
+);
 
 // ─── Timeline ─────────────────────────────────────────────────────────
 $GLOBALS['TCA']['tt_content']['ctrl']['typeicon_classes']['conn_timeline'] = 'conn-ce-timeline';
