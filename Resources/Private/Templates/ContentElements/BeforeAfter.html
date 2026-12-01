@@ -66,14 +66,14 @@
                      data-direction="{direction}"
                      style="{handleStyle}">
                     <div class="conn-before-after__image conn-before-after__image--after">
-                        <f:image image="{afterFile}" alt="{conn:aiAlt(file: afterFile, alt: afterAlt)}" title="{afterFile.title}" />
+                        <f:image image="{afterFile}" loading="lazy" alt="{conn:aiAlt(file: afterFile, alt: afterAlt)}" title="{afterFile.title}" />
                         {conn:aiLabel(file: afterFile, labelledByAlt: 1, position: aiPosAfter)}
                         <f:if condition="{data.tx_conn_t3wtk_elements_before_after_after_label}">
                             <span class="conn-before-after__label conn-before-after__label--after">{data.tx_conn_t3wtk_elements_before_after_after_label}</span>
                         </f:if>
                     </div>
                     <div class="conn-before-after__image conn-before-after__image--before">
-                        <f:image image="{beforeFile}" alt="{conn:aiAlt(file: beforeFile, alt: beforeAlt)}" title="{beforeFile.title}" />
+                        <f:image image="{beforeFile}" loading="lazy" alt="{conn:aiAlt(file: beforeFile, alt: beforeAlt)}" title="{beforeFile.title}" />
                         {conn:aiLabel(file: beforeFile, labelledByAlt: 1, position: aiPosBefore)}
                         <f:if condition="{data.tx_conn_t3wtk_elements_before_after_before_label}">
                             <span class="conn-before-after__label conn-before-after__label--before">{data.tx_conn_t3wtk_elements_before_after_before_label}</span>

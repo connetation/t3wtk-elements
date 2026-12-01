@@ -23,6 +23,8 @@
 
                     <f:if condition="{settings.indicators}">
                         <div class="carousel-indicators">
+                            <f:comment>First slide image loads eagerly (LCP) — unless the element is hidden on some device ("Visible on"), then lazy so it is not downloaded where hidden.</f:comment>
+                            <f:variable name="eagerFirst" value="{f:if(condition: data.tx_conn_t3wtk_base_hide_on, then: 0, else: 1)}" />
                             <f:for each="{items}" as="item" iteration="iter">
                                 <button type="button"
                                         data-bs-target="#conn-bs-carousel-{data.uid}"
@@ -36,7 +38,7 @@
 
                     <div class="carousel-inner">
                         <f:for each="{items}" as="item" iteration="iter">
-                            <f:render partial="Carousel/Slide" arguments="{item: item, isFirst: iter.isFirst, carouselId: data.uid, settings: settings}" />
+                            <f:render partial="Carousel/Slide" arguments="{item: item, isFirst: iter.isFirst, eagerFirst: eagerFirst, carouselId: data.uid, settings: settings}" />
                         </f:for>
                     </div>
 

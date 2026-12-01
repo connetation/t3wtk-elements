@@ -44,6 +44,19 @@ class VideoHero {
 
         const bgIframe = this.el.querySelector<HTMLIFrameElement>('.conn-video-hero__bg-iframe');
         bgIframe?.addEventListener('load', () => bgIframe.classList.add('conn-video-hero__bg-iframe--ready'));
+
+        // Element hidden on some device ("Visible on"): the template leaves out the
+        // iframe src / video autoplay so nothing loads while hidden. The registry
+        // only runs this once the element is visible, so start the media now.
+        if (bgIframe?.dataset.connSrc && !bgIframe.src) {
+            bgIframe.src = bgIframe.dataset.connSrc;
+        }
+        const bgVideo = this.el.querySelector<HTMLVideoElement>('.conn-video-hero__bg-video[data-conn-autoplay]');
+        if (bgVideo) {
+            bgVideo.preload = 'auto';
+            bgVideo.autoplay = true;
+            bgVideo.play().catch(() => { /* autoplay blocked (e.g. not muted) — poster stays */ });
+        }
     }
 
     private play(): void {

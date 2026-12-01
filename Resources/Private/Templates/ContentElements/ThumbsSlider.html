@@ -28,8 +28,10 @@
         <f:then>
             <div class="swiper conn-thumbs-slider__main">
                 <div class="swiper-wrapper">
+                    <f:comment>First slide image loads eagerly (LCP) — unless the element is hidden on some device ("Visible on"), then lazy so it is not downloaded where hidden.</f:comment>
+                    <f:variable name="eagerFirst" value="{f:if(condition: data.tx_conn_t3wtk_base_hide_on, then: 0, else: 1)}" />
                     <f:for each="{slides}" as="slide" iteration="slideIter">
-                        <f:render partial="ThumbsSlider/Slide" arguments="{slide: slide, isFirst: slideIter.isFirst, data: data}" />
+                        <f:render partial="ThumbsSlider/Slide" arguments="{slide: slide, isFirst: slideIter.isFirst, eagerFirst: eagerFirst, data: data}" />
                     </f:for>
                 </div>
 

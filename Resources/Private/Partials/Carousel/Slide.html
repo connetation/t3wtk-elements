@@ -18,8 +18,8 @@
                                         title="{item.imageFile.title}"
                                         widths="640,960,1280,1920,2560,3840"
                                         sizes="100vw"
-                                        loading="{f:if(condition: isFirst, then: 'eager', else: 'lazy')}"
-                                        fetchpriority="{f:if(condition: isFirst, then: 'high', else: '')}" />
+                                        loading="{f:if(condition: '{isFirst} && {eagerFirst}', then: 'eager', else: 'lazy')}"
+                                        fetchpriority="{f:if(condition: '{isFirst} && {eagerFirst}', then: 'high', else: '')}" />
                 </a>
             </f:then>
             <f:else>
@@ -29,8 +29,8 @@
                                     title="{item.imageFile.title}"
                                     widths="640,960,1280,1920,2560,3840"
                                     sizes="100vw"
-                                    loading="{f:if(condition: isFirst, then: 'eager', else: 'lazy')}"
-                                    fetchpriority="{f:if(condition: isFirst, then: 'high', else: '')}" />
+                                    loading="{f:if(condition: '{isFirst} && {eagerFirst}', then: 'eager', else: 'lazy')}"
+                                    fetchpriority="{f:if(condition: '{isFirst} && {eagerFirst}', then: 'high', else: '')}" />
             </f:else>
         </f:if>
         {conn:aiLabel(file: item.imageFile, labelledByAlt: 1)}

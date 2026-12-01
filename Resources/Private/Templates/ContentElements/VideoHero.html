@@ -84,14 +84,18 @@
                 <f:then>
                     <iframe
                         class="conn-video-hero__bg-iframe"
-                        src="{bgEmbedUrl}"
+                        {f:if(condition: data.tx_conn_t3wtk_base_hide_on, then: 'data-conn-src', else: 'src')}="{bgEmbedUrl}"
                         frameborder="0"
                         allow="autoplay; encrypted-media"
                         tabindex="-1"
                     ></iframe>
                 </f:then>
                 <f:else>
-                    <video class="conn-video-hero__bg-video"{bgAutoplayAttr}{bgMutedAttr} loop playsinline preload="auto">
+                    <f:comment>Hidden on some device ("Visible on"): no autoplay/preload here, video-hero.ts starts it once the element is visible — otherwise the browser downloads the video where it is hidden. Same for the iframe above (data-conn-src).</f:comment>
+                    <f:if condition="{data.tx_conn_t3wtk_base_hide_on}">
+                        <f:then><video class="conn-video-hero__bg-video"{bgMutedAttr} loop playsinline preload="none"{f:if(condition: bgAutoplayAttr, then: ' data-conn-autoplay')}></f:then>
+                        <f:else><video class="conn-video-hero__bg-video"{bgAutoplayAttr}{bgMutedAttr} loop playsinline preload="auto"></f:else>
+                    </f:if>
                         <source src="{media.publicUrl}" type="{media.originalFile.mimeType}" />
                     </video>
                 </f:else>

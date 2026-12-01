@@ -18,7 +18,7 @@
                                                 title="{slide.imageFile.title}"
                                                 widths="640,960,1280,1920,2560,3840"
                                                 sizes="100vw"
-                                                loading="{f:if(condition: isFirst, then: 'eager', else: 'lazy')}" />
+                                                loading="{f:if(condition: '{isFirst} && {eagerFirst}', then: 'eager', else: 'lazy')}" />
                         </a>
                     </f:then>
                     <f:else>
@@ -28,7 +28,7 @@
                                             title="{slide.imageFile.title}"
                                             widths="640,960,1280,1920,2560,3840"
                                             sizes="100vw"
-                                            loading="{f:if(condition: isFirst, then: 'eager', else: 'lazy')}" />
+                                            loading="{f:if(condition: '{isFirst} && {eagerFirst}', then: 'eager', else: 'lazy')}" />
                     </f:else>
                 </f:if>
                 {conn:aiLabel(file: slide.imageFile, labelledByAlt: 1)}

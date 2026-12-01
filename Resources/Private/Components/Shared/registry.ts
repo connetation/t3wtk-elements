@@ -41,6 +41,29 @@ interface PageDef {
 
 type ComponentDef = PerElementDef | PageDef;
 
+/**
+ * Components inside a content element that is hidden on some devices
+ * ("Visible on", wrapper [data-conn-hidden-on] from t3wtk-base's layout)
+ * start only once the element is actually visible: a slider or animation
+ * measured while display:none gets wrong sizes, and initialising it is
+ * wasted work if it never becomes visible on this device. A ResizeObserver
+ * fires when the element gets a size (e.g. a tablet rotated to landscape).
+ * Everything outside such a wrapper starts immediately, as before.
+ */
+function startWhenVisible(el: HTMLElement, factory: ElementFactory): void {
+    if (!el.closest('[data-conn-hidden-on]') || el.getClientRects().length > 0) {
+        factory(el);
+        return;
+    }
+    const observer = new ResizeObserver((entries) => {
+        if (entries.some((entry) => entry.contentRect.width > 0 || entry.contentRect.height > 0)) {
+            observer.disconnect();
+            factory(el);
+        }
+    });
+    observer.observe(el);
+}
+
 class ConnElementsRegistry {
     private readonly defs: ComponentDef[] = [];
     private domReady = false;
@@ -64,7 +87,7 @@ class ConnElementsRegistry {
     register(selector: string, factory: ElementFactory): void {
         this.defs.push({ kind: 'element', selector, factory });
         if (this.domReady) {
-            document.querySelectorAll<HTMLElement>(selector).forEach(factory);
+            document.querySelectorAll<HTMLElement>(selector).forEach((el) => startWhenVisible(el, factory));
         }
     }
 
@@ -87,7 +110,7 @@ class ConnElementsRegistry {
         const isDocument = root === document;
         this.defs.forEach(def => {
             if (def.kind === 'element') {
-                root.querySelectorAll<HTMLElement>(def.selector).forEach(def.factory);
+                root.querySelectorAll<HTMLElement>(def.selector).forEach((el) => startWhenVisible(el, def.factory));
             } else if (isDocument) {
                 def.factory();
             }
@@ -97,7 +120,7 @@ class ConnElementsRegistry {
     private runAll(root: ParentNode): void {
         this.defs.forEach(def => {
             if (def.kind === 'element') {
-                root.querySelectorAll<HTMLElement>(def.selector).forEach(def.factory);
+                root.querySelectorAll<HTMLElement>(def.selector).forEach((el) => startWhenVisible(el, def.factory));
             } else {
                 def.factory();
             }
