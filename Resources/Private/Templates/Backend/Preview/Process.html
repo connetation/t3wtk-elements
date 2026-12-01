@@ -1,0 +1,29 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Page module preview for conn_process (registered in Configuration/page.tsconfig).
+    Gets {record} (resolved Record). Keep it defensive: a PHP \Error here breaks the whole page module.
+</f:comment>
+<f:variable name="L" value="LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:preview." />
+<f:variable name="items" value="{record.tx_conn_t3wtk_elements_process_items}" />
+<f:variable name="settings" value="{record.tx_conn_t3wtk_elements_process_settings.settings}" />
+<div class="conn-be-preview">
+    <f:if condition="{items}">
+        <f:then>
+            <ol class="conn-be-preview__list">
+                <f:for each="{items}" as="item" iteration="it">
+                    <f:if condition="{it.index} < 6"><li>{item.title}</li></f:if>
+                </f:for>
+            </ol>
+            <f:variable name="count"><f:count>{items}</f:count></f:variable>
+            <f:if condition="{count} > 6"><p class="conn-be-preview__more"><f:translate key="{L}more" arguments="{0: '{count - 6}'}" /></p></f:if>
+        </f:then>
+        <f:else><p class="conn-be-preview__empty"><f:translate key="{L}no_steps" /></p></f:else>
+    </f:if>
+    <ul class="conn-be-preview__facts">
+        <li><f:translate key="{L}items" />: <strong><f:count>{items}</f:count></strong></li>
+        <f:if condition="{settings.numbered}"><li class="is-flag"><f:translate key="{L}numbered" /></li></f:if>
+        <f:if condition="{settings.connectorStyle}"><li><f:translate key="{L}connector" />: <strong>{settings.connectorStyle}</strong></li></f:if>
+        <f:if condition="{settings.maxPerRow}"><li><f:translate key="{L}per_row" />: <strong>{settings.maxPerRow}</strong></li></f:if>
+    </ul>
+</div>
+</html>

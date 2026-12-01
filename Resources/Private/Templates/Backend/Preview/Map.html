@@ -1,0 +1,33 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Page module preview for conn_map (registered in Configuration/page.tsconfig).
+    Gets {record} (resolved Record). Keep it defensive: a PHP \Error here breaks the whole page module.
+</f:comment>
+<f:variable name="L" value="LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:preview." />
+<f:variable name="settings" value="{record.tx_conn_t3wtk_elements_map_settings.settings}" />
+<f:variable name="address" value="{settings.contact.address}" />
+<div class="conn-be-preview">
+    <div class="conn-be-preview__pair">
+        <f:if condition="{record.tx_conn_t3wtk_elements_map_illustration_image}"><figure class="conn-be-preview__thumb"><span class="conn-be-preview__thumb-img"><f:for each="{record.tx_conn_t3wtk_elements_map_illustration_image}" as="image" iteration="img"><f:if condition="{img.isFirst}"><f:image image="{image}" width="160c" height="90c" alt="" /></f:if></f:for></span></figure></f:if>
+        <address class="conn-be-preview__address">
+            <f:if condition="{address.company} || {address.street} || {address.city}">
+                <f:then>
+                    <f:if condition="{address.company}"><strong>{address.company}</strong><br></f:if>
+                    <f:if condition="{address.street}">{address.street}<br></f:if>
+                    <f:if condition="{address.zip} || {address.city}">{address.zip} {address.city}<br></f:if>
+                    <f:if condition="{settings.contact.phone}">{settings.contact.phone}<br></f:if>
+                    <f:if condition="{settings.contact.email}">{settings.contact.email}</f:if>
+                </f:then>
+                <f:else><span class="conn-be-preview__muted"><f:translate key="{L}address_from_site" /></span></f:else>
+            </f:if>
+        </address>
+    </div>
+    <ul class="conn-be-preview__facts">
+        <f:if condition="{settings.provider}"><li><f:translate key="{L}provider" />: <strong>{settings.provider}</strong></li></f:if>
+        <f:if condition="{settings.privacyMode}"><li class="is-flag"><f:translate key="{L}privacy_mode" /></li></f:if>
+        <f:if condition="{settings.zoom}"><li><f:translate key="{L}zoom" />: <strong>{settings.zoom}</strong></li></f:if>
+        <f:if condition="{settings.showInfoPanel}"><li class="is-flag"><f:translate key="{L}info_panel" /></li></f:if>
+        <f:if condition="{settings.showDirectionsButton}"><li class="is-flag"><f:translate key="{L}directions" /></li></f:if>
+    </ul>
+</div>
+</html>

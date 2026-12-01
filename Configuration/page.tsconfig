@@ -1,0 +1,31 @@
+# Page module previews for t3wtk content elements (Fluid, rendered by core's
+# FluidBasedContentPreviewRenderer with the resolved {record}).
+# A project can override any of these with its own template path.
+# Templates must stay defensive: a PHP \Error in one breaks the whole page module.
+mod.web_layout.tt_content.preview {
+    conn_before_after = EXT:conn_t3wtk_elements/Resources/Private/Templates/Backend/Preview/BeforeAfter.html
+    conn_bs_accordion = EXT:conn_t3wtk_elements/Resources/Private/Templates/Backend/Preview/Accordion.html
+    conn_bs_card_group = EXT:conn_t3wtk_elements/Resources/Private/Templates/Backend/Preview/CardGroup.html
+    conn_bs_carousel = EXT:conn_t3wtk_elements/Resources/Private/Templates/Backend/Preview/Carousel.html
+    conn_bs_pricing = EXT:conn_t3wtk_elements/Resources/Private/Templates/Backend/Preview/Pricing.html
+    conn_bs_tabs = EXT:conn_t3wtk_elements/Resources/Private/Templates/Backend/Preview/Tabs.html
+    conn_card_stack = EXT:conn_t3wtk_elements/Resources/Private/Templates/Backend/Preview/CardStack.html
+    conn_feature_grid = EXT:conn_t3wtk_elements/Resources/Private/Templates/Backend/Preview/FeatureGrid.html
+    conn_flip_card = EXT:conn_t3wtk_elements/Resources/Private/Templates/Backend/Preview/FlipCard.html
+    conn_lightbox_gallery = EXT:conn_t3wtk_elements/Resources/Private/Templates/Backend/Preview/LightboxGallery.html
+    conn_logo_wall = EXT:conn_t3wtk_elements/Resources/Private/Templates/Backend/Preview/LogoWall.html
+    conn_map = EXT:conn_t3wtk_elements/Resources/Private/Templates/Backend/Preview/Map.html
+    conn_mosaic_gallery = EXT:conn_t3wtk_elements/Resources/Private/Templates/Backend/Preview/MosaicGallery.html
+    conn_people = EXT:conn_t3wtk_elements/Resources/Private/Templates/Backend/Preview/People.html
+    conn_process = EXT:conn_t3wtk_elements/Resources/Private/Templates/Backend/Preview/Process.html
+    conn_shift_carousel = EXT:conn_t3wtk_elements/Resources/Private/Templates/Backend/Preview/ShiftCarousel.html
+    conn_stats = EXT:conn_t3wtk_elements/Resources/Private/Templates/Backend/Preview/Stats.html
+    conn_subpage_cards = EXT:conn_t3wtk_elements/Resources/Private/Templates/Backend/Preview/SubpageCards.html
+    conn_swiper_hero_slider = EXT:conn_t3wtk_elements/Resources/Private/Templates/Backend/Preview/HeroSlider.html
+    conn_swiper_parallax_slider = EXT:conn_t3wtk_elements/Resources/Private/Templates/Backend/Preview/ParallaxSlider.html
+    conn_swiper_slider = EXT:conn_t3wtk_elements/Resources/Private/Templates/Backend/Preview/Slider.html
+    conn_swiper_thumbs_slider = EXT:conn_t3wtk_elements/Resources/Private/Templates/Backend/Preview/ThumbsSlider.html
+    conn_testimonials = EXT:conn_t3wtk_elements/Resources/Private/Templates/Backend/Preview/Testimonials.html
+    conn_timeline = EXT:conn_t3wtk_elements/Resources/Private/Templates/Backend/Preview/Timeline.html
+    conn_video_hero = EXT:conn_t3wtk_elements/Resources/Private/Templates/Backend/Preview/VideoHero.html
+}

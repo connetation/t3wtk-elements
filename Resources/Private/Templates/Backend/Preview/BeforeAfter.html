@@ -1,0 +1,17 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Page module preview for conn_before_after (registered in Configuration/page.tsconfig).
+    Gets {record} (resolved Record). Keep it defensive: a PHP \Error here breaks the whole page module.
+</f:comment>
+<f:variable name="L" value="LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:preview." />
+<div class="conn-be-preview">
+    <div class="conn-be-preview__pair">
+        <figure class="conn-be-preview__thumb"><span class="conn-be-preview__thumb-img"><f:for each="{record.tx_conn_t3wtk_elements_before_after_before}" as="image" iteration="img"><f:if condition="{img.isFirst}"><f:image image="{image}" width="160c" height="90c" alt="" /></f:if></f:for></span><figcaption><f:if condition="{record.tx_conn_t3wtk_elements_before_after_before_label}">{record.tx_conn_t3wtk_elements_before_after_before_label}</f:if></figcaption></figure>
+        <figure class="conn-be-preview__thumb"><span class="conn-be-preview__thumb-img"><f:for each="{record.tx_conn_t3wtk_elements_before_after_after}" as="image" iteration="img"><f:if condition="{img.isFirst}"><f:image image="{image}" width="160c" height="90c" alt="" /></f:if></f:for></span><figcaption><f:if condition="{record.tx_conn_t3wtk_elements_before_after_after_label}">{record.tx_conn_t3wtk_elements_before_after_after_label}</f:if></figcaption></figure>
+    </div>
+    <ul class="conn-be-preview__facts">
+        <f:if condition="{record.tx_conn_t3wtk_elements_before_after_direction}"><li><f:translate key="{L}direction" />: <strong>{record.tx_conn_t3wtk_elements_before_after_direction}</strong></li></f:if>
+        <f:if condition="{record.tx_conn_t3wtk_elements_before_after_start}"><li><f:translate key="{L}start" />: <strong>{record.tx_conn_t3wtk_elements_before_after_start}&nbsp;%</strong></li></f:if>
+    </ul>
+</div>
+</html>

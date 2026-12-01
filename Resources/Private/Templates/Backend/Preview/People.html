@@ -1,0 +1,44 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" xmlns:conn="http://typo3.org/ns/Connetation/T3wtkElements/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Page module preview for conn_people (registered in Configuration/page.tsconfig).
+    Gets {record} (resolved Record). Keep it defensive: a PHP \Error here breaks the whole page module.
+</f:comment>
+<f:variable name="L" value="LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:preview." />
+<f:variable name="settings" value="{record.tx_conn_t3wtk_elements_people_settings.settings}" />
+<f:if condition="{settings.source} == 'folder'">
+    <f:then>
+        <f:for each="{settings.folder}" as="folderRecord" iteration="fi"><f:if condition="{fi.isFirst}"><f:variable name="folderRecordFound" value="{folderRecord}" /></f:if></f:for>
+        <f:if condition="{folderRecordFound.uid}"><f:variable name="result" value="{conn:backend.peopleInFolder(folder: folderRecordFound.uid, limit: 8)}" /></f:if>
+        <f:variable name="people" value="{result.people}" />
+        <f:variable name="total" value="{f:if(condition: result.total, then: result.total, else: 0)}" />
+    </f:then>
+    <f:else>
+        <f:variable name="people" value="{settings.people}" />
+        <f:variable name="total"><f:count>{settings.people}</f:count></f:variable>
+    </f:else>
+</f:if>
+<div class="conn-be-preview">
+    <f:if condition="{people}">
+        <f:then>
+            <div class="conn-be-preview__people">
+                <f:for each="{people}" as="person" iteration="it">
+                    <f:if condition="{it.index} < 8">
+                        <figure class="conn-be-preview__person">
+                            <span class="conn-be-preview__avatar"><f:for each="{person.image}" as="image" iteration="img"><f:if condition="{img.isFirst}"><f:image image="{image}" width="64c" height="64c" alt="" /></f:if></f:for></span>
+                            <figcaption><strong>{person.name}</strong><f:if condition="{person.role}"><span class="conn-be-preview__muted">{person.role}</span></f:if></figcaption>
+                        </figure>
+                    </f:if>
+                </f:for>
+            </div>
+            <f:if condition="{total} > 8"><p class="conn-be-preview__more"><f:translate key="{L}more" arguments="{0: '{total - 8}'}" /></p></f:if>
+        </f:then>
+        <f:else><p class="conn-be-preview__empty"><f:translate key="{L}no_people" /></p></f:else>
+    </f:if>
+    <ul class="conn-be-preview__facts">
+        <li><f:translate key="{L}people" />: <strong>{total}</strong></li>
+        <f:if condition="{settings.source} == 'folder'"><f:then><li><f:translate key="{L}source" />: <strong><f:translate key="{L}source_folder" /><f:if condition="{folderRecordFound.title}"> “{folderRecordFound.title}”</f:if></strong></li></f:then><f:else><li><f:translate key="{L}source" />: <strong><f:translate key="{L}source_manual" /></strong></li></f:else></f:if>
+        <f:if condition="{settings.style}"><li><f:translate key="{L}style" />: <strong>{settings.style}</strong></li></f:if>
+        <f:if condition="{settings.columns}"><li><f:translate key="{L}columns" />: <strong>{settings.columns -> f:split(separator: ',') -> f:first()}</strong></li></f:if>
+    </ul>
+</div>
+</html>

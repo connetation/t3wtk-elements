@@ -1,0 +1,31 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Page module preview for conn_bs_accordion (registered in Configuration/page.tsconfig).
+    Gets {record} (resolved Record). Keep it defensive: a PHP \Error here breaks the whole page module.
+</f:comment>
+<f:variable name="L" value="LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:preview." />
+<f:variable name="items" value="{record.tx_conn_t3wtk_elements_accordion_items}" />
+<f:variable name="settings" value="{record.tx_conn_t3wtk_elements_accordion_settings.settings}" />
+<f:variable name="max" value="6" />
+<div class="conn-be-preview">
+    <f:if condition="{items}">
+        <f:then>
+            <ol class="conn-be-preview__list">
+                <f:for each="{items}" as="item" iteration="it">
+                    <f:if condition="{it.index} < {max}"><li>{item.title}</li></f:if>
+                </f:for>
+            </ol>
+            <f:variable name="count"><f:count>{items}</f:count></f:variable>
+            <f:if condition="{count} > {max}"><p class="conn-be-preview__more"><f:translate key="{L}more" arguments="{0: '{count - max}'}" /></p></f:if>
+        </f:then>
+        <f:else><p class="conn-be-preview__empty"><f:translate key="{L}no_items" /></p></f:else>
+    </f:if>
+    <ul class="conn-be-preview__facts">
+        <li><f:translate key="{L}items" />: <strong><f:count>{items}</f:count></strong></li>
+        <f:if condition="{settings.style}"><li><f:translate key="{L}style" />: <strong>{settings.style}</strong></li></f:if>
+        <f:if condition="{settings.useAsFaq}"><li class="is-flag"><f:translate key="{L}faq_schema" /></li></f:if>
+        <f:if condition="{settings.alwaysOpen}"><li class="is-flag"><f:translate key="{L}multiple_open" /></li></f:if>
+        <f:if condition="{settings.collapseAll}"><li class="is-flag"><f:translate key="{L}start_collapsed" /></li></f:if>
+    </ul>
+</div>
+</html>

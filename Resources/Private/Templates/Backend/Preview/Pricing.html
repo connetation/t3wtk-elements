@@ -1,0 +1,32 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Page module preview for conn_bs_pricing (registered in Configuration/page.tsconfig).
+    Gets {record} (resolved Record). Keep it defensive: a PHP \Error here breaks the whole page module.
+</f:comment>
+<f:variable name="L" value="LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:preview." />
+<f:variable name="tiers" value="{record.tx_conn_t3wtk_elements_pricing_tiers}" />
+<f:variable name="settings" value="{record.tx_conn_t3wtk_elements_pricing_settings.settings}" />
+<div class="conn-be-preview">
+    <f:if condition="{tiers}">
+        <f:then>
+            <div class="conn-be-preview__tiers">
+                <f:for each="{tiers}" as="tier">
+                    <div class="conn-be-preview__tier{f:if(condition: tier.featured, then: ' is-featured')}">
+                        <f:if condition="{tier.featured}">
+                            <span class="conn-be-preview__badge"><f:if condition="{tier.badge_text}"><f:then>{tier.badge_text}</f:then><f:else><f:translate key="{L}featured" /></f:else></f:if></span>
+                        </f:if>
+                        <span class="conn-be-preview__tier-name">{tier.name}</span>
+                        <span class="conn-be-preview__tier-price">{tier.currency}{tier.amount}<f:if condition="{tier.period}"><small> / {tier.period}</small></f:if></span>
+                    </div>
+                </f:for>
+            </div>
+        </f:then>
+        <f:else><p class="conn-be-preview__empty"><f:translate key="{L}no_tiers" /></p></f:else>
+    </f:if>
+    <ul class="conn-be-preview__facts">
+        <li><f:translate key="{L}tiers" />: <strong><f:count>{tiers}</f:count></strong></li>
+        <f:if condition="{settings.style}"><li><f:translate key="{L}style" />: <strong>{settings.style}</strong></li></f:if>
+        <f:if condition="{settings.columns}"><li><f:translate key="{L}per_row" />: <strong>{settings.columns -> f:split(separator: ',') -> f:first()}</strong></li></f:if>
+    </ul>
+</div>
+</html>

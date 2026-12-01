@@ -1,0 +1,29 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Page module preview for conn_feature_grid (registered in Configuration/page.tsconfig).
+    Gets {record} (resolved Record). Keep it defensive: a PHP \Error here breaks the whole page module.
+</f:comment>
+<f:variable name="L" value="LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:preview." />
+<f:variable name="items" value="{record.tx_conn_t3wtk_elements_feature_grid_items}" />
+<f:variable name="settings" value="{record.tx_conn_t3wtk_elements_feature_grid_settings.settings}" />
+<div class="conn-be-preview">
+    <f:if condition="{items}">
+        <f:then>
+            <ol class="conn-be-preview__list">
+                <f:for each="{items}" as="item" iteration="it">
+                    <f:if condition="{it.index} < 6"><li>{item.title}</li></f:if>
+                </f:for>
+            </ol>
+            <f:variable name="count"><f:count>{items}</f:count></f:variable>
+            <f:if condition="{count} > 6"><p class="conn-be-preview__more"><f:translate key="{L}more" arguments="{0: '{count - 6}'}" /></p></f:if>
+        </f:then>
+        <f:else><p class="conn-be-preview__empty"><f:translate key="{L}no_items" /></p></f:else>
+    </f:if>
+    <ul class="conn-be-preview__facts">
+        <li><f:translate key="{L}items" />: <strong><f:count>{items}</f:count></strong></li>
+        <f:if condition="{settings.variant}"><li><f:translate key="{L}variant" />: <strong>{settings.variant}</strong></li></f:if>
+        <f:if condition="{settings.columns}"><li><f:translate key="{L}columns" />: <strong>{settings.columns -> f:split(separator: ',') -> f:first()}</strong></li></f:if>
+        <f:if condition="{settings.iconStyle}"><li><f:translate key="{L}icon_style" />: <strong>{settings.iconStyle}</strong></li></f:if>
+    </ul>
+</div>
+</html>

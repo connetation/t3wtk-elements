@@ -1,0 +1,35 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Page module preview for conn_testimonials (registered in Configuration/page.tsconfig).
+    Gets {record} (resolved Record). Keep it defensive: a PHP \Error here breaks the whole page module.
+</f:comment>
+<f:variable name="L" value="LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:preview." />
+<f:variable name="items" value="{record.tx_conn_t3wtk_elements_testimonials_items}" />
+<f:variable name="settings" value="{record.tx_conn_t3wtk_elements_testimonials_settings.settings}" />
+<div class="conn-be-preview">
+    <f:if condition="{items}">
+        <f:then>
+            <div class="conn-be-preview__quotes">
+                <f:for each="{items}" as="item" iteration="it">
+                    <f:if condition="{it.index} < 2">
+                        <blockquote class="conn-be-preview__quote">
+                            <p>“{item.quote -> f:format.stripTags() -> f:format.crop(maxCharacters: 140)}”</p>
+                            <footer>{item.author_name}<f:if condition="{item.author_role}">, {item.author_role}</f:if><f:if condition="{item.rating}"> · ★ {item.rating}/5</f:if></footer>
+                        </blockquote>
+                    </f:if>
+                </f:for>
+            </div>
+            <f:variable name="count"><f:count>{items}</f:count></f:variable>
+            <f:if condition="{count} > 2"><p class="conn-be-preview__more"><f:translate key="{L}more" arguments="{0: '{count - 2}'}" /></p></f:if>
+        </f:then>
+        <f:else><p class="conn-be-preview__empty"><f:translate key="{L}no_testimonials" /></p></f:else>
+    </f:if>
+    <ul class="conn-be-preview__facts">
+        <li><f:translate key="{L}items" />: <strong><f:count>{items}</f:count></strong></li>
+        <f:if condition="{settings.layout}"><li><f:translate key="{L}layout" />: <strong>{settings.layout}</strong></li></f:if>
+        <f:if condition="{settings.columns}"><li><f:translate key="{L}columns" />: <strong>{settings.columns -> f:split(separator: ',') -> f:first()}</strong></li></f:if>
+        <f:if condition="{settings.showRating}"><li class="is-flag"><f:translate key="{L}rating" /></li></f:if>
+        <li><f:translate key="{L}autoplay" />: <strong><f:if condition="{settings.autoplay}"><f:then><f:translate key="{L}on" /><f:if condition="{settings.autoplayDelay}"> ({settings.autoplayDelay}&nbsp;ms)</f:if></f:then><f:else><f:translate key="{L}off" /></f:else></f:if></strong></li>
+    </ul>
+</div>
+</html>

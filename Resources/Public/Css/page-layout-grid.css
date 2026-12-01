@@ -1,0 +1,30 @@
+/*
+ * Connetation T3WTK – backend page module: "2 Columns" grid at its real ratio.
+ *
+ * Templates/Backend/Container/RatioGrid.html renders the grid table with
+ * data-conn-grid-ratio="<width of column 1 in 12ths>" and no <colgroup>.
+ * With a fixed table layout the browser takes the widths of the first row,
+ * set here per ratio. Core caps page-module columns at max-width: 300px,
+ * which is lifted for these direct columns only; core's min-width stays.
+ */
+table[data-conn-grid-ratio] {
+    table-layout: fixed;
+    width: 100%;
+}
+table[data-conn-grid-ratio] > tbody > tr > td.t3-page-column {
+    max-width: none;
+}
+table[data-conn-grid-ratio="3"] > tbody > tr > td.t3-page-column:first-child { width: 25%; }
+table[data-conn-grid-ratio="3"] > tbody > tr > td.t3-page-column:last-child { width: 75%; }
+table[data-conn-grid-ratio="4"] > tbody > tr > td.t3-page-column:first-child { width: 33.3333%; }
+table[data-conn-grid-ratio="4"] > tbody > tr > td.t3-page-column:last-child { width: 66.6667%; }
+table[data-conn-grid-ratio="5"] > tbody > tr > td.t3-page-column:first-child { width: 41.6667%; }
+table[data-conn-grid-ratio="5"] > tbody > tr > td.t3-page-column:last-child { width: 58.3333%; }
+table[data-conn-grid-ratio="6"] > tbody > tr > td.t3-page-column:first-child { width: 50%; }
+table[data-conn-grid-ratio="6"] > tbody > tr > td.t3-page-column:last-child { width: 50%; }
+table[data-conn-grid-ratio="7"] > tbody > tr > td.t3-page-column:first-child { width: 58.3333%; }
+table[data-conn-grid-ratio="7"] > tbody > tr > td.t3-page-column:last-child { width: 41.6667%; }
+table[data-conn-grid-ratio="8"] > tbody > tr > td.t3-page-column:first-child { width: 66.6667%; }
+table[data-conn-grid-ratio="8"] > tbody > tr > td.t3-page-column:last-child { width: 33.3333%; }
+table[data-conn-grid-ratio="9"] > tbody > tr > td.t3-page-column:first-child { width: 75%; }
+table[data-conn-grid-ratio="9"] > tbody > tr > td.t3-page-column:last-child { width: 25%; }

@@ -1308,6 +1308,232 @@
             <trans-unit id="grid.preview.reversed">
                 <source>column 2 first</source>
             </trans-unit>
+            <!-- Page module previews -->
+            <trans-unit id="preview.slides">
+                <source>Slides</source>
+            </trans-unit>
+            <trans-unit id="preview.no_slides">
+                <source>No slides yet</source>
+            </trans-unit>
+            <trans-unit id="preview.autoplay">
+                <source>Autoplay</source>
+            </trans-unit>
+            <trans-unit id="preview.on">
+                <source>on</source>
+            </trans-unit>
+            <trans-unit id="preview.off">
+                <source>off</source>
+            </trans-unit>
+            <trans-unit id="preview.effect">
+                <source>Effect</source>
+            </trans-unit>
+            <trans-unit id="preview.height">
+                <source>Height</source>
+            </trans-unit>
+            <trans-unit id="preview.tiers">
+                <source>Tiers</source>
+            </trans-unit>
+            <trans-unit id="preview.no_tiers">
+                <source>No tiers yet</source>
+            </trans-unit>
+            <trans-unit id="preview.featured">
+                <source>Featured</source>
+            </trans-unit>
+            <trans-unit id="preview.style">
+                <source>Style</source>
+            </trans-unit>
+            <trans-unit id="preview.per_row">
+                <source>Per row</source>
+            </trans-unit>
+            <trans-unit id="preview.items">
+                <source>Items</source>
+            </trans-unit>
+            <trans-unit id="preview.no_items">
+                <source>No items yet</source>
+            </trans-unit>
+            <trans-unit id="preview.more">
+                <source>+ %s more</source>
+            </trans-unit>
+            <trans-unit id="preview.faq_schema">
+                <source>FAQ schema</source>
+            </trans-unit>
+            <trans-unit id="preview.multiple_open">
+                <source>Multiple open</source>
+            </trans-unit>
+            <trans-unit id="preview.start_collapsed">
+                <source>Starts collapsed</source>
+            </trans-unit>
+            <trans-unit id="preview.per_view">
+                <source>Slides per view</source>
+            </trans-unit>
+            <trans-unit id="preview.loop">
+                <source>Loop</source>
+            </trans-unit>
+            <trans-unit id="preview.thumbs_per_view">
+                <source>Thumbnails per view</source>
+            </trans-unit>
+            <trans-unit id="preview.lightbox">
+                <source>Lightbox</source>
+            </trans-unit>
+            <trans-unit id="preview.background">
+                <source>Background</source>
+            </trans-unit>
+            <trans-unit id="preview.aspect_ratio">
+                <source>Aspect ratio</source>
+            </trans-unit>
+            <trans-unit id="preview.fade">
+                <source>Fade</source>
+            </trans-unit>
+            <trans-unit id="preview.controls">
+                <source>Arrows</source>
+            </trans-unit>
+            <trans-unit id="preview.indicators">
+                <source>Indicators</source>
+            </trans-unit>
+            <trans-unit id="preview.navigation">
+                <source>Navigation</source>
+            </trans-unit>
+            <trans-unit id="preview.text_position">
+                <source>Text position</source>
+            </trans-unit>
+            <trans-unit id="preview.columns">
+                <source>Columns</source>
+            </trans-unit>
+            <trans-unit id="preview.gap">
+                <source>Gap</source>
+            </trans-unit>
+            <trans-unit id="preview.fit">
+                <source>Fit</source>
+            </trans-unit>
+            <trans-unit id="preview.layout">
+                <source>Layout</source>
+            </trans-unit>
+            <trans-unit id="preview.hover">
+                <source>Hover</source>
+            </trans-unit>
+            <trans-unit id="preview.item_style">
+                <source>Item style</source>
+            </trans-unit>
+            <trans-unit id="preview.grayscale">
+                <source>Grayscale</source>
+            </trans-unit>
+            <trans-unit id="preview.no_images">
+                <source>No images yet</source>
+            </trans-unit>
+            <trans-unit id="preview.no_logos">
+                <source>No logos yet</source>
+            </trans-unit>
+            <trans-unit id="preview.no_cards">
+                <source>No cards yet</source>
+            </trans-unit>
+            <trans-unit id="preview.variant">
+                <source>Variant</source>
+            </trans-unit>
+            <trans-unit id="preview.icon_style">
+                <source>Icon style</source>
+            </trans-unit>
+            <trans-unit id="preview.justified">
+                <source>Full width</source>
+            </trans-unit>
+            <trans-unit id="preview.numbered">
+                <source>Numbered</source>
+            </trans-unit>
+            <trans-unit id="preview.connector">
+                <source>Connector</source>
+            </trans-unit>
+            <trans-unit id="preview.no_steps">
+                <source>No steps yet</source>
+            </trans-unit>
+            <trans-unit id="preview.sort">
+                <source>Sorting</source>
+            </trans-unit>
+            <trans-unit id="preview.no_entries">
+                <source>No entries yet</source>
+            </trans-unit>
+            <trans-unit id="preview.trigger">
+                <source>Trigger</source>
+            </trans-unit>
+            <trans-unit id="preview.direction">
+                <source>Direction</source>
+            </trans-unit>
+            <trans-unit id="preview.ratio">
+                <source>Format</source>
+            </trans-unit>
+            <trans-unit id="preview.countup">
+                <source>Count-up animation</source>
+            </trans-unit>
+            <trans-unit id="preview.rating">
+                <source>Rating</source>
+            </trans-unit>
+            <trans-unit id="preview.no_testimonials">
+                <source>No testimonials yet</source>
+            </trans-unit>
+            <trans-unit id="preview.people">
+                <source>People</source>
+            </trans-unit>
+            <trans-unit id="preview.no_people">
+                <source>No people selected</source>
+            </trans-unit>
+            <trans-unit id="preview.source">
+                <source>Source</source>
+            </trans-unit>
+            <trans-unit id="preview.source_folder">
+                <source>Folder</source>
+            </trans-unit>
+            <trans-unit id="preview.source_manual">
+                <source>Manual selection</source>
+            </trans-unit>
+            <trans-unit id="preview.start">
+                <source>Start position</source>
+            </trans-unit>
+            <trans-unit id="preview.mode">
+                <source>Mode</source>
+            </trans-unit>
+            <trans-unit id="preview.overlay">
+                <source>Overlay</source>
+            </trans-unit>
+            <trans-unit id="preview.tag">
+                <source>Tag</source>
+            </trans-unit>
+            <trans-unit id="preview.button">
+                <source>Button</source>
+            </trans-unit>
+            <trans-unit id="preview.address_from_site">
+                <source>Address from site settings</source>
+            </trans-unit>
+            <trans-unit id="preview.provider">
+                <source>Provider</source>
+            </trans-unit>
+            <trans-unit id="preview.privacy_mode">
+                <source>Privacy mode</source>
+            </trans-unit>
+            <trans-unit id="preview.zoom">
+                <source>Zoom</source>
+            </trans-unit>
+            <trans-unit id="preview.info_panel">
+                <source>Info panel</source>
+            </trans-unit>
+            <trans-unit id="preview.directions">
+                <source>Directions button</source>
+            </trans-unit>
+            <trans-unit id="preview.source_subpages">
+                <source>Subpages of these pages:</source>
+            </trans-unit>
+            <trans-unit id="preview.source_selected">
+                <source>These pages:</source>
+            </trans-unit>
+            <trans-unit id="preview.source_current">
+                <source>Subpages of the current page</source>
+            </trans-unit>
+            <trans-unit id="preview.no_pages">
+                <source>No pages selected</source>
+            </trans-unit>
+            <trans-unit id="preview.order">
+                <source>Order</source>
+            </trans-unit>
+            <trans-unit id="preview.max_items">
+                <source>Max. items</source>
+            </trans-unit>
             <trans-unit id="grid.palette">
                 <source>Grid layout</source>
             </trans-unit>

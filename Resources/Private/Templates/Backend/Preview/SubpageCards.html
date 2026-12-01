@@ -1,0 +1,33 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Page module preview for conn_subpage_cards (registered in Configuration/page.tsconfig).
+    Gets {record} (resolved Record). Keep it defensive: a PHP \Error here breaks the whole page module.
+</f:comment>
+<f:variable name="L" value="LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:preview." />
+<f:variable name="settings" value="{record.tx_conn_t3wtk_elements_subpage_cards_settings.settings}" />
+<f:variable name="source" value="{record.tx_conn_t3wtk_elements_subpage_cards_source}" />
+<div class="conn-be-preview">
+    <f:if condition="{source}">
+        <f:then>
+            <p class="conn-be-preview__muted"><f:if condition="{source} == 'subpages'"><f:then><f:translate key="{L}source_subpages" /></f:then><f:else><f:translate key="{L}source_selected" /></f:else></f:if></p>
+            <f:if condition="{record.pages}">
+                <f:then>
+                    <ul class="conn-be-preview__list conn-be-preview__list--plain">
+                        <f:for each="{record.pages}" as="page" iteration="it"><f:if condition="{it.index} < 6"><li>{page.title}</li></f:if></f:for>
+                    </ul>
+                    <f:variable name="count"><f:count>{record.pages}</f:count></f:variable>
+                    <f:if condition="{count} > 6"><p class="conn-be-preview__more"><f:translate key="{L}more" arguments="{0: '{count - 6}'}" /></p></f:if>
+                </f:then>
+                <f:else><p class="conn-be-preview__empty"><f:translate key="{L}no_pages" /></p></f:else>
+            </f:if>
+        </f:then>
+        <f:else><p class="conn-be-preview__muted"><f:translate key="{L}source_current" /></p></f:else>
+    </f:if>
+    <ul class="conn-be-preview__facts">
+        <f:if condition="{settings.columns}"><li><f:translate key="{L}columns" />: <strong>{settings.columns -> f:split(separator: ',') -> f:first()}</strong></li></f:if>
+        <f:if condition="{settings.style}"><li><f:translate key="{L}style" />: <strong>{settings.style}</strong></li></f:if>
+        <f:if condition="{settings.orderBy}"><li><f:translate key="{L}order" />: <strong>{settings.orderBy}</strong></li></f:if>
+        <f:if condition="{settings.maxItems}"><li><f:translate key="{L}max_items" />: <strong>{settings.maxItems}</strong></li></f:if>
+    </ul>
+</div>
+</html>

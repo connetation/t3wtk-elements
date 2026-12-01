@@ -93,6 +93,307 @@
                 <source>column 2 first</source>
                 <target>Spalte 2 zuerst</target>
             </trans-unit>
+            <!-- Page module previews -->
+            <trans-unit id="preview.slides">
+                <source>Slides</source>
+                <target>Slides</target>
+            </trans-unit>
+            <trans-unit id="preview.no_slides">
+                <source>No slides yet</source>
+                <target>Noch keine Slides</target>
+            </trans-unit>
+            <trans-unit id="preview.autoplay">
+                <source>Autoplay</source>
+                <target>Autoplay</target>
+            </trans-unit>
+            <trans-unit id="preview.on">
+                <source>on</source>
+                <target>an</target>
+            </trans-unit>
+            <trans-unit id="preview.off">
+                <source>off</source>
+                <target>aus</target>
+            </trans-unit>
+            <trans-unit id="preview.effect">
+                <source>Effect</source>
+                <target>Effekt</target>
+            </trans-unit>
+            <trans-unit id="preview.height">
+                <source>Height</source>
+                <target>Höhe</target>
+            </trans-unit>
+            <trans-unit id="preview.tiers">
+                <source>Tiers</source>
+                <target>Pakete</target>
+            </trans-unit>
+            <trans-unit id="preview.no_tiers">
+                <source>No tiers yet</source>
+                <target>Noch keine Pakete</target>
+            </trans-unit>
+            <trans-unit id="preview.featured">
+                <source>Featured</source>
+                <target>Empfohlen</target>
+            </trans-unit>
+            <trans-unit id="preview.style">
+                <source>Style</source>
+                <target>Stil</target>
+            </trans-unit>
+            <trans-unit id="preview.per_row">
+                <source>Per row</source>
+                <target>Pro Zeile</target>
+            </trans-unit>
+            <trans-unit id="preview.items">
+                <source>Items</source>
+                <target>Einträge</target>
+            </trans-unit>
+            <trans-unit id="preview.no_items">
+                <source>No items yet</source>
+                <target>Noch keine Einträge</target>
+            </trans-unit>
+            <trans-unit id="preview.more">
+                <source>+ %s more</source>
+                <target>+ %s weitere</target>
+            </trans-unit>
+            <trans-unit id="preview.faq_schema">
+                <source>FAQ schema</source>
+                <target>FAQ-Schema</target>
+            </trans-unit>
+            <trans-unit id="preview.multiple_open">
+                <source>Multiple open</source>
+                <target>Mehrere offen</target>
+            </trans-unit>
+            <trans-unit id="preview.start_collapsed">
+                <source>Starts collapsed</source>
+                <target>Startet geschlossen</target>
+            </trans-unit>
+            <trans-unit id="preview.per_view">
+                <source>Slides per view</source>
+                <target>Slides pro Ansicht</target>
+            </trans-unit>
+            <trans-unit id="preview.loop">
+                <source>Loop</source>
+                <target>Endlos</target>
+            </trans-unit>
+            <trans-unit id="preview.thumbs_per_view">
+                <source>Thumbnails per view</source>
+                <target>Thumbnails pro Ansicht</target>
+            </trans-unit>
+            <trans-unit id="preview.lightbox">
+                <source>Lightbox</source>
+                <target>Lightbox</target>
+            </trans-unit>
+            <trans-unit id="preview.background">
+                <source>Background</source>
+                <target>Hintergrund</target>
+            </trans-unit>
+            <trans-unit id="preview.aspect_ratio">
+                <source>Aspect ratio</source>
+                <target>Seitenverhältnis</target>
+            </trans-unit>
+            <trans-unit id="preview.fade">
+                <source>Fade</source>
+                <target>Überblenden</target>
+            </trans-unit>
+            <trans-unit id="preview.controls">
+                <source>Arrows</source>
+                <target>Pfeile</target>
+            </trans-unit>
+            <trans-unit id="preview.indicators">
+                <source>Indicators</source>
+                <target>Indikatoren</target>
+            </trans-unit>
+            <trans-unit id="preview.navigation">
+                <source>Navigation</source>
+                <target>Navigation</target>
+            </trans-unit>
+            <trans-unit id="preview.text_position">
+                <source>Text position</source>
+                <target>Textposition</target>
+            </trans-unit>
+            <trans-unit id="preview.columns">
+                <source>Columns</source>
+                <target>Spalten</target>
+            </trans-unit>
+            <trans-unit id="preview.gap">
+                <source>Gap</source>
+                <target>Abstand</target>
+            </trans-unit>
+            <trans-unit id="preview.fit">
+                <source>Fit</source>
+                <target>Einpassung</target>
+            </trans-unit>
+            <trans-unit id="preview.layout">
+                <source>Layout</source>
+                <target>Layout</target>
+            </trans-unit>
+            <trans-unit id="preview.hover">
+                <source>Hover</source>
+                <target>Hover</target>
+            </trans-unit>
+            <trans-unit id="preview.item_style">
+                <source>Item style</source>
+                <target>Darstellung</target>
+            </trans-unit>
+            <trans-unit id="preview.grayscale">
+                <source>Grayscale</source>
+                <target>Graustufen</target>
+            </trans-unit>
+            <trans-unit id="preview.no_images">
+                <source>No images yet</source>
+                <target>Noch keine Bilder</target>
+            </trans-unit>
+            <trans-unit id="preview.no_logos">
+                <source>No logos yet</source>
+                <target>Noch keine Logos</target>
+            </trans-unit>
+            <trans-unit id="preview.no_cards">
+                <source>No cards yet</source>
+                <target>Noch keine Karten</target>
+            </trans-unit>
+            <trans-unit id="preview.variant">
+                <source>Variant</source>
+                <target>Variante</target>
+            </trans-unit>
+            <trans-unit id="preview.icon_style">
+                <source>Icon style</source>
+                <target>Icon-Stil</target>
+            </trans-unit>
+            <trans-unit id="preview.justified">
+                <source>Full width</source>
+                <target>Volle Breite</target>
+            </trans-unit>
+            <trans-unit id="preview.numbered">
+                <source>Numbered</source>
+                <target>Nummeriert</target>
+            </trans-unit>
+            <trans-unit id="preview.connector">
+                <source>Connector</source>
+                <target>Verbindungslinie</target>
+            </trans-unit>
+            <trans-unit id="preview.no_steps">
+                <source>No steps yet</source>
+                <target>Noch keine Schritte</target>
+            </trans-unit>
+            <trans-unit id="preview.sort">
+                <source>Sorting</source>
+                <target>Sortierung</target>
+            </trans-unit>
+            <trans-unit id="preview.no_entries">
+                <source>No entries yet</source>
+                <target>Noch keine Einträge</target>
+            </trans-unit>
+            <trans-unit id="preview.trigger">
+                <source>Trigger</source>
+                <target>Auslöser</target>
+            </trans-unit>
+            <trans-unit id="preview.direction">
+                <source>Direction</source>
+                <target>Richtung</target>
+            </trans-unit>
+            <trans-unit id="preview.ratio">
+                <source>Format</source>
+                <target>Format</target>
+            </trans-unit>
+            <trans-unit id="preview.countup">
+                <source>Count-up animation</source>
+                <target>Hochzähl-Animation</target>
+            </trans-unit>
+            <trans-unit id="preview.rating">
+                <source>Rating</source>
+                <target>Bewertung</target>
+            </trans-unit>
+            <trans-unit id="preview.no_testimonials">
+                <source>No testimonials yet</source>
+                <target>Noch keine Kundenstimmen</target>
+            </trans-unit>
+            <trans-unit id="preview.people">
+                <source>People</source>
+                <target>Personen</target>
+            </trans-unit>
+            <trans-unit id="preview.no_people">
+                <source>No people selected</source>
+                <target>Keine Personen ausgewählt</target>
+            </trans-unit>
+            <trans-unit id="preview.source">
+                <source>Source</source>
+                <target>Quelle</target>
+            </trans-unit>
+            <trans-unit id="preview.source_folder">
+                <source>Folder</source>
+                <target>Ordner</target>
+            </trans-unit>
+            <trans-unit id="preview.source_manual">
+                <source>Manual selection</source>
+                <target>Manuelle Auswahl</target>
+            </trans-unit>
+            <trans-unit id="preview.start">
+                <source>Start position</source>
+                <target>Startposition</target>
+            </trans-unit>
+            <trans-unit id="preview.mode">
+                <source>Mode</source>
+                <target>Modus</target>
+            </trans-unit>
+            <trans-unit id="preview.overlay">
+                <source>Overlay</source>
+                <target>Abdunkelung</target>
+            </trans-unit>
+            <trans-unit id="preview.tag">
+                <source>Tag</source>
+                <target>Tag</target>
+            </trans-unit>
+            <trans-unit id="preview.button">
+                <source>Button</source>
+                <target>Button</target>
+            </trans-unit>
+            <trans-unit id="preview.address_from_site">
+                <source>Address from site settings</source>
+                <target>Adresse aus den Site-Einstellungen</target>
+            </trans-unit>
+            <trans-unit id="preview.provider">
+                <source>Provider</source>
+                <target>Anbieter</target>
+            </trans-unit>
+            <trans-unit id="preview.privacy_mode">
+                <source>Privacy mode</source>
+                <target>Datenschutz-Modus</target>
+            </trans-unit>
+            <trans-unit id="preview.zoom">
+                <source>Zoom</source>
+                <target>Zoom</target>
+            </trans-unit>
+            <trans-unit id="preview.info_panel">
+                <source>Info panel</source>
+                <target>Info-Panel</target>
+            </trans-unit>
+            <trans-unit id="preview.directions">
+                <source>Directions button</source>
+                <target>Routen-Button</target>
+            </trans-unit>
+            <trans-unit id="preview.source_subpages">
+                <source>Subpages of these pages:</source>
+                <target>Unterseiten dieser Seiten:</target>
+            </trans-unit>
+            <trans-unit id="preview.source_selected">
+                <source>These pages:</source>
+                <target>Diese Seiten:</target>
+            </trans-unit>
+            <trans-unit id="preview.source_current">
+                <source>Subpages of the current page</source>
+                <target>Unterseiten der aktuellen Seite</target>
+            </trans-unit>
+            <trans-unit id="preview.no_pages">
+                <source>No pages selected</source>
+                <target>Keine Seiten ausgewählt</target>
+            </trans-unit>
+            <trans-unit id="preview.order">
+                <source>Order</source>
+                <target>Reihenfolge</target>
+            </trans-unit>
+            <trans-unit id="preview.max_items">
+                <source>Max. items</source>
+                <target>Max. Einträge</target>
+            </trans-unit>
             <trans-unit id="grid.palette">
                 <source>Grid layout</source>
                 <target>Raster-Layout</target>

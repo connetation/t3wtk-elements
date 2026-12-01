@@ -41,6 +41,13 @@ $GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['nodeRegistry'][1752000003] = [
     'class'     => \Connetation\T3wtkElements\Form\Element\ResponsiveRangeElement::class,
 ];
 
+// Page module: lets "2 Columns" grids show at their ratio (see RatioGrid.html).
+$GLOBALS['TYPO3_CONF_VARS']['BE']['stylesheets']['conn_t3wtk_elements_page_layout_grid'] =
+    'EXT:conn_t3wtk_elements/Resources/Public/Css/page-layout-grid.css';
+// Page module: content element previews (Templates/Backend/Preview/, page.tsconfig).
+$GLOBALS['TYPO3_CONF_VARS']['BE']['stylesheets']['conn_t3wtk_elements_page_layout_preview'] =
+    'EXT:conn_t3wtk_elements/Resources/Public/Css/page-layout-preview.css';
+
 $GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['nodeRegistry'][1752000004] = [
     'nodeName' => 'connGridPreview',
     'priority'  => 40,
