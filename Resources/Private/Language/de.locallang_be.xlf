@@ -3,9 +3,30 @@
     <file source-language="en" target-language="de" datatype="plaintext" original="EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf">
         <header/>
         <body>
-            <trans-unit id="ce_group.conn">
-                <source>Connetation Elements</source>
-                <target>Connetation Elemente</target>
+            <!-- New content element wizard groups -->
+            <trans-unit id="ce_group.conn_hero">
+                <source>Hero &amp; Header</source>
+                <target>Hero &amp; Kopfbereich</target>
+            </trans-unit>
+            <trans-unit id="ce_group.conn_content">
+                <source>Content</source>
+                <target>Inhalt</target>
+            </trans-unit>
+            <trans-unit id="ce_group.conn_marketing">
+                <source>Marketing</source>
+                <target>Marketing</target>
+            </trans-unit>
+            <trans-unit id="ce_group.conn_media">
+                <source>Sliders &amp; Galleries</source>
+                <target>Slider &amp; Galerien</target>
+            </trans-unit>
+            <trans-unit id="ce_group.conn_interactive">
+                <source>Interactive</source>
+                <target>Interaktiv</target>
+            </trans-unit>
+            <trans-unit id="ce_group.conn_layout">
+                <source>Layout</source>
+                <target>Layout</target>
             </trans-unit>
             <trans-unit id="pages.card_subtitle">
                 <source>Card subtitle</source>

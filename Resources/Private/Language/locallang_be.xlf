@@ -3,6 +3,25 @@
     <file source-language="en" datatype="plaintext" original="EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf">
         <header/>
         <body>
+            <!-- New content element wizard groups -->
+            <trans-unit id="ce_group.conn_hero">
+                <source>Hero &amp; Header</source>
+            </trans-unit>
+            <trans-unit id="ce_group.conn_content">
+                <source>Content</source>
+            </trans-unit>
+            <trans-unit id="ce_group.conn_marketing">
+                <source>Marketing</source>
+            </trans-unit>
+            <trans-unit id="ce_group.conn_media">
+                <source>Sliders &amp; Galleries</source>
+            </trans-unit>
+            <trans-unit id="ce_group.conn_interactive">
+                <source>Interactive</source>
+            </trans-unit>
+            <trans-unit id="ce_group.conn_layout">
+                <source>Layout</source>
+            </trans-unit>
             <!-- Heading/subheading layout fields (shared label, reused across every
                  item table's *_layout column — see e.g. card_item.title_layout) -->
             <trans-unit id="layout.heading">
@@ -95,21 +114,6 @@
                 <source>Left</source>
             </trans-unit>
             <!-- CE Groups — grouped by editor-facing function, not implementation -->
-            <trans-unit id="ce_group.conn_sliders">
-                <source>Sliders &amp; Carousels</source>
-            </trans-unit>
-            <trans-unit id="ce_group.conn_galleries">
-                <source>Galleries</source>
-            </trans-unit>
-            <trans-unit id="ce_group.conn_interactive">
-                <source>Interactive Content</source>
-            </trans-unit>
-            <trans-unit id="ce_group.conn_layout">
-                <source>Grids</source>
-            </trans-unit>
-            <trans-unit id="ce_group.conn_data">
-                <source>Data &amp; Social Proof</source>
-            </trans-unit>
             <!-- Bootstrap Grid container content elements -->
             <trans-unit id="ce.grid_1col">
                 <source>1 Column</source>

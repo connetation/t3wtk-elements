@@ -65,22 +65,22 @@ ExtensionManagementUtility::addFieldsToPalette(
 );
 
 // ─── Register CE groups ───────────────────────────────────────────
-// Grouped by editor-facing function 
-$GLOBALS['TCA']['tt_content']['columns']['CType']['config']['itemGroups']['conn_sliders'] =
-    'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce_group.conn_sliders';
-
-$GLOBALS['TCA']['tt_content']['columns']['CType']['config']['itemGroups']['conn_galleries'] =
-    'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce_group.conn_galleries';
-
+// Grouped by what editors want to build. TCA is the single source for the
+// new content element wizard (the former page TSconfig wizardItems groups
+// conn, conn_bootstrap, conn_swiper and conn_grid were removed).
+// Elements not listed here: conn_subpage_cards stays in core "menu".
+$GLOBALS['TCA']['tt_content']['columns']['CType']['config']['itemGroups']['conn_hero'] =
+    'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce_group.conn_hero';
+$GLOBALS['TCA']['tt_content']['columns']['CType']['config']['itemGroups']['conn_content'] =
+    'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce_group.conn_content';
+$GLOBALS['TCA']['tt_content']['columns']['CType']['config']['itemGroups']['conn_marketing'] =
+    'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce_group.conn_marketing';
+$GLOBALS['TCA']['tt_content']['columns']['CType']['config']['itemGroups']['conn_media'] =
+    'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce_group.conn_media';
 $GLOBALS['TCA']['tt_content']['columns']['CType']['config']['itemGroups']['conn_interactive'] =
     'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce_group.conn_interactive';
-
-// conn_layout: the 6 Bootstrap Grid containers only — kept standalone
 $GLOBALS['TCA']['tt_content']['columns']['CType']['config']['itemGroups']['conn_layout'] =
     'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce_group.conn_layout';
-
-$GLOBALS['TCA']['tt_content']['columns']['CType']['config']['itemGroups']['conn_data'] =
-    'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce_group.conn_data';
 
 // ─── Bootstrap Card Group ─────────────────────────────────────────
 $GLOBALS['TCA']['tt_content']['ctrl']['typeicon_classes']['conn_bs_card_group'] = 'conn-ce-card-group';
@@ -90,7 +90,7 @@ ExtensionManagementUtility::addTcaSelectItem('tt_content', 'CType', [
     'description' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.bs_card_group.description',
     'value' => 'conn_bs_card_group',
     'icon'  => 'conn-ce-card-group',
-    'group' => 'default',
+    'group' => 'conn_content',
 ]);
 
 ExtensionManagementUtility::addTCAcolumns('tt_content', [
@@ -297,7 +297,7 @@ ExtensionManagementUtility::addTcaSelectItem('tt_content', 'CType', [
     'description' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.bs_process.description',
     'value' => 'conn_process',
     'icon'  => 'conn-ce-process',
-    'group' => 'conn_data',
+    'group' => 'conn_content',
 ]);
 
 ExtensionManagementUtility::addTCAcolumns('tt_content', [
@@ -346,7 +346,7 @@ ExtensionManagementUtility::addTcaSelectItem('tt_content', 'CType', [
     'description' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.bs_before_after.description',
     'value' => 'conn_before_after',
     'icon'  => 'conn-ce-before-after',
-    'group' => 'conn_sliders',
+    'group' => 'conn_media',
 ]);
 
 ExtensionManagementUtility::addTCAcolumns('tt_content', [
@@ -469,7 +469,7 @@ ExtensionManagementUtility::addTcaSelectItem('tt_content', 'CType', [
     'description' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.quote.description',
     'value' => 'conn_quote',
     'icon'  => 'conn-ce-quote',
-    'group' => 'default',
+    'group' => 'conn_content',
 ]);
 
 ExtensionManagementUtility::addTCAcolumns('tt_content', [
@@ -543,7 +543,7 @@ ExtensionManagementUtility::addTcaSelectItem('tt_content', 'CType', [
     'description' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.alert.description',
     'value' => 'conn_alert',
     'icon'  => 'conn-ce-alert',
-    'group' => 'special',
+    'group' => 'conn_content',
 ]);
 
 ExtensionManagementUtility::addTCAcolumns('tt_content', [
@@ -611,7 +611,7 @@ ExtensionManagementUtility::addTcaSelectItem('tt_content', 'CType', [
     'description' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.bs_carousel.description',
     'value' => 'conn_bs_carousel',
     'icon'  => 'conn-ce-bs-carousel',
-    'group' => 'conn_sliders',
+    'group' => 'conn_media',
 ]);
 
 ExtensionManagementUtility::addTCAcolumns('tt_content', [
@@ -677,7 +677,7 @@ ExtensionManagementUtility::addTcaSelectItem('tt_content', 'CType', [
     'description' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.swiper_hero_slider.description',
     'value' => 'conn_swiper_hero_slider',
     'icon'  => 'conn-ce-hero-slider',
-    'group' => 'conn_sliders',
+    'group' => 'conn_hero',
 ]);
 
 ExtensionManagementUtility::addTCAcolumns('tt_content', [
@@ -729,7 +729,7 @@ ExtensionManagementUtility::addTcaSelectItem('tt_content', 'CType', [
     'description' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.swiper_slider.description',
     'value' => 'conn_swiper_slider',
     'icon'  => 'conn-ce-slider',
-    'group' => 'conn_sliders',
+    'group' => 'conn_media',
 ]);
 
 ExtensionManagementUtility::addTCAcolumns('tt_content', [
@@ -778,7 +778,7 @@ ExtensionManagementUtility::addTcaSelectItem('tt_content', 'CType', [
     'description' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.swiper_thumbs_slider.description',
     'value' => 'conn_swiper_thumbs_slider',
     'icon'  => 'conn-ce-thumbs-slider',
-    'group' => 'conn_sliders',
+    'group' => 'conn_media',
 ]);
 
 ExtensionManagementUtility::addTCAcolumns('tt_content', [
@@ -830,7 +830,7 @@ ExtensionManagementUtility::addTcaSelectItem('tt_content', 'CType', [
     'description' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.swiper_parallax_slider.description',
     'value' => 'conn_swiper_parallax_slider',
     'icon'  => 'conn-ce-parallax-slider',
-    'group' => 'conn_sliders',
+    'group' => 'conn_hero',
 ]);
 
 ExtensionManagementUtility::addTCAcolumns('tt_content', [
@@ -903,7 +903,7 @@ ExtensionManagementUtility::addTcaSelectItem('tt_content', 'CType', [
     'description' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.text_column.description',
     'value' => 'conn_text_column',
     'icon'  => 'content-text-columns',
-    'group' => 'default',
+    'group' => 'conn_content',
 ]);
 
 $GLOBALS['TCA']['tt_content']['types']['conn_text_column'] = [
@@ -933,7 +933,7 @@ ExtensionManagementUtility::addTcaSelectItem('tt_content', 'CType', [
     'description' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.card_stack.description',
     'value' => 'conn_card_stack',
     'icon'  => 'conn-ce-card-stack',
-    'group' => 'conn_sliders',
+    'group' => 'conn_media',
 ]);
 
 ExtensionManagementUtility::addTCAcolumns('tt_content', [
@@ -982,7 +982,7 @@ ExtensionManagementUtility::addTcaSelectItem('tt_content', 'CType', [
     'description' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.shift_carousel.description',
     'value' => 'conn_shift_carousel',
     'icon'  => 'conn-ce-shift-carousel',
-    'group' => 'conn_galleries',
+    'group' => 'conn_media',
 ]);
 
 ExtensionManagementUtility::addTCAcolumns('tt_content', [
@@ -1031,7 +1031,7 @@ ExtensionManagementUtility::addTcaSelectItem('tt_content', 'CType', [
     'description' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.lightbox_gallery.description',
     'value' => 'conn_lightbox_gallery',
     'icon'  => 'conn-ce-lightbox-gallery',
-    'group' => 'conn_galleries',
+    'group' => 'conn_media',
 ]);
 
 ExtensionManagementUtility::addTCAcolumns('tt_content', [
@@ -1080,7 +1080,7 @@ ExtensionManagementUtility::addTcaSelectItem('tt_content', 'CType', [
     'description' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.mosaic_gallery.description',
     'value' => 'conn_mosaic_gallery',
     'icon'  => 'conn-ce-mosaic-gallery',
-    'group' => 'conn_galleries',
+    'group' => 'conn_media',
 ]);
 
 ExtensionManagementUtility::addTCAcolumns('tt_content', [
@@ -1129,7 +1129,7 @@ ExtensionManagementUtility::addTcaSelectItem('tt_content', 'CType', [
     'description' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.bs_stats.description',
     'value' => 'conn_stats',
     'icon'  => 'conn-ce-stats',
-    'group' => 'conn_data',
+    'group' => 'conn_marketing',
 ]);
 
 ExtensionManagementUtility::addTCAcolumns('tt_content', [
@@ -1178,7 +1178,7 @@ ExtensionManagementUtility::addTcaSelectItem('tt_content', 'CType', [
     'description' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.bs_logo_wall.description',
     'value' => 'conn_logo_wall',
     'icon'  => 'conn-ce-logo-wall',
-    'group' => 'conn_galleries',
+    'group' => 'conn_marketing',
 ]);
 
 ExtensionManagementUtility::addTCAcolumns('tt_content', [
@@ -1227,7 +1227,7 @@ ExtensionManagementUtility::addTcaSelectItem('tt_content', 'CType', [
     'description' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.bs_testimonials.description',
     'value' => 'conn_testimonials',
     'icon'  => 'conn-ce-testimonials',
-    'group' => 'conn_data',
+    'group' => 'conn_marketing',
 ]);
 
 ExtensionManagementUtility::addTCAcolumns('tt_content', [
@@ -1276,7 +1276,7 @@ ExtensionManagementUtility::addTcaSelectItem('tt_content', 'CType', [
     'description' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.bs_pricing.description',
     'value' => 'conn_bs_pricing',
     'icon'  => 'conn-ce-pricing',
-    'group' => 'conn_data',
+    'group' => 'conn_marketing',
 ]);
 
 ExtensionManagementUtility::addTCAcolumns('tt_content', [
@@ -1325,7 +1325,7 @@ ExtensionManagementUtility::addTcaSelectItem('tt_content', 'CType', [
     'description' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.bs_feature_grid.description',
     'value' => 'conn_feature_grid',
     'icon'  => 'conn-ce-feature-grid',
-    'group' => 'conn_data',
+    'group' => 'conn_marketing',
 ]);
 
 ExtensionManagementUtility::addTCAcolumns('tt_content', [
@@ -1570,7 +1570,7 @@ ExtensionManagementUtility::addTcaSelectItem('tt_content', 'CType', [
     'description' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.timeline.description',
     'value' => 'conn_timeline',
     'icon'  => 'conn-ce-timeline',
-    'group' => 'conn_data',
+    'group' => 'conn_content',
 ]);
 
 ExtensionManagementUtility::addTCAcolumns('tt_content', [
@@ -1619,7 +1619,7 @@ ExtensionManagementUtility::addTcaSelectItem('tt_content', 'CType', [
     'description' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.people.description',
     'value' => 'conn_people',
     'icon'  => 'conn-ce-people',
-    'group' => 'conn_data',
+    'group' => 'conn_content',
 ]);
 
 ExtensionManagementUtility::addTCAcolumns('tt_content', [
@@ -1654,7 +1654,7 @@ ExtensionManagementUtility::addTcaSelectItem('tt_content', 'CType', [
     'description' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.text_icon.description',
     'value' => 'conn_text_icon',
     'icon'  => 'conn-ce-text-icon',
-    'group' => 'default',
+    'group' => 'conn_content',
 ]);
 
 ExtensionManagementUtility::addTCAcolumns('tt_content', [
@@ -1794,7 +1794,7 @@ ExtensionManagementUtility::addTcaSelectItem('tt_content', 'CType', [
     'description' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.map.description',
     'value' => 'conn_map',
     'icon'  => 'conn-ce-map',
-    'group' => 'conn_data',
+    'group' => 'conn_content',
 ]);
 
 ExtensionManagementUtility::addTCAcolumns('tt_content', [
@@ -1840,7 +1840,7 @@ ExtensionManagementUtility::addTcaSelectItem('tt_content', 'CType', [
     'description' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.video_hero.description',
     'value' => 'conn_video_hero',
     'icon'  => 'conn-ce-video-hero',
-    'group' => 'conn_sliders',
+    'group' => 'conn_hero',
 ]);
 
 ExtensionManagementUtility::addTCAcolumns('tt_content', [
