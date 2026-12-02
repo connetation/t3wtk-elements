@@ -394,6 +394,143 @@
                 <source>Max. items</source>
                 <target>Max. Einträge</target>
             </trans-unit>
+            <!-- CTA Banner -->
+            <trans-unit id="ce.cta_banner">
+                <source>CTA Banner</source>
+                <target>CTA-Banner</target>
+            </trans-unit>
+            <trans-unit id="ce.cta_banner.description">
+                <source>Call to action: headline, text and up to three buttons — centered, split or with an image</source>
+                <target>Handlungsaufforderung: Überschrift, Text und bis zu drei Buttons – zentriert, geteilt oder mit Bild</target>
+            </trans-unit>
+            <trans-unit id="cta_banner.tab.config">
+                <source>CTA Banner</source>
+                <target>CTA-Banner</target>
+            </trans-unit>
+            <trans-unit id="cta_banner.settings">
+                <source>Layout &amp; buttons</source>
+                <target>Layout &amp; Buttons</target>
+            </trans-unit>
+            <trans-unit id="cta_banner.sheet.layout">
+                <source>Layout</source>
+                <target>Layout</target>
+            </trans-unit>
+            <trans-unit id="cta_banner.sheet.buttons">
+                <source>Buttons</source>
+                <target>Buttons</target>
+            </trans-unit>
+            <trans-unit id="cta_banner.layout">
+                <source>Layout</source>
+                <target>Layout</target>
+            </trans-unit>
+            <trans-unit id="cta_banner.layout.centered">
+                <source>Centered</source>
+                <target>Zentriert</target>
+            </trans-unit>
+            <trans-unit id="cta_banner.layout.split">
+                <source>Split – text left, buttons right</source>
+                <target>Geteilt – Text links, Buttons rechts</target>
+            </trans-unit>
+            <trans-unit id="cta_banner.layout.image">
+                <source>With image (image from the General tab)</source>
+                <target>Mit Bild (Bild aus dem Reiter Allgemein)</target>
+            </trans-unit>
+            <trans-unit id="cta_banner.image_position">
+                <source>Image position</source>
+                <target>Bildposition</target>
+            </trans-unit>
+            <trans-unit id="cta_banner.image_position.right">
+                <source>Right</source>
+                <target>Rechts</target>
+            </trans-unit>
+            <trans-unit id="cta_banner.image_position.left">
+                <source>Left</source>
+                <target>Links</target>
+            </trans-unit>
+            <trans-unit id="cta_banner.box">
+                <source>Box</source>
+                <target>Box</target>
+            </trans-unit>
+            <trans-unit id="cta_banner.box.accent">
+                <source>Accent colour (filled)</source>
+                <target>Akzentfarbe (gefüllt)</target>
+            </trans-unit>
+            <trans-unit id="cta_banner.box.subtle">
+                <source>Light tint</source>
+                <target>Leicht getönt</target>
+            </trans-unit>
+            <trans-unit id="cta_banner.box.custom">
+                <source>Custom colour</source>
+                <target>Eigene Farbe</target>
+            </trans-unit>
+            <trans-unit id="cta_banner.box_background_color">
+                <source>Box background colour</source>
+                <target>Hintergrundfarbe der Box</target>
+            </trans-unit>
+            <trans-unit id="cta_banner.box_text_color">
+                <source>Box text colour</source>
+                <target>Textfarbe der Box</target>
+            </trans-unit>
+            <trans-unit id="cta_banner.box_text_color.description">
+                <source>Headline, text, and outline/link buttons. Filled buttons keep the style chosen in the Buttons tab.</source>
+                <target>Überschrift, Text sowie Outline- und Link-Buttons. Gefüllte Buttons behalten den im Reiter Buttons gewählten Stil.</target>
+            </trans-unit>
+            <trans-unit id="cta_banner.border_radius">
+                <source>Border radius</source>
+                <target>Eckenradius</target>
+            </trans-unit>
+            <trans-unit id="cta_banner.border_radius.description">
+                <source>Corners of the box; with &quot;None&quot; as box, the corners of the image.</source>
+                <target>Ecken der Box; bei Box „Keine&quot; die Ecken des Bildes.</target>
+            </trans-unit>
+            <trans-unit id="cta_banner.box.none">
+                <source>None – use the background from the Appearance tab</source>
+                <target>Keine – Hintergrund aus dem Reiter Erscheinungsbild verwenden</target>
+            </trans-unit>
+            <trans-unit id="cta_banner.image.description">
+                <source>Only used with the layout &quot;With image&quot;.</source>
+                <target>Wird nur beim Layout „Mit Bild&quot; verwendet.</target>
+            </trans-unit>
+            <trans-unit id="cta_banner.button1.label">
+                <source>Button 1: label</source>
+                <target>Button 1: Beschriftung</target>
+            </trans-unit>
+            <trans-unit id="cta_banner.button1.link">
+                <source>Button 1: link</source>
+                <target>Button 1: Link</target>
+            </trans-unit>
+            <trans-unit id="cta_banner.button1.style">
+                <source>Button 1: style</source>
+                <target>Button 1: Stil</target>
+            </trans-unit>
+            <trans-unit id="cta_banner.button2.label">
+                <source>Button 2: label</source>
+                <target>Button 2: Beschriftung</target>
+            </trans-unit>
+            <trans-unit id="cta_banner.button2.link">
+                <source>Button 2: link</source>
+                <target>Button 2: Link</target>
+            </trans-unit>
+            <trans-unit id="cta_banner.button2.style">
+                <source>Button 2: style (Default: outline)</source>
+                <target>Button 2: Stil (Standard: Outline)</target>
+            </trans-unit>
+            <trans-unit id="cta_banner.button3.label">
+                <source>Button 3: label</source>
+                <target>Button 3: Beschriftung</target>
+            </trans-unit>
+            <trans-unit id="cta_banner.button3.link">
+                <source>Button 3: link</source>
+                <target>Button 3: Link</target>
+            </trans-unit>
+            <trans-unit id="cta_banner.button3.style">
+                <source>Button 3: style (Default: link)</source>
+                <target>Button 3: Stil (Standard: Link)</target>
+            </trans-unit>
+            <trans-unit id="preview.no_buttons">
+                <source>No buttons yet</source>
+                <target>Noch keine Buttons</target>
+            </trans-unit>
             <trans-unit id="grid.palette">
                 <source>Grid layout</source>
                 <target>Raster-Layout</target>

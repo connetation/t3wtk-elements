@@ -1,0 +1,180 @@
+// ─────────────────────────────────────────────
+// Connetation Elements – CTA Banner
+// Layouts: centered / split (text left, buttons right) / image (image + text).
+// Box: accent (filled with the theme accent, inverted buttons) / subtle (light
+// tint) / custom (--conn-cta-bg / --conn-cta-fg from the colour fields, with
+// opacity) / none (no box — use the Appearance-tab background for a full band).
+// Radius: data-radius (RadiusOptions) → --conn-cta-radius, on the box or, without
+// a box, on the image.
+// ─────────────────────────────────────────────
+
+@use 'theme/tokens' as base;
+
+.conn-cta-banner {
+    --conn-cta-fg: var(--conn-text);
+    --conn-cta-radius: var(--conn-card-radius);
+    @include base.conn-radius-option(--conn-cta-radius);
+    display: grid;
+    overflow: hidden;
+    color: var(--conn-cta-fg);
+
+    &__body {
+        display: grid;
+        gap: var(--conn-space-md);
+        align-content: center;
+        min-width: 0;
+    }
+
+    &__text {
+        min-width: 0;
+
+        // Header from HeaderSwitch: inherit the banner colour (also on the accent box).
+        header h1, header h2, header h3, header h4, header h5, header h6,
+        .ce-eyebrow {
+            color: inherit;
+        }
+        header { margin-bottom: var(--conn-space-xs); }
+    }
+
+    &__lead {
+        max-width: 60ch;
+        font-size: 1.0625rem;
+
+        p:last-child { margin-bottom: 0; }
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--conn-space-xs);
+        align-items: center;
+    }
+
+    &__button { white-space: nowrap; }
+
+    // ── Box styles ──────────────────────────────
+    &--box-accent,
+    &--box-subtle,
+    &--box-custom {
+        border-radius: var(--conn-cta-radius);
+        padding: var(--conn-space-lg);
+    }
+
+    &--box-custom {
+        background: var(--conn-cta-bg, var(--conn-surface-alt));
+
+        // Outline and link buttons follow the box's text colour, so they stay
+        // readable on any custom background; filled buttons keep their style.
+        [class*="btn-outline-"] {
+            --bs-btn-color: var(--conn-cta-fg);
+            --bs-btn-border-color: var(--conn-cta-fg);
+            --bs-btn-hover-bg: var(--conn-cta-fg);
+            --bs-btn-hover-border-color: var(--conn-cta-fg);
+            --bs-btn-active-bg: var(--conn-cta-fg);
+        }
+        .btn-link,
+        .btn-link:hover,
+        .btn-link:focus {
+            --bs-btn-color: var(--conn-cta-fg);
+            --bs-btn-hover-color: var(--conn-cta-fg);
+            color: var(--conn-cta-fg);
+        }
+    }
+
+    // No box: only the image (layout "image") gets the radius.
+    &--box-none .conn-cta-banner__media {
+        border-radius: var(--conn-cta-radius);
+        overflow: hidden;
+    }
+
+    &--box-accent {
+        --conn-cta-fg: #fff;
+        background: var(--conn-accent);
+
+        // Buttons must stay visible on the accent background: invert the
+        // primary button, make outline/link buttons white.
+        .btn-primary {
+            --bs-btn-bg: #fff;
+            --bs-btn-border-color: #fff;
+            --bs-btn-color: var(--conn-accent);
+            --bs-btn-hover-bg: rgba(255, 255, 255, 0.88);
+            --bs-btn-hover-border-color: rgba(255, 255, 255, 0.88);
+            --bs-btn-hover-color: var(--conn-accent);
+            --bs-btn-active-bg: rgba(255, 255, 255, 0.8);
+            --bs-btn-active-color: var(--conn-accent);
+        }
+        [class*="btn-outline-"] {
+            --bs-btn-color: #fff;
+            --bs-btn-border-color: #fff;
+            --bs-btn-hover-bg: #fff;
+            --bs-btn-hover-border-color: #fff;
+            --bs-btn-hover-color: var(--conn-accent);
+            --bs-btn-active-bg: #fff;
+            --bs-btn-active-color: var(--conn-accent);
+        }
+        // The theme colours .btn-link directly (not only via --bs-btn-color).
+        .btn-link,
+        .btn-link:hover,
+        .btn-link:focus {
+            --bs-btn-color: #fff;
+            --bs-btn-hover-color: #fff;
+            color: #fff;
+        }
+        a:not(.btn) { color: inherit; }
+    }
+
+    &--box-subtle {
+        background: var(--conn-accent-soft);
+        border: 1px solid var(--conn-border);
+    }
+
+    // ── Layouts ─────────────────────────────────
+    &--centered {
+        text-align: center;
+
+        .conn-cta-banner__lead { margin-inline: auto; }
+        .conn-cta-banner__actions { justify-content: center; }
+    }
+
+    @media (min-width: 768px) {
+        &--split .conn-cta-banner__body {
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
+            gap: var(--conn-space-lg);
+        }
+        &--split .conn-cta-banner__actions { justify-content: flex-end; }
+    }
+
+    &--image {
+        // Image fills its half edge to edge; the padding moves to the text side.
+        padding: 0;
+
+        .conn-cta-banner__body { padding: var(--conn-space-lg); }
+        &.conn-cta-banner--box-none .conn-cta-banner__body { padding-inline: 0; }
+    }
+
+    &__media {
+        min-height: 220px;
+        position: relative;
+    }
+
+    &__image,
+    &__media picture,
+    &__media img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    @media (min-width: 768px) {
+        &--image {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+        &--image .conn-cta-banner__media { order: 2; min-height: 100%; }
+        &--image-left .conn-cta-banner__media { order: 0; }
+        &--image.conn-cta-banner--box-none .conn-cta-banner__body { padding-inline: var(--conn-space-lg) 0; }
+        &--image-left.conn-cta-banner--box-none .conn-cta-banner__body { padding-inline: var(--conn-space-lg) 0; }
+    }
+}

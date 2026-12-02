@@ -85,6 +85,8 @@ updated; there is nothing in the database to migrate.
 Other changes
 -------------
 
+- **New element: CTA Banner** (``conn_cta_banner``, wizard group Marketing),
+  see :ref:`ce-cta-banner`. Run the schema update for its settings column.
 - **Grid layout options** on the 2-, 3- and 4-column grids, see
   :ref:`ce-grid`.
 - **Page module previews** for all elements, see

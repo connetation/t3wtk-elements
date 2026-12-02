@@ -77,7 +77,8 @@ CREATE TABLE tt_content (
     tx_conn_t3wtk_elements_map_illustration_image  int(11) DEFAULT '0' NOT NULL,
     tx_conn_t3wtk_elements_map_settings            mediumtext,
     tx_conn_t3wtk_elements_flip_card_items         int(11) DEFAULT '0' NOT NULL,
-    tx_conn_t3wtk_elements_flip_card_settings      mediumtext
+    tx_conn_t3wtk_elements_flip_card_settings      mediumtext,
+    tx_conn_t3wtk_elements_cta_banner_settings   mediumtext
 );
 
 -- ─── Video Hero: per-media "Muted" (core sys_file_reference) ────────────────

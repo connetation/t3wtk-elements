@@ -142,4 +142,8 @@ return [
         'provider' => \TYPO3\CMS\Core\Imaging\IconProvider\SvgIconProvider::class,
         'source'   => 'EXT:conn_t3wtk_elements/Resources/Public/Icons/flip-card-ce.svg',
     ],
+    'conn-ce-cta-banner' => [
+        'provider' => \TYPO3\CMS\Core\Imaging\IconProvider\SvgIconProvider::class,
+        'source'   => 'EXT:conn_t3wtk_elements/Resources/Public/Icons/cta-banner-ce.svg',
+    ],
 ];

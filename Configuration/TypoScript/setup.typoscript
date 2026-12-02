@@ -32,3 +32,5 @@
 @import 'EXT:conn_t3wtk_elements/Configuration/TypoScript/ContentElements/Map.typoscript'
 
 @import 'EXT:conn_t3wtk_elements/Configuration/TypoScript/ContentElements/FlipCard.typoscript'
+
+@import 'EXT:conn_t3wtk_elements/Configuration/TypoScript/ContentElements/CTABanner.typoscript'

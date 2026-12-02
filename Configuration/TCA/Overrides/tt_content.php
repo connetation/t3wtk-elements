@@ -1972,3 +1972,49 @@ $GLOBALS['TCA']['tt_content']['types']['conn_flip_card'] = [
             --palette--;;hidden,--palette--;;access,
     ',
 ];
+
+// ─── CTA Banner ────────────────────────────────────────────────────────
+// Headline/eyebrow/text from core fields (header palette, bodytext), image from
+// core "image" (layout "With image"), layout + 3 fixed button slots in the FlexForm.
+$GLOBALS['TCA']['tt_content']['ctrl']['typeicon_classes']['conn_cta_banner'] = 'conn-ce-cta-banner';
+
+ExtensionManagementUtility::addTcaSelectItem('tt_content', 'CType', [
+    'label' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.cta_banner',
+    'description' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.cta_banner.description',
+    'value' => 'conn_cta_banner',
+    'icon'  => 'conn-ce-cta-banner',
+    'group' => 'conn_marketing',
+]);
+
+ExtensionManagementUtility::addTCAcolumns('tt_content', [
+    'tx_conn_t3wtk_elements_cta_banner_settings' => [
+        'label'  => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:cta_banner.settings',
+        'config' => [
+            'type' => 'flex',
+            'ds'   => 'FILE:EXT:conn_t3wtk_elements/Configuration/FlexForms/CTABanner.xml',
+        ],
+    ],
+]);
+
+$GLOBALS['TCA']['tt_content']['types']['conn_cta_banner'] = [
+    'showitem' => '
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:general,
+            --palette--;;general,--palette--;;headers,bodytext,image,
+        --div--;LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:cta_banner.tab.config,
+            tx_conn_t3wtk_elements_cta_banner_settings,
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:appearance,
+            --palette--;;frames,
+            --palette--;;appearanceLinks,
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access,
+            --palette--;;hidden,--palette--;;access,
+    ',
+];
+$GLOBALS['TCA']['tt_content']['types']['conn_cta_banner']['columnsOverrides'] = [
+    'bodytext' => [
+        'config' => ['enableRichtext' => true],
+    ],
+    'image' => [
+        'description' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:cta_banner.image.description',
+        'config' => ['maxitems' => 1],
+    ],
+];

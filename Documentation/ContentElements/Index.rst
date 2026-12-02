@@ -70,6 +70,25 @@ custom), position (static/fixed-top/fixed-bottom/edge-left/edge-right),
 dismissible + remember-dismiss (via ``localStorage``), icon, button
 shape/color.
 
+.. _ce-cta-banner:
+
+CTA Banner
+-------------
+
+:CType: ``conn_cta_banner``
+
+Call to action: eyebrow, headline and text (core header/subheader/bodytext
+fields) plus up to three buttons, each with label, link and style (the button
+styles of the RTE; empty = primary / outline / link). Layouts: centered,
+split (text left, buttons right) and with image (core image field, left or
+right; without an image it falls back to centered). Box: accent colour
+(filled, buttons inverted), light tint, custom colour (background and text
+colour with opacity; outline and link buttons follow the text colour), or
+none — then the Appearance-tab background provides a full-width band.
+Border radius: the shared options (theme, none, small, medium, large, pill),
+applied to the box or, without a box, to the image. Settings are validated by
+``CtaBannerSettingsProcessor``. No JavaScript.
+
 ----
 
 Bootstrap Components

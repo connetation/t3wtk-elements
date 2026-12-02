@@ -1,0 +1,57 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      xmlns:conn="http://typo3.org/ns/Connetation/T3wtkBase/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+
+<f:layout name="Default" />
+
+<f:comment>Header is rendered inside the banner (next to the buttons in "split"), not above it.</f:comment>
+<f:section name="Header"></f:section>
+
+<f:section name="Main">
+
+<f:asset.css identifier="conn-t3wtk-elements-cta-banner-css"
+    href="EXT:conn_t3wtk_elements/Resources/Public/Css/cta-banner.css" />
+
+<f:comment>
+    Settings are validated by CtaBannerSettingsProcessor. Layout "image" without an image
+    falls back to centered.
+</f:comment>
+<f:variable name="layout">{settings.layout}</f:variable>
+<f:if condition="{layout} == 'image' && !{images.0}"><f:variable name="layout">centered</f:variable></f:if>
+<f:variable name="imageLeft"></f:variable>
+<f:if condition="{layout} == 'image' && {settings.imagePosition} == 'left'"><f:variable name="imageLeft"> conn-cta-banner--image-left</f:variable></f:if>
+<f:variable name="headlinePosition"></f:variable>
+<f:if condition="{layout} == 'centered'"><f:variable name="headlinePosition">ce-headline-center</f:variable></f:if>
+
+<div class="conn-cta-banner conn-cta-banner--{layout} conn-cta-banner--box-{settings.box}{imageLeft}"
+     data-radius="{settings.borderRadius}" style="{settings.boxStyle}">
+    <f:if condition="{layout} == 'image'">
+        <div class="conn-cta-banner__media">
+            <conn:responsiveImage image="{images.0}"
+                                  class="conn-cta-banner__image"
+                                  alt="{images.0.alternative}"
+                                  title="{images.0.title}"
+                                  widths="480,768,1024,1440"
+                                  sizes="(max-width: 767px) 100vw, 50vw" />
+        </div>
+    </f:if>
+    <div class="conn-cta-banner__body">
+        <div class="conn-cta-banner__text">
+            <f:render partial="ContentElements/HeaderSwitch" arguments="{data: data, positionClass: headlinePosition, settings: settings}" />
+            <f:if condition="{data.bodytext}">
+                <div class="conn-cta-banner__lead">{data.bodytext -> f:format.html()}</div>
+            </f:if>
+        </div>
+        <f:if condition="{buttons}">
+            <div class="conn-cta-banner__actions">
+                <f:for each="{buttons}" as="button">
+                    <f:link.typolink parameter="{button.link}" class="{button.class} conn-cta-banner__button">{button.label}</f:link.typolink>
+                </f:for>
+            </div>
+        </f:if>
+    </div>
+</div>
+
+</f:section>
+
+</html>

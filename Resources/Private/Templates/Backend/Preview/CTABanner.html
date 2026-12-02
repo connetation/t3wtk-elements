@@ -1,0 +1,37 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Page module preview for conn_cta_banner (registered in Configuration/page.tsconfig).
+    Gets {record} (resolved Record). Keep it defensive: a PHP \Error here breaks the whole page module.
+</f:comment>
+<f:variable name="L" value="LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:preview." />
+<f:variable name="LC" value="LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:cta_banner." />
+<f:variable name="settings" value="{record.tx_conn_t3wtk_elements_cta_banner_settings.settings}" />
+<div class="conn-be-preview">
+    <div class="conn-be-preview__media-row">
+        <f:if condition="{settings.layout} == 'image'">
+            <f:for each="{record.image}" as="image" iteration="img">
+                <f:if condition="{img.isFirst}">
+                    <figure class="conn-be-preview__thumb conn-be-preview__thumb--side"><span class="conn-be-preview__thumb-img"><f:image image="{image}" width="320c" height="180c" alt="" /></span></figure>
+                </f:if>
+            </f:for>
+        </f:if>
+        <div class="conn-be-preview__media-text">
+            <f:if condition="{record.bodytext}"><p class="conn-be-preview__muted" style="margin:0 0 .375rem">{record.bodytext -> f:format.stripTags() -> f:format.crop(maxCharacters: 160)}</p></f:if>
+            <f:if condition="{settings.button1Label} || {settings.button2Label} || {settings.button3Label}">
+                <f:then>
+                    <p style="margin:0;display:flex;flex-wrap:wrap;gap:.25rem">
+                        <f:if condition="{settings.button1Label}"><span class="conn-be-preview__chip">{settings.button1Label}</span></f:if>
+                        <f:if condition="{settings.button2Label}"><span class="conn-be-preview__chip">{settings.button2Label}</span></f:if>
+                        <f:if condition="{settings.button3Label}"><span class="conn-be-preview__chip">{settings.button3Label}</span></f:if>
+                    </p>
+                </f:then>
+                <f:else><p class="conn-be-preview__empty"><f:translate key="{L}no_buttons" /></p></f:else>
+            </f:if>
+        </div>
+    </div>
+    <ul class="conn-be-preview__facts">
+        <f:if condition="{settings.layout}"><li><f:translate key="{L}layout" />: <strong><f:translate key="{LC}layout.{settings.layout}" /></strong></li></f:if>
+        <f:if condition="{settings.box}"><li><f:translate key="{LC}box" />: <strong><f:translate key="{LC}box.{settings.box}" /></strong></li></f:if>
+    </ul>
+</div>
+</html>
