@@ -16,10 +16,14 @@ markup as before, and the deprecated grids keep working until the upgrade
 wizard has run. Project configuration that refers to the changed wizard
 groups or the deprecated grids needs a manual check.
 
+Requires ``connetation/t3wtk-base`` 3.3.0 or newer ("Visible on" setting,
+sticky header of the Comparison Table); Composer updates it along with this
+package.
+
 Steps
 -----
 
-#. Update the package (``composer update connetation/t3wtk-elements``).
+#. Update the packages (``composer update connetation/t3wtk-base connetation/t3wtk-elements``).
 #. Flush caches, then apply the database schema
    (``vendor/bin/typo3 extension:setup`` or *Analyze Database Structure*).
    This adds the grid layout columns. Without it, saving a grid in the
