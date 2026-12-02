@@ -103,6 +103,9 @@ Either way you invoke it, the scaffold CLI asks three questions:
 4. **CType prefix** — ``conn_`` (default), ``conn_bs_`` only if the element
    renders a Bootstrap component, ``conn_swiper_`` for Swiper sliders. The
    prefix is independent of the group.
+5. **Needs JavaScript?** — default *no*: most elements are CSS-only. Only with
+   *yes* the scaffold creates a TypeScript component, its ``build.mjs`` entry and
+   the ``<f:asset.script>`` in the template.
 
 What gets generated
 --------------------
@@ -130,7 +133,7 @@ What gets generated
    * - ``Resources/Private/Components/<Name>/_<name>.scss``
      - SCSS component
    * - ``Resources/Private/Components/<Name>/<name>.ts``
-     - TypeScript component
+     - TypeScript component (only if it needs JavaScript)
    * - ``Resources/Public/Icons/<name>-ce.svg``
      - Icon placeholder (replace with real SVG)
    * - ``Resources/Private/Templates/Backend/Preview/<Name>.html``

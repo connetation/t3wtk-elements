@@ -127,22 +127,6 @@ function patchFile(rel, findStr, insertStr, label) {
     ok(`patched: ${rel} (${label})`);
 }
 
-function patchFileAppend(rel, findStr, appendStr, label) {
-    const abs = join(ROOT, rel);
-    if (!existsSync(abs)) { warn(`file not found, skipping patch: ${rel}`); return; }
-    let src = readFileSync(abs, 'utf8');
-    if (src.includes(appendStr.slice(0, 40))) {
-        warn(`already patched, skipping: ${rel} (${label})`);
-        return;
-    }
-    if (!src.includes(findStr)) {
-        warn(`anchor not found in ${rel}, skipping (${label})`);
-        return;
-    }
-    src = src.replace(findStr, findStr + appendStr);
-    writeFileSync(abs, src, 'utf8');
-    ok(`patched: ${rel} (${label})`);
-}
 
 // ─── File generators ──────────────────────────────────────────────────────────
 
@@ -214,8 +198,13 @@ tt_content.${ctype} {
 `;
 }
 
-function genTemplate(pascal, snake, ctype, kebab, hasItems) {
+function genTemplate(pascal, snake, ctype, kebab, hasItems, hasJs) {
     const assetId = `conn-t3wtk-elements-${kebab}`;
+    const scriptTag = hasJs ? `
+<f:asset.script identifier="${assetId}-js"
+    src="EXT:conn_t3wtk_elements/Resources/Public/Js/components/${kebab}.js"
+    type="module"
+    priority="false" />` : '';
     const itemsBlock = hasItems ? `
     <f:if condition="{items}">
         <f:then>
@@ -245,11 +234,7 @@ function genTemplate(pascal, snake, ctype, kebab, hasItems) {
 <f:section name="Main">
 
 <f:asset.css identifier="${assetId}-css"
-    href="EXT:conn_t3wtk_elements/Resources/Public/Css/${kebab}.css" />
-<f:asset.script identifier="${assetId}-js"
-    src="EXT:conn_t3wtk_elements/Resources/Public/Js/components/${kebab}.js"
-    type="module"
-    priority="false" />
+    href="EXT:conn_t3wtk_elements/Resources/Public/Css/${kebab}.css" />${scriptTag}
 
 <section class="conn-${kebab} row" id="conn-${kebab}-{data.uid}">
     <div class="container-fluid">
@@ -492,12 +477,6 @@ function patchIcons(pascal, kebab) {
 
 function patchBuildMjs(pascal, kebab, snake) {
     const entry = `        '${kebab}':  'Resources/Private/Components/${pascal}/${kebab}.ts',\n`;
-    patchFileAppend(
-        'build.mjs',
-        "    },\n    bundle:",
-        '',
-        'skip'  // we use a different approach below
-    );
     const abs = join(ROOT, 'build.mjs');
     let src = readFileSync(abs, 'utf8');
     if (src.includes(`/${kebab}.ts'`)) {
@@ -767,6 +746,11 @@ async function main() {
     const prefixChoice = await ask(`CType prefix:\n${prefixList}\n  Choice`, '1');
     const ctype = `${prefixes[prefixChoice] ?? 'conn_'}${snake}`;
 
+    // Most elements are CSS-only; a TypeScript component (+ build.mjs entry and
+    // <f:asset.script>) is only generated when the element needs behaviour.
+    const jsChoice = await ask('Needs JavaScript (slider, toggle, animation …)? [y/N]', 'n');
+    const hasJs = /^y(es)?$/i.test(jsChoice.trim());
+
     console.log(`\n  CType      : ${c.bold}${ctype}${c.reset}`);
 
     console.log(`\n${c.bold}Generating files…${c.reset}\n`);
@@ -782,7 +766,7 @@ async function main() {
             : genTypoScriptSimple(pascal, snake, ctype, kebab));
 
     writeNew(`Resources/Private/Templates/ContentElements/${pascal}.html`,
-        genTemplate(pascal, snake, ctype, kebab, hasItems));
+        genTemplate(pascal, snake, ctype, kebab, hasItems, hasJs));
 
     if (hasItems) {
         writeNew(`Resources/Private/Partials/${pascal}/Item.html`,
@@ -799,8 +783,10 @@ async function main() {
     writeNew(`Resources/Private/Components/${pascal}/_${kebab}.scss`,
         genScssComponent(pascal, ctype, kebab));
 
-    writeNew(`Resources/Private/Components/${pascal}/${kebab}.ts`,
-        genTypeScript(pascal, kebab));
+    if (hasJs) {
+        writeNew(`Resources/Private/Components/${pascal}/${kebab}.ts`,
+            genTypeScript(pascal, kebab));
+    }
 
     writeNew(`Resources/Public/Icons/${kebab}-ce.svg`,
         genIcon(pascal));
@@ -815,7 +801,9 @@ async function main() {
     console.log(`\n${c.bold}Patching existing files…${c.reset}\n`);
 
     patchIcons(pascal, kebab);
-    patchBuildMjs(pascal, kebab, snake);
+    if (hasJs) {
+        patchBuildMjs(pascal, kebab, snake);
+    }
     patchSql(pascal, snake, hasItems);
     if (hasItems) {
         patchPageTsconfig(pascal, ctype);
