@@ -87,6 +87,10 @@ Other changes
 
 - **New element: CTA Banner** (``conn_cta_banner``, wizard group Marketing),
   see :ref:`ce-cta-banner`. Run the schema update for its settings column.
+- **New element: Comparison Table** (``conn_comparison_table``, wizard group
+  Marketing), see :ref:`ce-comparison-table`. Run the schema update (new
+  table ``tx_conn_t3wtk_elements_domain_model_comparison_row`` and two
+  ``tt_content`` columns). Its sticky header row needs t3wtk-base 3.3.0.
 - **Grid layout options** on the 2-, 3- and 4-column grids, see
   :ref:`ce-grid`.
 - **Page module previews** for all elements, see

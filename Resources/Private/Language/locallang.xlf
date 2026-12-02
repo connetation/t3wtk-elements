@@ -84,6 +84,25 @@
             <trans-unit id="subpage_cards.more">
                 <source>More</source>
             </trans-unit>
+            <!-- Comparison Table -->
+            <trans-unit id="comparison_table.region">
+                <source>Comparison table</source>
+            </trans-unit>
+            <trans-unit id="comparison_table.feature">
+                <source>Feature</source>
+            </trans-unit>
+            <trans-unit id="comparison_table.included">
+                <source>Included</source>
+            </trans-unit>
+            <trans-unit id="comparison_table.not_included">
+                <source>Not included</source>
+            </trans-unit>
+            <trans-unit id="comparison_table.not_specified">
+                <source>Not specified</source>
+            </trans-unit>
+            <trans-unit id="comparison_table.empty">
+                <source>No rows have been added yet.</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

@@ -54,6 +54,7 @@ const config = {
         'video-hero':      'Resources/Private/Components/VideoHero/video-hero.ts',
         'map':             'Resources/Private/Components/Map/map.ts',
         'flip-card':       'Resources/Private/Components/FlipCard/flip-card.ts',
+        'comparison-table': 'Resources/Private/Components/ComparisonTable/comparison-table.ts',
     },
     bundle:    true,
     splitting: true,

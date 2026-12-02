@@ -2018,3 +2018,57 @@ $GLOBALS['TCA']['tt_content']['types']['conn_cta_banner']['columnsOverrides'] = 
         'config' => ['maxitems' => 1],
     ],
 ];
+
+// ─── Comparison Table ─────────────────────────────────────────────
+$GLOBALS['TCA']['tt_content']['ctrl']['typeicon_classes']['conn_comparison_table'] = 'conn-ce-comparison-table';
+
+ExtensionManagementUtility::addTcaSelectItem('tt_content', 'CType', [
+    'label' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.comparison_table',
+    'description' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:ce.comparison_table.description',
+    'value' => 'conn_comparison_table',
+    'icon'  => 'conn-ce-comparison-table',
+    'group' => 'conn_marketing',
+]);
+
+ExtensionManagementUtility::addTCAcolumns('tt_content', [
+    'tx_conn_t3wtk_elements_comparison_table_rows' => [
+        'label'  => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:comparison_table.rows',
+        'description' => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:comparison_table.rows.description',
+        'config' => [
+            'type'          => 'inline',
+            'foreign_table' => 'tx_conn_t3wtk_elements_domain_model_comparison_row',
+            'foreign_field' => 'content_element',
+            'maxitems'      => 200,
+            'appearance'    => [
+                'collapseAll'        => true,
+                'levelLinksPosition' => 'top',
+                'useSortable'        => true,
+                'enabledControls'    => ['dragdrop' => true],
+            ],
+        ],
+    ],
+    'tx_conn_t3wtk_elements_comparison_table_settings' => [
+        'label'  => 'LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:comparison_table.settings',
+        'config' => [
+            'type' => 'flex',
+            'ds'   => 'FILE:EXT:conn_t3wtk_elements/Configuration/FlexForms/ComparisonTable.xml',
+        ],
+    ],
+]);
+
+// Columns (packages) first: the rows' value fields refer to them.
+$GLOBALS['TCA']['tt_content']['types']['conn_comparison_table'] = [
+    'showitem' => '
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:general,
+            --palette--;;general,--palette--;;headers,
+        --div--;LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:comparison_table.tab.columns,
+            tx_conn_t3wtk_elements_comparison_table_settings,
+        --div--;LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:comparison_table.tab.rows,
+            tx_conn_t3wtk_elements_comparison_table_rows,
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:appearance,
+            --palette--;;frames,
+            --palette--;;appearanceLinks,
+        --div--;LLL:EXT:core/Resources/Private/Language/Form/locallang_tabs.xlf:access,
+            --palette--;;hidden,--palette--;;access,
+    ',
+];

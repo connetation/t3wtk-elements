@@ -29,4 +29,5 @@ mod.web_layout.tt_content.preview {
     conn_testimonials = EXT:conn_t3wtk_elements/Resources/Private/Templates/Backend/Preview/Testimonials.html
     conn_timeline = EXT:conn_t3wtk_elements/Resources/Private/Templates/Backend/Preview/Timeline.html
     conn_video_hero = EXT:conn_t3wtk_elements/Resources/Private/Templates/Backend/Preview/VideoHero.html
+    conn_comparison_table = EXT:conn_t3wtk_elements/Resources/Private/Templates/Backend/Preview/ComparisonTable.html
 }

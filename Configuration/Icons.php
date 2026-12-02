@@ -146,4 +146,8 @@ return [
         'provider' => \TYPO3\CMS\Core\Imaging\IconProvider\SvgIconProvider::class,
         'source'   => 'EXT:conn_t3wtk_elements/Resources/Public/Icons/cta-banner-ce.svg',
     ],
+    'conn-ce-comparison-table' => [
+        'provider' => \TYPO3\CMS\Core\Imaging\IconProvider\SvgIconProvider::class,
+        'source'   => 'EXT:conn_t3wtk_elements/Resources/Public/Icons/comparison-table-ce.svg',
+    ],
 ];

@@ -78,7 +78,9 @@ CREATE TABLE tt_content (
     tx_conn_t3wtk_elements_map_settings            mediumtext,
     tx_conn_t3wtk_elements_flip_card_items         int(11) DEFAULT '0' NOT NULL,
     tx_conn_t3wtk_elements_flip_card_settings      mediumtext,
-    tx_conn_t3wtk_elements_cta_banner_settings   mediumtext
+    tx_conn_t3wtk_elements_cta_banner_settings   mediumtext,
+    tx_conn_t3wtk_elements_comparison_table_rows     int(11) DEFAULT '0' NOT NULL,
+    tx_conn_t3wtk_elements_comparison_table_settings mediumtext
 );
 
 -- ─── Video Hero: per-media "Muted" (core sys_file_reference) ────────────────
@@ -545,4 +547,29 @@ CREATE TABLE tt_content (
     tx_conn_t3wtk_elements_grid_align      varchar(10) DEFAULT '' NOT NULL,
     tx_conn_t3wtk_elements_grid_breakpoint varchar(5) DEFAULT 'md' NOT NULL,
     tx_conn_t3wtk_elements_grid_reverse    tinyint(1) unsigned DEFAULT '0' NOT NULL
+);
+
+-- ─── Comparison Table ───────────────────────────────────────────────────────
+
+CREATE TABLE tx_conn_t3wtk_elements_domain_model_comparison_row (
+    uid             int(11) NOT NULL auto_increment,
+    pid             int(11) DEFAULT '0' NOT NULL,
+    tstamp          int(11) DEFAULT '0' NOT NULL,
+    crdate          int(11) DEFAULT '0' NOT NULL,
+    deleted         tinyint(4) DEFAULT '0' NOT NULL,
+    hidden          tinyint(4) DEFAULT '0' NOT NULL,
+    sorting         int(11) DEFAULT '0' NOT NULL,
+    content_element int(11) DEFAULT '0' NOT NULL,
+
+    row_type        varchar(10) DEFAULT 'feature' NOT NULL,
+    label           varchar(255) DEFAULT '' NOT NULL,
+    description     text,
+    value_1         varchar(255) DEFAULT '' NOT NULL,
+    value_2         varchar(255) DEFAULT '' NOT NULL,
+    value_3         varchar(255) DEFAULT '' NOT NULL,
+    value_4         varchar(255) DEFAULT '' NOT NULL,
+
+    PRIMARY KEY (uid),
+    KEY parent (pid),
+    KEY content_element (content_element)
 );

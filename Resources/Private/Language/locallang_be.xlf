@@ -1686,7 +1686,151 @@
                 <source>Large (≥992px)</source>
             </trans-unit>
 
-            <!-- CTABanner content element -->
+            <!-- Comparison Table content element -->
+            <trans-unit id="ce.comparison_table">
+                <source>Comparison Table</source>
+            </trans-unit>
+            <trans-unit id="ce.comparison_table.description">
+                <source>Features × packages matrix with ✓/✗ cells, a highlighted package and a sticky header row</source>
+            </trans-unit>
+            <trans-unit id="comparison_table.tab.columns">
+                <source>Columns</source>
+            </trans-unit>
+            <trans-unit id="comparison_table.tab.rows">
+                <source>Rows</source>
+            </trans-unit>
+            <trans-unit id="comparison_table.settings">
+                <source>Columns and display</source>
+            </trans-unit>
+            <trans-unit id="comparison_table.rows">
+                <source>Rows</source>
+            </trans-unit>
+            <trans-unit id="comparison_table.rows.description">
+                <source>Feature rows with one value per column. A "Group heading" row starts a new section.</source>
+            </trans-unit>
+            <trans-unit id="comparison_table.sheet.columns">
+                <source>Columns</source>
+            </trans-unit>
+            <trans-unit id="comparison_table.sheet.display">
+                <source>Display</source>
+            </trans-unit>
+            <trans-unit id="comparison_table.column_count">
+                <source>Number of columns</source>
+            </trans-unit>
+            <trans-unit id="comparison_table.highlight">
+                <source>Highlighted column</source>
+            </trans-unit>
+            <trans-unit id="comparison_table.highlight.0">
+                <source>None</source>
+            </trans-unit>
+            <trans-unit id="comparison_table.highlight.1">
+                <source>Column 1</source>
+            </trans-unit>
+            <trans-unit id="comparison_table.highlight.2">
+                <source>Column 2</source>
+            </trans-unit>
+            <trans-unit id="comparison_table.highlight.3">
+                <source>Column 3</source>
+            </trans-unit>
+            <trans-unit id="comparison_table.highlight.4">
+                <source>Column 4</source>
+            </trans-unit>
+            <trans-unit id="comparison_table.highlight_badge">
+                <source>Badge on the highlighted column (e.g. "Recommended")</source>
+            </trans-unit>
+            <trans-unit id="comparison_table.column1.title">
+                <source>Column 1: title</source>
+            </trans-unit>
+            <trans-unit id="comparison_table.column2.title">
+                <source>Column 2: title</source>
+            </trans-unit>
+            <trans-unit id="comparison_table.column3.title">
+                <source>Column 3: title</source>
+            </trans-unit>
+            <trans-unit id="comparison_table.column4.title">
+                <source>Column 4: title</source>
+            </trans-unit>
+            <trans-unit id="comparison_table.column.subtitle">
+                <source>Subline</source>
+            </trans-unit>
+            <trans-unit id="comparison_table.column.subtitle.description">
+                <source>Shown below the title, e.g. the price</source>
+            </trans-unit>
+            <trans-unit id="comparison_table.column.button_label">
+                <source>Button label</source>
+            </trans-unit>
+            <trans-unit id="comparison_table.column.button_link">
+                <source>Button link</source>
+            </trans-unit>
+            <trans-unit id="comparison_table.feature_label">
+                <source>Title of the first column</source>
+            </trans-unit>
+            <trans-unit id="comparison_table.feature_label.description">
+                <source>Header of the feature column. Empty: only read out by screen readers ("Feature").</source>
+            </trans-unit>
+            <trans-unit id="comparison_table.sticky_header">
+                <source>Sticky header row</source>
+            </trans-unit>
+            <trans-unit id="comparison_table.sticky_header.description">
+                <source>Column titles stay visible while scrolling down. Only when the table fits the screen width; on narrow screens the table scrolls sideways instead.</source>
+            </trans-unit>
+            <trans-unit id="comparison_table.striped">
+                <source>Striped rows</source>
+            </trans-unit>
+            <trans-unit id="comparison_table.button_style">
+                <source>Button style</source>
+            </trans-unit>
+            <trans-unit id="comparison_table.button_style.description">
+                <source>Default: filled button in the highlighted column, outline buttons in the others</source>
+            </trans-unit>
+            <trans-unit id="model.comparison_row">
+                <source>Comparison table row</source>
+            </trans-unit>
+            <trans-unit id="comparison_row.row_type">
+                <source>Row type</source>
+            </trans-unit>
+            <trans-unit id="comparison_row.row_type.feature">
+                <source>Feature</source>
+            </trans-unit>
+            <trans-unit id="comparison_row.row_type.group">
+                <source>Group heading</source>
+            </trans-unit>
+            <trans-unit id="comparison_row.label">
+                <source>Label</source>
+            </trans-unit>
+            <trans-unit id="comparison_row.description">
+                <source>Note</source>
+            </trans-unit>
+            <trans-unit id="comparison_row.palette.values">
+                <source>Values per column</source>
+            </trans-unit>
+            <trans-unit id="comparison_row.value_1">
+                <source>Column 1</source>
+            </trans-unit>
+            <trans-unit id="comparison_row.value_2">
+                <source>Column 2</source>
+            </trans-unit>
+            <trans-unit id="comparison_row.value_3">
+                <source>Column 3</source>
+            </trans-unit>
+            <trans-unit id="comparison_row.value_4">
+                <source>Column 4</source>
+            </trans-unit>
+            <trans-unit id="comparison_row.value.description">
+                <source>yes = ✓, no = ✗, other text is shown as is, empty = –. Columns beyond the configured number are ignored.</source>
+            </trans-unit>
+            <trans-unit id="comparison_row.value.yes">
+                <source>✓ Included (yes)</source>
+            </trans-unit>
+            <trans-unit id="comparison_row.value.no">
+                <source>✗ Not included (no)</source>
+            </trans-unit>
+            <trans-unit id="preview.rows">
+                <source>Rows</source>
+            </trans-unit>
+            <trans-unit id="preview.highlight">
+                <source>Highlighted</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

@@ -1,0 +1,119 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+
+<f:layout name="Default" />
+
+<f:section name="Main">
+
+<f:asset.css identifier="conn-t3wtk-elements-comparison-table-css"
+    href="EXT:conn_t3wtk_elements/Resources/Public/Css/comparison-table.css" />
+<f:asset.script identifier="conn-t3wtk-elements-comparison-table-js"
+    src="EXT:conn_t3wtk_elements/Resources/Public/Js/components/comparison-table.js"
+    type="module"
+    priority="false" />
+
+<f:variable name="LL" value="LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang.xlf:comparison_table." />
+
+<div class="conn-comparison-table{f:if(condition: settings.striped, then: ' conn-comparison-table--striped')}{f:if(condition: settings.stickyHeader, then: ' conn-comparison-table--sticky')}"
+     id="conn-comparison-table-{data.uid}"
+     style="--conn-ct-cols: {settings.columnCount};">
+
+    <f:if condition="{sections}">
+        <f:then>
+            <f:comment>Scrolls horizontally when the table is wider than the screen; focusable so keyboard users can scroll it too.</f:comment>
+            <f:variable name="regionLabel"><f:translate key="{LL}region" /></f:variable>
+            <f:if condition="{data.header}"><f:variable name="regionLabel" value="{data.header}" /></f:if>
+            <div class="conn-comparison-table__scroll" tabindex="0" role="region" aria-label="{regionLabel}">
+                <table class="conn-comparison-table__table">
+                    <f:if condition="{data.header}"><caption class="visually-hidden">{data.header}</caption></f:if>
+                    <thead>
+                        <tr>
+                            <th scope="col" class="conn-comparison-table__corner">
+                                <f:if condition="{settings.featureLabel}">
+                                    <f:then>{settings.featureLabel}</f:then>
+                                    <f:else><span class="visually-hidden"><f:translate key="{LL}feature" /></span></f:else>
+                                </f:if>
+                            </th>
+                            <f:for each="{settings.tableColumns}" as="column">
+                                <th scope="col" class="conn-comparison-table__head{f:if(condition: column.highlight, then: ' is-highlight')}">
+                                    <span class="conn-comparison-table__title">{column.title}</span>
+                                    <f:if condition="{column.subtitle}">
+                                        <span class="conn-comparison-table__subtitle">{column.subtitle}</span>
+                                    </f:if>
+                                    <f:if condition="{column.highlight} && {settings.highlightBadge}">
+                                        <span class="conn-comparison-table__badge">{settings.highlightBadge}</span>
+                                    </f:if>
+                                </th>
+                            </f:for>
+                        </tr>
+                    </thead>
+
+                    <f:for each="{sections}" as="section">
+                        <tbody>
+                            <f:if condition="{section.title}">
+                                <tr class="conn-comparison-table__group">
+                                    <th scope="rowgroup" colspan="{settings.colspan}"><span>{section.title}</span></th>
+                                </tr>
+                            </f:if>
+                            <f:for each="{section.rows}" as="row">
+                                <tr>
+                                    <th scope="row" class="conn-comparison-table__feature">
+                                        {row.label}
+                                        <f:if condition="{row.description}">
+                                            <span class="conn-comparison-table__note">{row.description}</span>
+                                        </f:if>
+                                    </th>
+                                    <f:for each="{row.cells}" as="cell">
+                                        <td class="conn-comparison-table__cell conn-comparison-table__cell--{cell.type}{f:if(condition: cell.highlight, then: ' is-highlight')}">
+                                            <f:render section="Cell" arguments="{cell: cell, LL: LL}" />
+                                        </td>
+                                    </f:for>
+                                </tr>
+                            </f:for>
+                        </tbody>
+                    </f:for>
+
+                    <f:if condition="{settings.hasButtons}">
+                        <tfoot>
+                            <tr>
+                                <td class="conn-comparison-table__corner"></td>
+                                <f:for each="{settings.tableColumns}" as="column">
+                                    <td class="conn-comparison-table__action{f:if(condition: column.highlight, then: ' is-highlight')}">
+                                        <f:if condition="{column.buttonLabel} && {column.buttonLink}">
+                                            <f:link.typolink parameter="{column.buttonLink}" class="{column.buttonClass}">{column.buttonLabel}</f:link.typolink>
+                                        </f:if>
+                                    </td>
+                                </f:for>
+                            </tr>
+                        </tfoot>
+                    </f:if>
+                </table>
+            </div>
+        </f:then>
+        <f:else>
+            <p class="text-muted fst-italic"><f:translate key="{LL}empty" /></p>
+        </f:else>
+    </f:if>
+</div>
+
+</f:section>
+
+<f:section name="Cell">
+    <f:switch expression="{cell.type}">
+        <f:case value="yes">
+            <svg class="conn-comparison-table__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="visually-hidden"><f:translate key="{LL}included" /></span>
+        </f:case>
+        <f:case value="no">
+            <svg class="conn-comparison-table__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span class="visually-hidden"><f:translate key="{LL}not_included" /></span>
+        </f:case>
+        <f:case value="text">{cell.text}</f:case>
+        <f:defaultCase>
+            <span aria-hidden="true">–</span>
+            <span class="visually-hidden"><f:translate key="{LL}not_specified" /></span>
+        </f:defaultCase>
+    </f:switch>
+</f:section>
+
+</html>

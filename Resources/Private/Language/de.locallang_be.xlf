@@ -595,6 +595,199 @@
                 <source>Large (≥992px)</source>
                 <target>Groß (≥992px)</target>
             </trans-unit>
+            <!-- Comparison Table -->
+            <trans-unit id="ce.comparison_table">
+                <source>Comparison Table</source>
+                <target>Vergleichstabelle</target>
+            </trans-unit>
+            <trans-unit id="ce.comparison_table.description">
+                <source>Features × packages matrix with ✓/✗ cells, a highlighted package and a sticky header row</source>
+                <target>Matrix Funktionen × Pakete mit ✓/✗-Zellen, hervorgehobenem Paket und fixierter Kopfzeile</target>
+            </trans-unit>
+            <trans-unit id="comparison_table.tab.columns">
+                <source>Columns</source>
+                <target>Spalten</target>
+            </trans-unit>
+            <trans-unit id="comparison_table.tab.rows">
+                <source>Rows</source>
+                <target>Zeilen</target>
+            </trans-unit>
+            <trans-unit id="comparison_table.settings">
+                <source>Columns and display</source>
+                <target>Spalten und Darstellung</target>
+            </trans-unit>
+            <trans-unit id="comparison_table.rows">
+                <source>Rows</source>
+                <target>Zeilen</target>
+            </trans-unit>
+            <trans-unit id="comparison_table.rows.description">
+                <source>Feature rows with one value per column. A "Group heading" row starts a new section.</source>
+                <target>Funktionszeilen mit einem Wert pro Spalte. Eine Zeile vom Typ „Gruppenüberschrift“ beginnt einen neuen Abschnitt.</target>
+            </trans-unit>
+            <trans-unit id="comparison_table.sheet.columns">
+                <source>Columns</source>
+                <target>Spalten</target>
+            </trans-unit>
+            <trans-unit id="comparison_table.sheet.display">
+                <source>Display</source>
+                <target>Darstellung</target>
+            </trans-unit>
+            <trans-unit id="comparison_table.column_count">
+                <source>Number of columns</source>
+                <target>Anzahl der Spalten</target>
+            </trans-unit>
+            <trans-unit id="comparison_table.highlight">
+                <source>Highlighted column</source>
+                <target>Hervorgehobene Spalte</target>
+            </trans-unit>
+            <trans-unit id="comparison_table.highlight.0">
+                <source>None</source>
+                <target>Keine</target>
+            </trans-unit>
+            <trans-unit id="comparison_table.highlight.1">
+                <source>Column 1</source>
+                <target>Spalte 1</target>
+            </trans-unit>
+            <trans-unit id="comparison_table.highlight.2">
+                <source>Column 2</source>
+                <target>Spalte 2</target>
+            </trans-unit>
+            <trans-unit id="comparison_table.highlight.3">
+                <source>Column 3</source>
+                <target>Spalte 3</target>
+            </trans-unit>
+            <trans-unit id="comparison_table.highlight.4">
+                <source>Column 4</source>
+                <target>Spalte 4</target>
+            </trans-unit>
+            <trans-unit id="comparison_table.highlight_badge">
+                <source>Badge on the highlighted column (e.g. "Recommended")</source>
+                <target>Badge auf der hervorgehobenen Spalte (z. B. „Empfohlen“)</target>
+            </trans-unit>
+            <trans-unit id="comparison_table.column1.title">
+                <source>Column 1: title</source>
+                <target>Spalte 1: Titel</target>
+            </trans-unit>
+            <trans-unit id="comparison_table.column2.title">
+                <source>Column 2: title</source>
+                <target>Spalte 2: Titel</target>
+            </trans-unit>
+            <trans-unit id="comparison_table.column3.title">
+                <source>Column 3: title</source>
+                <target>Spalte 3: Titel</target>
+            </trans-unit>
+            <trans-unit id="comparison_table.column4.title">
+                <source>Column 4: title</source>
+                <target>Spalte 4: Titel</target>
+            </trans-unit>
+            <trans-unit id="comparison_table.column.subtitle">
+                <source>Subline</source>
+                <target>Unterzeile</target>
+            </trans-unit>
+            <trans-unit id="comparison_table.column.subtitle.description">
+                <source>Shown below the title, e.g. the price</source>
+                <target>Wird unter dem Titel angezeigt, z. B. der Preis</target>
+            </trans-unit>
+            <trans-unit id="comparison_table.column.button_label">
+                <source>Button label</source>
+                <target>Button-Text</target>
+            </trans-unit>
+            <trans-unit id="comparison_table.column.button_link">
+                <source>Button link</source>
+                <target>Button-Link</target>
+            </trans-unit>
+            <trans-unit id="comparison_table.feature_label">
+                <source>Title of the first column</source>
+                <target>Titel der ersten Spalte</target>
+            </trans-unit>
+            <trans-unit id="comparison_table.feature_label.description">
+                <source>Header of the feature column. Empty: only read out by screen readers ("Feature").</source>
+                <target>Kopf der Funktionsspalte. Leer: nur für Screenreader („Funktion“).</target>
+            </trans-unit>
+            <trans-unit id="comparison_table.sticky_header">
+                <source>Sticky header row</source>
+                <target>Kopfzeile fixieren</target>
+            </trans-unit>
+            <trans-unit id="comparison_table.sticky_header.description">
+                <source>Column titles stay visible while scrolling down. Only when the table fits the screen width; on narrow screens the table scrolls sideways instead.</source>
+                <target>Spaltentitel bleiben beim Scrollen sichtbar. Nur wenn die Tabelle in die Bildschirmbreite passt; auf schmalen Bildschirmen scrollt die Tabelle stattdessen seitlich.</target>
+            </trans-unit>
+            <trans-unit id="comparison_table.striped">
+                <source>Striped rows</source>
+                <target>Gestreifte Zeilen</target>
+            </trans-unit>
+            <trans-unit id="comparison_table.button_style">
+                <source>Button style</source>
+                <target>Button-Stil</target>
+            </trans-unit>
+            <trans-unit id="comparison_table.button_style.description">
+                <source>Default: filled button in the highlighted column, outline buttons in the others</source>
+                <target>Standard: gefüllter Button in der hervorgehobenen Spalte, Outline-Buttons in den anderen</target>
+            </trans-unit>
+            <trans-unit id="model.comparison_row">
+                <source>Comparison table row</source>
+                <target>Zeile der Vergleichstabelle</target>
+            </trans-unit>
+            <trans-unit id="comparison_row.row_type">
+                <source>Row type</source>
+                <target>Zeilentyp</target>
+            </trans-unit>
+            <trans-unit id="comparison_row.row_type.feature">
+                <source>Feature</source>
+                <target>Funktion</target>
+            </trans-unit>
+            <trans-unit id="comparison_row.row_type.group">
+                <source>Group heading</source>
+                <target>Gruppenüberschrift</target>
+            </trans-unit>
+            <trans-unit id="comparison_row.label">
+                <source>Label</source>
+                <target>Bezeichnung</target>
+            </trans-unit>
+            <trans-unit id="comparison_row.description">
+                <source>Note</source>
+                <target>Hinweis</target>
+            </trans-unit>
+            <trans-unit id="comparison_row.palette.values">
+                <source>Values per column</source>
+                <target>Werte pro Spalte</target>
+            </trans-unit>
+            <trans-unit id="comparison_row.value_1">
+                <source>Column 1</source>
+                <target>Spalte 1</target>
+            </trans-unit>
+            <trans-unit id="comparison_row.value_2">
+                <source>Column 2</source>
+                <target>Spalte 2</target>
+            </trans-unit>
+            <trans-unit id="comparison_row.value_3">
+                <source>Column 3</source>
+                <target>Spalte 3</target>
+            </trans-unit>
+            <trans-unit id="comparison_row.value_4">
+                <source>Column 4</source>
+                <target>Spalte 4</target>
+            </trans-unit>
+            <trans-unit id="comparison_row.value.description">
+                <source>yes = ✓, no = ✗, other text is shown as is, empty = –. Columns beyond the configured number are ignored.</source>
+                <target>yes = ✓, no = ✗, anderer Text wird so angezeigt, leer = –. Spalten über der eingestellten Anzahl werden ignoriert.</target>
+            </trans-unit>
+            <trans-unit id="comparison_row.value.yes">
+                <source>✓ Included (yes)</source>
+                <target>✓ Enthalten (yes)</target>
+            </trans-unit>
+            <trans-unit id="comparison_row.value.no">
+                <source>✗ Not included (no)</source>
+                <target>✗ Nicht enthalten (no)</target>
+            </trans-unit>
+            <trans-unit id="preview.rows">
+                <source>Rows</source>
+                <target>Zeilen</target>
+            </trans-unit>
+            <trans-unit id="preview.highlight">
+                <source>Highlighted</source>
+                <target>Hervorgehoben</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

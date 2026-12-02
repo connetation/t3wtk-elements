@@ -690,6 +690,20 @@ function patchXlf(pascal, snake, ctype, kebab, hasItems) {
     src = src.replace('        </body>', `${entries}\n        </body>`);
     writeFileSync(abs, src, 'utf8');
     ok(`patched: Resources/Private/Language/locallang_be.xlf (${snake} translations)`);
+
+    // Frontend label used by the generated template's empty state.
+    if (hasItems) {
+        const feAbs = join(ROOT, 'Resources/Private/Language/locallang.xlf');
+        let fe = readFileSync(feAbs, 'utf8');
+        if (!fe.includes(`id="${snake}.empty"`)) {
+            fe = fe.replace('        </body>', `            <trans-unit id="${snake}.empty">
+                <source>No items have been added yet.</source>
+            </trans-unit>
+        </body>`);
+            writeFileSync(feAbs, fe, 'utf8');
+            ok(`patched: Resources/Private/Language/locallang.xlf (${snake}.empty)`);
+        }
+    }
 }
 
 function patchTypoScriptSetup(pascal, ctype, kebab) {

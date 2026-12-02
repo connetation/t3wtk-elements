@@ -57,6 +57,31 @@
                 <source>More</source>
                 <target>Mehr</target>
             </trans-unit>
+            <!-- Comparison Table -->
+            <trans-unit id="comparison_table.region">
+                <source>Comparison table</source>
+                <target>Vergleichstabelle</target>
+            </trans-unit>
+            <trans-unit id="comparison_table.feature">
+                <source>Feature</source>
+                <target>Funktion</target>
+            </trans-unit>
+            <trans-unit id="comparison_table.included">
+                <source>Included</source>
+                <target>Enthalten</target>
+            </trans-unit>
+            <trans-unit id="comparison_table.not_included">
+                <source>Not included</source>
+                <target>Nicht enthalten</target>
+            </trans-unit>
+            <trans-unit id="comparison_table.not_specified">
+                <source>Not specified</source>
+                <target>Keine Angabe</target>
+            </trans-unit>
+            <trans-unit id="comparison_table.empty">
+                <source>No rows have been added yet.</source>
+                <target>Es wurden noch keine Zeilen hinzugefügt.</target>
+            </trans-unit>
         </body>
     </file>
 </xliff>

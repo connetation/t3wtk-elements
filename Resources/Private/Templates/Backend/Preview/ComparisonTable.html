@@ -1,0 +1,63 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>
+    Page module preview for conn_comparison_table (registered in Configuration/page.tsconfig).
+    Gets {record} (resolved Record). Keep it defensive: a PHP \Error here breaks the whole page module.
+    A mini version of the table: column titles + the first rows with ✓/✗.
+</f:comment>
+<f:variable name="L" value="LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:preview." />
+<f:variable name="rows" value="{record.tx_conn_t3wtk_elements_comparison_table_rows}" />
+<f:variable name="settings" value="{record.tx_conn_t3wtk_elements_comparison_table_settings.settings}" />
+<f:variable name="cc" value="{f:if(condition: settings.columnCount, then: settings.columnCount, else: 3)}" />
+<f:variable name="hl" value="{f:if(condition: settings.highlight, then: settings.highlight, else: 0)}" />
+<div class="conn-be-preview">
+    <f:if condition="{rows}">
+        <f:then>
+            <table class="conn-be-preview__table">
+                <thead>
+                    <tr>
+                        <th></th>
+                        <f:render section="Head" arguments="{n: 1, title: settings.column1Title, hl: hl}" />
+                        <f:render section="Head" arguments="{n: 2, title: settings.column2Title, hl: hl}" />
+                        <f:if condition="{cc} >= 3"><f:render section="Head" arguments="{n: 3, title: settings.column3Title, hl: hl}" /></f:if>
+                        <f:if condition="{cc} >= 4"><f:render section="Head" arguments="{n: 4, title: settings.column4Title, hl: hl}" /></f:if>
+                    </tr>
+                </thead>
+                <tbody>
+                    <f:for each="{rows}" as="row" iteration="it">
+                        <f:if condition="{it.index} < 8">
+                            <f:if condition="{row.row_type} == 'group'">
+                                <f:then>
+                                    <tr class="is-group"><th colspan="5">{row.label}</th></tr>
+                                </f:then>
+                                <f:else>
+                                    <tr>
+                                        <th>{row.label -> f:format.crop(maxCharacters: 40)}</th>
+                                        <f:render section="Cell" arguments="{n: 1, value: row.value_1, hl: hl}" />
+                                        <f:render section="Cell" arguments="{n: 2, value: row.value_2, hl: hl}" />
+                                        <f:if condition="{cc} >= 3"><f:render section="Cell" arguments="{n: 3, value: row.value_3, hl: hl}" /></f:if>
+                                        <f:if condition="{cc} >= 4"><f:render section="Cell" arguments="{n: 4, value: row.value_4, hl: hl}" /></f:if>
+                                    </tr>
+                                </f:else>
+                            </f:if>
+                        </f:if>
+                    </f:for>
+                </tbody>
+            </table>
+            <f:variable name="count"><f:count>{rows}</f:count></f:variable>
+            <f:if condition="{count} > 8"><p class="conn-be-preview__more"><f:translate key="{L}more" arguments="{0: '{count - 8}'}" /></p></f:if>
+        </f:then>
+        <f:else><p class="conn-be-preview__empty"><f:translate key="{L}no_items" /></p></f:else>
+    </f:if>
+    <ul class="conn-be-preview__facts">
+        <li><f:translate key="{L}columns" />: <strong>{cc}</strong></li>
+        <li><f:translate key="{L}rows" />: <strong><f:count>{rows}</f:count></strong></li>
+        <f:if condition="{hl} > 0"><li><f:translate key="{L}highlight" />: <strong>{hl}</strong></li></f:if>
+    </ul>
+</div>
+
+<f:section name="Head"><th class="{f:if(condition: '{n} == {hl}', then: 'is-highlight')}">{f:if(condition: title, then: title, else: n)}</th></f:section>
+
+<f:section name="Cell">
+    <td class="{f:if(condition: '{n} == {hl}', then: 'is-highlight')}"><f:switch expression="{value}"><f:case value="yes"><span class="is-yes">✓</span></f:case><f:case value="no"><span class="is-no">✗</span></f:case><f:case value="">–</f:case><f:defaultCase>{value -> f:format.crop(maxCharacters: 18)}</f:defaultCase></f:switch></td>
+</f:section>
+</html>

@@ -236,6 +236,32 @@ is a child record: name, tagline, currency, amount, period, feature
 list (newline-separated), CTA label/link, optional badge text. Key
 settings: columns (2-4), style (default/flat/shadow), accent bar.
 
+.. _ce-comparison-table:
+
+Comparison Table
+-----------------
+
+:CType: ``conn_comparison_table``
+
+Features × packages matrix as a real ``<table>``. Tab *Columns*: number of
+columns (2–4), per column a title, a subline (e.g. the price) and an optional
+button (label + link), plus a highlighted column with an optional badge
+("Recommended"). Tab *Rows*: child records
+(``tx_conn_t3wtk_elements_domain_model_comparison_row``) of type *Feature*
+(label, optional note, one value per column) or *Group heading* (starts a
+new section, rendered as its own ``<tbody>``). Values: ``yes`` → ✓,
+``no`` → ✗ (with screen-reader text), any other text is shown as is, empty
+→ –. Display: title of the feature column, sticky header row, striped rows,
+button style (default: filled in the highlighted column, outline in the
+others).
+
+When the table is wider than its column it scrolls sideways: the feature
+column stays pinned, the right edge fades and a one-time nudge hints at the
+swipe. The sticky header row only applies while the table fits (a scrolling
+wrapper cannot stick to the page); it sits below a fixed or sticky navbar.
+Needs ``overflow-x: clip`` on ``main#main-content`` (t3wtk-base 3.3.0) —
+a site package that sets ``overflow: hidden`` on an ancestor disables it.
+
 .. _ce-bs-timeline:
 
 Timeline

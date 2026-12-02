@@ -1,0 +1,258 @@
+/*
+ * This file is part of the Connetation TYPO3 Web Toolkit - T3WTK.
+ *
+ * Copyright (c) Connetation Web Engineering GmbH
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 2 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
+ */
+
+// ─────────────────────────────────────────────
+// Connetation Elements – Comparison Table
+// ─────────────────────────────────────────────
+//
+// A real <table>: packages as columns, features as rows (group headings
+// start a <tbody> each).
+//
+// Wider than the screen → the wrapper scrolls horizontally, the feature
+// column stays pinned on the left, the right edge fades while more columns
+// hide behind it (comparison-table.ts toggles is-overflow-start/-end and
+// nudges once). When the table fits, comparison-table.ts sets is-fitting:
+// the wrapper stops being a scroll container, so the sticky header row can
+// stick to the viewport (below a fixed/sticky navbar: --conn-ct-sticky-top).
+
+.conn-comparison-table {
+    --conn-ct-sticky-top: 0px;
+    --conn-ct-feature-width: 14rem;
+    --conn-ct-col-min: 8.5rem;
+    --conn-ct-highlight: color-mix(in srgb, var(--conn-accent) 8%, transparent);
+    --conn-ct-stripe: color-mix(in srgb, var(--conn-text) 3.5%, var(--conn-surface));
+    // ✓ / ✗ colours (override per project)
+    --conn-ct-yes: #15803d;
+    --conn-ct-no: #b91c1c;
+
+    [data-bs-theme="dark"] & {
+        --conn-ct-yes: #4ade80;
+        --conn-ct-no: #f87171;
+    }
+    --conn-ct-fade: 2.5rem;
+
+    // ── Scroll wrapper ────────────────────────
+    &__scroll {
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-width: thin;
+
+        &:focus-visible {
+            outline: 2px solid var(--conn-accent);
+            outline-offset: 2px;
+        }
+
+        // Fade only the right edge: the left one is covered by the pinned column.
+        &.is-overflow-end {
+            -webkit-mask-image: linear-gradient(to left, transparent, #000 var(--conn-ct-fade));
+            mask-image: linear-gradient(to left, transparent, #000 var(--conn-ct-fade));
+        }
+    }
+
+    &.is-fitting &__scroll {
+        overflow: visible;
+    }
+
+    // ── Table ─────────────────────────────────
+    &__table {
+        width: 100%;
+        min-width: calc(var(--conn-ct-feature-width) + var(--conn-ct-cols, 3) * var(--conn-ct-col-min));
+        // separate (not collapse): sticky cells keep their borders
+        border-collapse: separate;
+        border-spacing: 0;
+        color: var(--conn-text);
+
+        th,
+        td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--conn-border);
+            background-color: var(--conn-ct-cell-bg, var(--conn-surface));
+            vertical-align: middle;
+        }
+
+        .is-highlight {
+            background-image: linear-gradient(var(--conn-ct-highlight), var(--conn-ct-highlight));
+        }
+    }
+
+    // ── Header row ────────────────────────────
+    &__head,
+    &__corner {
+        vertical-align: bottom;
+        border-bottom-width: 2px;
+    }
+
+    &__head {
+        text-align: center;
+        font-weight: 400;
+
+        &.is-highlight {
+            box-shadow: inset 0 3px 0 var(--conn-accent);
+        }
+    }
+
+    &__corner {
+        text-align: start;
+        font-weight: 600;
+    }
+
+    &__title {
+        display: block;
+        font-weight: 600;
+        line-height: 1.3;
+    }
+
+    // Usually the price: large and bold, like the Pricing amount.
+    &__subtitle {
+        display: block;
+        margin-top: 0.125rem;
+        font-size: 1.375rem;
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -0.01em;
+    }
+
+    &__badge {
+        display: block;
+        margin-top: 0.25rem;
+        color: var(--conn-accent);
+        font-size: 0.8125rem;
+        font-weight: 500;
+    }
+
+    &--sticky.is-fitting thead th {
+        position: sticky;
+        top: var(--conn-ct-sticky-top);
+        z-index: 2;
+    }
+
+    // ── Feature column (pinned while scrolling) ─
+    &__corner,
+    &__feature {
+        position: sticky;
+        left: 0;
+        z-index: 1;
+        width: var(--conn-ct-feature-width);
+        min-width: 10rem;
+    }
+
+    thead &__corner {
+        z-index: 3;
+    }
+
+    &__scroll.is-overflow-start &__corner,
+    &__scroll.is-overflow-start &__feature {
+        box-shadow: 6px 0 8px -6px rgb(0 0 0 / 0.18);
+    }
+
+    &__feature {
+        text-align: start;
+        font-weight: 400;
+    }
+
+    &__note {
+        display: block;
+        margin-top: 0.125rem;
+        color: var(--conn-text-muted);
+        font-size: 0.8125rem;
+        font-weight: 400;
+        line-height: 1.4;
+    }
+
+    // ── Group heading ─────────────────────────
+    &__group th {
+        --conn-ct-cell-bg: color-mix(in srgb, var(--conn-text) 6%, var(--conn-surface));
+        font-size: 0.8125rem;
+        font-weight: 700;
+
+        // the cell spans the whole width; keep its text in view while scrolling
+        > span {
+            position: sticky;
+            left: 1rem;
+        }
+    }
+
+    &--striped tbody tr:not(.conn-comparison-table__group):nth-child(even of :not(.conn-comparison-table__group)) {
+        --conn-ct-cell-bg: var(--conn-ct-stripe);
+    }
+
+    // ── Cells ─────────────────────────────────
+    &__cell {
+        text-align: center;
+        font-size: 0.9375rem;
+    }
+
+    &__cell--yes {
+        color: var(--conn-ct-yes);
+    }
+
+    &__cell--no {
+        color: var(--conn-ct-no);
+    }
+
+    &__cell--empty {
+        color: var(--conn-text-muted);
+    }
+
+    &__cell--no &__icon {
+        opacity: 0.7;
+    }
+
+    &__icon {
+        display: inline-block;
+        vertical-align: middle;
+    }
+
+    // ── Buttons ───────────────────────────────
+    &__action {
+        text-align: center;
+        border-bottom: 0 !important;
+        padding-top: 1.25rem !important;
+        padding-bottom: 1.25rem !important;
+
+        .btn {
+            white-space: nowrap;
+        }
+    }
+
+    tfoot &__corner {
+        border-bottom: 0;
+    }
+
+    @media (max-width: 767.98px) {
+        --conn-ct-feature-width: 9.5rem;
+        --conn-ct-col-min: 7rem;
+
+        &__table {
+            th,
+            td {
+                padding: 0.75rem 0.625rem;
+            }
+        }
+
+        &__corner,
+        &__feature {
+            min-width: 8rem;
+        }
+
+        &__subtitle {
+            font-size: 1.125rem;
+        }
+    }
+}
