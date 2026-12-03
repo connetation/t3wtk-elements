@@ -6,6 +6,34 @@
 Upgrading
 =========
 
+.. _upgrade-3-4-1:
+
+To 3.4.1
+========
+
+No database schema changes.
+
+Steps
+-----
+
+#. Update the package and flush caches.
+#. Run the upgrade wizard *Remove stale element settings*
+   (``connElementsCleanStaleFlexFormValues``, only listed if needed)::
+
+      vendor/bin/typo3 upgrade:run connElementsCleanStaleFlexFormValues
+
+Changes
+-------
+
+- Element settings saved with an earlier version of an element's
+  configuration can keep values that the element no longer has. If such a
+  value exists twice (e.g. ``settings.backgroundColor`` in two former sheets
+  of People), the backend preview fails with *Given id "settings.…" is
+  ambiguous since the field exists in multiple sheets*. The wizard removes
+  these leftover values from all t3wtk element settings; values the editor
+  can still see and change are kept. It is repeatable and is listed again
+  whenever a later change leaves values behind.
+
 .. _upgrade-3-4:
 
 To 3.4.0
