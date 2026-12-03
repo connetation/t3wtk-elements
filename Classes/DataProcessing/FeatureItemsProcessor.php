@@ -78,6 +78,7 @@ final class FeatureItemsProcessor extends AbstractItemsProcessor
             'variant'   => $variant,
             'iconStyle' => $iconStyle,
             'accentBar' => (bool)($raw['accentBar'] ?? true),
+            'equalHeight' => (bool)($raw['equalHeight'] ?? true),
         ] + FontWeightOptions::resolveCard($raw) + CardAlignOptions::resolveSettings($raw)
             + CardDesignOptions::resolveSettings($raw) + ButtonStyleItemsProcFunc::resolveSettings($raw);
     }
@@ -92,6 +93,7 @@ final class FeatureItemsProcessor extends AbstractItemsProcessor
             'variant'   => 'default',
             'iconStyle' => 'soft',
             'accentBar' => true,
+            'equalHeight' => true,
         ] + FontWeightOptions::CARD_DEFAULTS + CardAlignOptions::DEFAULTS
             + CardDesignOptions::DEFAULTS + ['linkStyle' => ''];
     }

@@ -31,6 +31,15 @@
                             <default>start</default>
                         </config>
                     </settings.cardAlign>
+                    <settings.equalHeight>
+                        <label>Equal-height cards</label>
+                        <description>Stretch all cards in a row to the height of the tallest one.</description>
+                        <config>
+                            <type>check</type>
+                            <renderType>checkboxToggle</renderType>
+                            <default>1</default>
+                        </config>
+                    </settings.equalHeight>
                     <settings.variant>
                         <label>Variant</label>
                         <config>
