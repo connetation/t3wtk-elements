@@ -831,6 +831,21 @@
         }
     }
 
+    // Compact: the box is only as wide as photo + text, no empty space right.
+    &__banner--compact {
+        width: fit-content;
+        max-width: min(760px, 100%);
+    }
+
+    &__banner--compact &__banner-body,
+    &__banner--content-center &__banner-body,
+    &__banner--content-end &__banner-body {
+        flex: 0 1 auto;
+    }
+
+    &__banner--content-center { justify-content: center; }
+    &__banner--content-end { justify-content: flex-end; }
+
     &__banner--spin::before {
         animation: conn-people-banner-spin 6s linear infinite;
 
@@ -919,7 +934,7 @@
 
     &--align-left &__banner { margin-left: 0; margin-right: auto; }
     &--align-right &__banner { margin-left: auto; margin-right: 0; }
-    &--width-fill &__banner { max-width: none; }
+    &--width-fill &__banner:not(&__banner--compact) { max-width: none; }
 
     @container (max-width: 440px) {
         &__banner {

@@ -130,6 +130,47 @@
                             </items>
                         </config>
                     </settings.imageSideMode>
+                    <settings.bannerShowIntro>
+                        <label>Contact Banner — show the intro text above the name</label>
+                        <displayCond>FIELD:settings.style:=:contact-banner</displayCond>
+                        <config>
+                            <type>check</type>
+                            <renderType>checkboxToggle</renderType>
+                            <default>1</default>
+                        </config>
+                    </settings.bannerShowIntro>
+                    <settings.bannerWidth>
+                        <label>Contact Banner — box width</label>
+                        <displayCond>FIELD:settings.style:=:contact-banner</displayCond>
+                        <config>
+                            <type>select</type>
+                            <renderType>selectSingle</renderType>
+                            <default>wide</default>
+                            <items>
+                                <numIndex index="0"><label>Wide (default)</label><value>wide</value></numIndex>
+                                <numIndex index="1"><label>Compact (as wide as photo and text)</label><value>compact</value></numIndex>
+                            </items>
+                        </config>
+                    </settings.bannerWidth>
+                    <settings.bannerContentAlign>
+                        <label>Contact Banner — position of photo and text inside a wide box</label>
+                        <displayCond>
+                            <and>
+                                <numIndex index="0">FIELD:settings.style:=:contact-banner</numIndex>
+                                <numIndex index="1">FIELD:settings.bannerWidth:!=:compact</numIndex>
+                            </and>
+                        </displayCond>
+                        <config>
+                            <type>select</type>
+                            <renderType>selectSingle</renderType>
+                            <default>start</default>
+                            <items>
+                                <numIndex index="0"><label>Left (default)</label><value>start</value></numIndex>
+                                <numIndex index="1"><label>Center</label><value>center</value></numIndex>
+                                <numIndex index="2"><label>Right</label><value>end</value></numIndex>
+                            </items>
+                        </config>
+                    </settings.bannerContentAlign>
                     <settings.bannerIntro>
                         <label>Contact Banner — intro text above the name, same for every person (empty = "Your contact person:")</label>
                         <displayCond>FIELD:settings.style:=:contact-banner</displayCond>

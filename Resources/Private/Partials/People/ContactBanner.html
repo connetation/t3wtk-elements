@@ -17,7 +17,7 @@
         <f:if condition="!{bannerLink} && {person.link}"><f:variable name="bannerLink" value="{person.link}" /></f:if>
         <f:if condition="!{bannerLink} && {person.email}"><f:variable name="bannerLink" value="mailto:{person.email}" /></f:if>
         <div class="{settings.colClass} conn-people__col">
-            <div class="conn-people__banner{f:if(condition: settings.bannerSpin, then: ' conn-people__banner--spin')}">
+            <div class="conn-people__banner conn-people__banner--{settings.bannerWidth} conn-people__banner--content-{settings.bannerContentAlign}{f:if(condition: settings.bannerSpin, then: ' conn-people__banner--spin')}">
                 <div class="conn-people__banner-frame">
                     <f:render partial="People/HexPhoto" arguments="{
                         person:   person,
@@ -29,7 +29,9 @@
                 </div>
                 <div class="conn-people__banner-body">
                     <p class="conn-people__banner-text">
-                        <span class="conn-people__banner-intro">{bannerIntro}</span>
+                        <f:if condition="{settings.bannerShowIntro}">
+                            <span class="conn-people__banner-intro">{bannerIntro}</span>
+                        </f:if>
                         <strong class="conn-people__banner-name">{person.name}</strong>
                         <f:if condition="{settings.showRole}">
                             <f:if condition="{person.role}">
