@@ -6,6 +6,43 @@
 Upgrading
 =========
 
+.. _upgrade-3-4:
+
+To 3.4.0
+========
+
+Requires ``connetation/t3wtk-base`` 3.4.0 (``CropVariants``). No database
+schema changes.
+
+Steps
+-----
+
+#. Update the packages (``composer update connetation/t3wtk-base connetation/t3wtk-elements``).
+#. Flush caches.
+#. Run the upgrade wizard ``connElementsSlideCropVariants`` (only listed if
+   Hero / Slider / Thumbs slider images have crops of the former variants):
+   ``vendor/bin/typo3 upgrade:run connElementsSlideCropVariants``.
+
+Changes
+-------
+
+- **Crop per screen size** (Desktop / Tablet / Phone, the ranges of "Visible
+  on") on all photo fields that are shown cropped: Cards, Carousel, Flip
+  card, Mosaic gallery, Shift carousel, Card stack, Timeline, Slider / Hero /
+  Thumbs slider, CTA Banner image, Map illustration, Parallax background and
+  (t3wtk-base) the Appearance-tab background. Fields whose shape the layout
+  fixes only offer that shape (Cards: 16:9; Carousel, Flip card: their shape
+  options). See the t3wtk-base documentation, section "Crop per screen
+  size". Configured in :file:`Configuration/TCA/Overrides/zz_crop_variants.php`.
+- Existing images render exactly as before until an editor crops a variant.
+- **Hero / Slider / Thumbs slider:** the six former crop variants (xl, lg,
+  md, sm, base) became three. The wizard moves the phone crop ("base") to
+  Phone and the tablet crop ("md") to Tablet and removes the rest, so every
+  crop stays editable. Phone still preselects 3:4. Until the wizard has run,
+  the former xl/md/base crops are ignored on the website.
+- Hero slider: a screen size without its own crop uses the next larger
+  cropped variant instead of the uncropped image.
+
 .. _upgrade-3-3:
 
 To 3.3.0

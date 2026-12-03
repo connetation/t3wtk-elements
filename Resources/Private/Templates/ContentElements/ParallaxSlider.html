@@ -27,8 +27,10 @@
         <f:then>
             <div class="swiper conn-parallax-slider__swiper">
                 <f:if condition="{parallaxBgImage}">
-                    <div class="conn-parallax-slider__bg"
-                         style="background-image: url('{f:uri.image(image: parallaxBgImage, width: 1920, height: 1080)}'); background-image: image-set(url('{f:uri.image(image: parallaxBgImage, width: 1920, height: 1080, fileExtension: 'webp')}') 1x, url('{f:uri.image(image: parallaxBgImage, width: 3840, height: 2160, fileExtension: 'webp')}') 2x)">
+                    <f:comment>Per-screen-size crops (CropVariants): CSS variables + class conn-bg-art (t3wtk-base), empty without such crops.</f:comment>
+                    <f:variable name="bgVariants">{conn:backgroundVariants(image: parallaxBgImage)}</f:variable>
+                    <div class="conn-parallax-slider__bg{f:if(condition: bgVariants, then: ' conn-bg-art')}"
+                         style="background-image: url('{f:uri.image(image: parallaxBgImage, width: 1920, height: 1080)}'); background-image: image-set(url('{f:uri.image(image: parallaxBgImage, width: 1920, height: 1080, fileExtension: 'webp')}') 1x, url('{f:uri.image(image: parallaxBgImage, width: 3840, height: 2160, fileExtension: 'webp')}') 2x);<f:if condition="{bgVariants}"> {bgVariants}</f:if>">
                     </div>
                 </f:if>
                 <div class="conn-parallax-slider__overlay"></div>
