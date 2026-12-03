@@ -28,13 +28,1554 @@
                 <source>Layout</source>
                 <target>Layout</target>
             </trans-unit>
-            <trans-unit id="pages.card_subtitle">
-                <source>Card subtitle</source>
-                <target>Karten-Untertitel</target>
+            <!-- Heading/subheading layout fields (shared label, reused across every
+                 item table's *_layout column — see e.g. card_item.title_layout) -->
+            <trans-unit id="layout.heading">
+                <source>Heading Layout</source>
+                <target>Layout der Überschrift</target>
             </trans-unit>
-            <trans-unit id="pages.card_subtitle.description">
-                <source>Shown on "Subpage Cards" elements. Empty = the page subtitle is used.</source>
-                <target>Wird in „Subpage Cards“-Elementen angezeigt. Leer = Untertitel der Seite wird verwendet.</target>
+            <trans-unit id="layout.subheading">
+                <source>Subheading Layout</source>
+                <target>Layout der Unterüberschrift</target>
+            </trans-unit>
+            <!-- Text alignment field (shared label, reused across every
+                 item table's *_align column — see e.g. card_item.title_align) -->
+            <trans-unit id="layout.align">
+                <source>Alignment</source>
+                <target>Ausrichtung</target>
+            </trans-unit>
+            <trans-unit id="align.left">
+                <source>Left</source>
+                <target>Links</target>
+            </trans-unit>
+            <trans-unit id="align.center">
+                <source>Center</source>
+                <target>Mittig</target>
+            </trans-unit>
+            <trans-unit id="align.right">
+                <source>Right</source>
+                <target>Rechts</target>
+            </trans-unit>
+            <!-- Text animation field (global, all CE types) -->
+            <trans-unit id="text_animation">
+                <source>Text Animation</source>
+                <target>Textanimation</target>
+            </trans-unit>
+            <trans-unit id="text_animation.none">
+                <source>None</source>
+                <target>Keine</target>
+            </trans-unit>
+            <trans-unit id="text_animation.words">
+                <source>Words Fade In</source>
+                <target>Wörter einblenden</target>
+            </trans-unit>
+            <trans-unit id="text_animation.lines">
+                <source>Lines Rise Up</source>
+                <target>Zeilen steigen auf</target>
+            </trans-unit>
+            <trans-unit id="text_animation.chars">
+                <source>Characters Cascade</source>
+                <target>Buchstaben-Kaskade</target>
+            </trans-unit>
+<trans-unit id="text_animation.reveal">
+                <source>Split Reveal</source>
+                <target>Geteiltes Aufdecken</target>
+            </trans-unit>
+            <trans-unit id="text_animation.fuzzy">
+                <source>Fuzzy Decode</source>
+                <target>Unscharf entschlüsseln</target>
+            </trans-unit>
+            <trans-unit id="animation_duration">
+                <source>Animation Duration (ms)</source>
+                <target>Animationsdauer (ms)</target>
+            </trans-unit>
+            <trans-unit id="animation_duration.description">
+                <source>Override animation duration in milliseconds. 0 = use default (e.g. 650 for Words, 1100 for Fuzzy).</source>
+                <target>Überschreibt die Animationsdauer in Millisekunden. 0 = Standard verwenden (z. B. 650 bei Wörter, 1100 bei Unscharf).</target>
+            </trans-unit>
+            <!-- Slide background image animation (hero slider) -->
+            <trans-unit id="bg_animation">
+                <source>Background Image Animation</source>
+                <target>Animation des Hintergrundbilds</target>
+            </trans-unit>
+            <trans-unit id="bg_animation.none">
+                <source>None (default)</source>
+                <target>Keine (Standard)</target>
+            </trans-unit>
+            <trans-unit id="bg_animation.zoom">
+                <source>Zoom in</source>
+                <target>Hineinzoomen</target>
+            </trans-unit>
+            <!-- Slide text position (hero slider) -->
+            <trans-unit id="text_pos_v">
+                <source>Vertical Position</source>
+                <target>Vertikale Position</target>
+            </trans-unit>
+            <trans-unit id="text_pos_v.bottom">
+                <source>Bottom (default)</source>
+                <target>Unten (Standard)</target>
+            </trans-unit>
+            <trans-unit id="text_pos_v.top">
+                <source>Top</source>
+                <target>Oben</target>
+            </trans-unit>
+            <trans-unit id="text_pos_v.center">
+                <source>Center</source>
+                <target>Mitte</target>
+            </trans-unit>
+            <trans-unit id="text_pos_v.bottom_explicit">
+                <source>Bottom</source>
+                <target>Unten</target>
+            </trans-unit>
+            <trans-unit id="text_pos_h">
+                <source>Horizontal Position</source>
+                <target>Horizontale Position</target>
+            </trans-unit>
+            <trans-unit id="text_pos_h.left">
+                <source>Left (default)</source>
+                <target>Links (Standard)</target>
+            </trans-unit>
+            <trans-unit id="text_pos_h.center">
+                <source>Center</source>
+                <target>Mittig</target>
+            </trans-unit>
+            <trans-unit id="text_pos_h.right">
+                <source>Right</source>
+                <target>Rechts</target>
+            </trans-unit>
+            <trans-unit id="text_pos_h.left_explicit">
+                <source>Left</source>
+                <target>Links</target>
+            </trans-unit>
+            <!-- CE Groups — grouped by editor-facing function, not implementation -->
+            <!-- Bootstrap Grid container content elements -->
+            <trans-unit id="ce.grid_1col">
+                <source>1 Column</source>
+                <target>1 Spalte</target>
+            </trans-unit>
+            <trans-unit id="ce.grid_1col.description">
+                <source>Single full-width column (12)</source>
+                <target>Eine Spalte über die volle Breite (12)</target>
+            </trans-unit>
+            <trans-unit id="ce.grid_2col">
+                <source>2 Columns</source>
+                <target>2 Spalten</target>
+            </trans-unit>
+            <trans-unit id="ce.grid_2col.description">
+                <source>Two columns, ratio adjustable (6/6, 7/5, 8/4 …)</source>
+                <target>Zwei Spalten, Verhältnis einstellbar (6/6, 7/5, 8/4 …)</target>
+            </trans-unit>
+            <trans-unit id="ce.grid_3col">
+                <source>3 Columns</source>
+                <target>3 Spalten</target>
+            </trans-unit>
+            <trans-unit id="ce.grid_3col.description">
+                <source>Three equal columns (4/4/4)</source>
+                <target>Drei gleich breite Spalten (4/4/4)</target>
+            </trans-unit>
+            <trans-unit id="ce.grid_4col">
+                <source>4 Columns</source>
+                <target>4 Spalten</target>
+            </trans-unit>
+            <trans-unit id="ce.grid_4col.description">
+                <source>Four equal columns (3/3/3/3)</source>
+                <target>Vier gleich breite Spalten (3/3/3/3)</target>
+            </trans-unit>
+            <trans-unit id="ce.grid_4_8">
+                <source>Narrow + Wide (deprecated)</source>
+                <target>Schmal + Breit (veraltet)</target>
+            </trans-unit>
+            <trans-unit id="ce.grid_4_8.description">
+                <source>Sidebar left, content right (4/8)</source>
+                <target>Seitenleiste links, Inhalt rechts (4/8)</target>
+            </trans-unit>
+            <trans-unit id="ce.grid_8_4">
+                <source>Wide + Narrow (deprecated)</source>
+                <target>Breit + Schmal (veraltet)</target>
+            </trans-unit>
+            <trans-unit id="ce.grid_8_4.description">
+                <source>Content left, sidebar right (8/4)</source>
+                <target>Inhalt links, Seitenleiste rechts (8/4)</target>
+            </trans-unit>
+            <!-- Swiper Hero Slider content element -->
+            <trans-unit id="ce.swiper_hero_slider">
+                <source>Hero Slider</source>
+                <target>Hero-Slider</target>
+            </trans-unit>
+            <trans-unit id="ce.swiper_hero_slider.description">
+                <source>Full-width image slider with text overlay and CTA button</source>
+                <target>Bild-Slider über die volle Breite mit Text-Overlay und CTA-Button</target>
+            </trans-unit>
+            <trans-unit id="hero_slider.tab.config">
+                <source>Hero Slider Settings</source>
+                <target>Hero-Slider-Einstellungen</target>
+            </trans-unit>
+            <trans-unit id="hero_slider.items">
+                <source>Slides</source>
+                <target>Slides</target>
+            </trans-unit>
+            <trans-unit id="hero_slider.settings">
+                <source>Display Settings</source>
+                <target>Anzeigeeinstellungen</target>
+            </trans-unit>
+            <!-- Swiper Thumbnails Slider content element -->
+            <trans-unit id="ce.swiper_thumbs_slider">
+                <source>Thumbnails Slider</source>
+                <target>Thumbnail-Slider</target>
+            </trans-unit>
+            <trans-unit id="ce.swiper_thumbs_slider.description">
+                <source>Full-height image slider with interactive thumbnail strip</source>
+                <target>Bild-Slider in voller Höhe mit interaktiver Thumbnail-Leiste</target>
+            </trans-unit>
+            <trans-unit id="thumbs_slider.tab.config">
+                <source>Thumbnails Slider Settings</source>
+                <target>Thumbnail-Slider-Einstellungen</target>
+            </trans-unit>
+            <trans-unit id="thumbs_slider.items">
+                <source>Slides</source>
+                <target>Slides</target>
+            </trans-unit>
+            <trans-unit id="thumbs_slider.settings">
+                <source>Display Settings</source>
+                <target>Anzeigeeinstellungen</target>
+            </trans-unit>
+            <!-- Swiper Parallax Slider content element -->
+            <trans-unit id="ce.swiper_parallax_slider">
+                <source>Parallax Slider</source>
+                <target>Parallax-Slider</target>
+            </trans-unit>
+            <trans-unit id="ce.swiper_parallax_slider.description">
+                <source>Full-height slider with depth parallax effect on images and text</source>
+                <target>Slider in voller Höhe mit Parallax-Tiefeneffekt auf Bildern und Text</target>
+            </trans-unit>
+            <trans-unit id="parallax_slider.tab.config">
+                <source>Parallax Slider Settings</source>
+                <target>Parallax-Slider-Einstellungen</target>
+            </trans-unit>
+            <trans-unit id="parallax_slider.bg_image">
+                <source>Background Image</source>
+                <target>Hintergrundbild</target>
+            </trans-unit>
+            <trans-unit id="parallax_slider.items">
+                <source>Slides</source>
+                <target>Slides</target>
+            </trans-unit>
+            <trans-unit id="parallax_slider.settings">
+                <source>Display Settings</source>
+                <target>Anzeigeeinstellungen</target>
+            </trans-unit>
+            <!-- Swiper Slider content element -->
+            <trans-unit id="ce.swiper_slider">
+                <source>Card Slider</source>
+                <target>Karten-Slider</target>
+            </trans-unit>
+            <trans-unit id="ce.swiper_slider.description">
+                <source>Responsive card slider with configurable slides per view</source>
+                <target>Responsiver Karten-Slider mit einstellbarer Anzahl Slides pro Ansicht</target>
+            </trans-unit>
+            <trans-unit id="slider.tab.config">
+                <source>Slider Settings</source>
+                <target>Slider-Einstellungen</target>
+            </trans-unit>
+            <trans-unit id="slider.items">
+                <source>Slides</source>
+                <target>Slides</target>
+            </trans-unit>
+            <trans-unit id="slider.settings">
+                <source>Display Settings</source>
+                <target>Anzeigeeinstellungen</target>
+            </trans-unit>
+            <!-- Slide item model -->
+            <trans-unit id="model.slide_item">
+                <source>Slide</source>
+                <target>Slide</target>
+            </trans-unit>
+            <trans-unit id="slide_item.title">
+                <source>Title</source>
+                <target>Titel</target>
+            </trans-unit>
+            <trans-unit id="slide_item.subtitle">
+                <source>Subtitle / Eyebrow</source>
+                <target>Untertitel / Eyebrow</target>
+            </trans-unit>
+            <trans-unit id="slide_item.body">
+                <source>Body Text</source>
+                <target>Fließtext</target>
+            </trans-unit>
+            <trans-unit id="slide_item.image">
+                <source>Image</source>
+                <target>Bild</target>
+            </trans-unit>
+            <trans-unit id="slide_item.show_placeholder">
+                <source>Show placeholder image</source>
+                <target>Platzhalterbild anzeigen</target>
+            </trans-unit>
+            <trans-unit id="slide_item.link">
+                <source>Link / CTA URL</source>
+                <target>Link / CTA-URL</target>
+            </trans-unit>
+            <trans-unit id="slide_item.link_label">
+                <source>Link Label</source>
+                <target>Linktext</target>
+            </trans-unit>
+            <trans-unit id="slide_item.tab.link">
+                <source>Link</source>
+                <target>Link</target>
+            </trans-unit>
+            <trans-unit id="slide_item.title_color_light">
+                <source>Title color (light mode)</source>
+                <target>Titelfarbe (heller Modus)</target>
+            </trans-unit>
+            <trans-unit id="slide_item.title_color_dark">
+                <source>Title color (dark mode)</source>
+                <target>Titelfarbe (dunkler Modus)</target>
+            </trans-unit>
+            <trans-unit id="slide_item.subtitle_color_light">
+                <source>Subtitle color (light mode)</source>
+                <target>Untertitelfarbe (heller Modus)</target>
+            </trans-unit>
+            <trans-unit id="slide_item.subtitle_color_dark">
+                <source>Subtitle color (dark mode)</source>
+                <target>Untertitelfarbe (dunkler Modus)</target>
+            </trans-unit>
+            <trans-unit id="slide_item.button_color_light">
+                <source>Button background color (light mode)</source>
+                <target>Button-Hintergrundfarbe (heller Modus)</target>
+            </trans-unit>
+            <trans-unit id="slide_item.button_color_dark">
+                <source>Button background color (dark mode)</source>
+                <target>Button-Hintergrundfarbe (dunkler Modus)</target>
+            </trans-unit>
+            <trans-unit id="slide_item.button_color.description">
+                <source>Overrides the button's default background. If you set this to something light, also set the button text color below so it stays readable.</source>
+                <target>Überschreibt den Standardhintergrund des Buttons. Bei einer hellen Farbe unten auch die Button-Textfarbe setzen, damit der Text lesbar bleibt.</target>
+            </trans-unit>
+            <trans-unit id="slide_item.button_text_color_light">
+                <source>Button text color (light mode)</source>
+                <target>Button-Textfarbe (heller Modus)</target>
+            </trans-unit>
+            <trans-unit id="slide_item.button_text_color_dark">
+                <source>Button text color (dark mode)</source>
+                <target>Button-Textfarbe (dunkler Modus)</target>
+            </trans-unit>
+            <!-- Bootstrap Card Group content element -->
+            <trans-unit id="ce.bs_card_group">
+                <source>Bootstrap Card Group</source>
+                <target>Bootstrap-Kartengruppe</target>
+            </trans-unit>
+            <trans-unit id="ce.bs_card_group.description">
+                <source>Responsive grid of Bootstrap cards with optional images and links</source>
+                <target>Responsives Raster aus Bootstrap-Karten mit optionalen Bildern und Links</target>
+            </trans-unit>
+            <trans-unit id="card_group.tab.config">
+                <source>Card Group Settings</source>
+                <target>Kartengruppen-Einstellungen</target>
+            </trans-unit>
+            <trans-unit id="card_group.items">
+                <source>Cards</source>
+                <target>Karten</target>
+            </trans-unit>
+            <trans-unit id="card_group.settings">
+                <source>Display Settings</source>
+                <target>Anzeigeeinstellungen</target>
+            </trans-unit>
+            <!-- Card item model -->
+            <trans-unit id="model.card_item">
+                <source>Card</source>
+                <target>Karte</target>
+            </trans-unit>
+            <trans-unit id="card_item.title">
+                <source>Title</source>
+                <target>Titel</target>
+            </trans-unit>
+            <trans-unit id="card_item.subtitle">
+                <source>Subtitle / Tagline</source>
+                <target>Untertitel / Slogan</target>
+            </trans-unit>
+            <trans-unit id="card_item.badge">
+                <source>Badge (e.g. New, Featured)</source>
+                <target>Badge (z. B. Neu, Empfohlen)</target>
+            </trans-unit>
+            <trans-unit id="card_item.body">
+                <source>Body Text</source>
+                <target>Fließtext</target>
+            </trans-unit>
+            <trans-unit id="card_item.image">
+                <source>Image</source>
+                <target>Bild</target>
+            </trans-unit>
+            <trans-unit id="card_item.show_placeholder">
+                <source>Show placeholder image</source>
+                <target>Platzhalterbild anzeigen</target>
+            </trans-unit>
+            <trans-unit id="card_item.link">
+                <source>Link</source>
+                <target>Link</target>
+            </trans-unit>
+            <trans-unit id="card_item.link_label">
+                <source>Link Label</source>
+                <target>Linktext</target>
+            </trans-unit>
+            <trans-unit id="card_item.tab.link">
+                <source>Link</source>
+                <target>Link</target>
+            </trans-unit>
+            <trans-unit id="card_item.palette.header">
+                <source>Header</source>
+                <target>Überschrift</target>
+            </trans-unit>
+            <trans-unit id="card_item.palette.subheader">
+                <source>Subheader</source>
+                <target>Unterüberschrift</target>
+            </trans-unit>
+            <trans-unit id="card_item.palette.link">
+                <source>Link</source>
+                <target>Link</target>
+            </trans-unit>
+            <!-- Bootstrap Carousel content element -->
+            <trans-unit id="ce.bs_carousel">
+                <source>Bootstrap Carousel</source>
+                <target>Bootstrap-Karussell</target>
+            </trans-unit>
+            <trans-unit id="ce.bs_carousel.description">
+                <source>Bootstrap 5 image carousel with optional captions, controls, and autoplay</source>
+                <target>Bootstrap-5-Bildkarussell mit optionalen Bildunterschriften, Steuerung und Autoplay</target>
+            </trans-unit>
+            <trans-unit id="carousel.items">
+                <source>Slides</source>
+                <target>Slides</target>
+            </trans-unit>
+            <trans-unit id="carousel.tab.config">
+                <source>Carousel Settings</source>
+                <target>Karussell-Einstellungen</target>
+            </trans-unit>
+            <trans-unit id="carousel.settings">
+                <source>Carousel Settings</source>
+                <target>Karussell-Einstellungen</target>
+            </trans-unit>
+            <!-- Carousel slide model -->
+            <trans-unit id="model.carousel_slide">
+                <source>Carousel Slide</source>
+                <target>Karussell-Slide</target>
+            </trans-unit>
+            <trans-unit id="carousel_slide.title">
+                <source>Caption Title</source>
+                <target>Titel der Bildunterschrift</target>
+            </trans-unit>
+            <trans-unit id="carousel_slide.caption">
+                <source>Caption Text</source>
+                <target>Text der Bildunterschrift</target>
+            </trans-unit>
+            <trans-unit id="carousel_slide.image">
+                <source>Slide Image</source>
+                <target>Slide-Bild</target>
+            </trans-unit>
+            <trans-unit id="carousel_slide.link">
+                <source>Link</source>
+                <target>Link</target>
+            </trans-unit>
+            <trans-unit id="carousel_slide.link_label">
+                <source>Link Label</source>
+                <target>Linktext</target>
+            </trans-unit>
+            <trans-unit id="carousel_slide.tab.link">
+                <source>Link</source>
+                <target>Link</target>
+            </trans-unit>
+            <!-- GSAP Card Stack content element -->
+            <trans-unit id="ce.card_stack">
+                <source>Card Stack</source>
+                <target>Kartenstapel</target>
+            </trans-unit>
+            <trans-unit id="ce.card_stack.description">
+                <source>GSAP-animated stacked deck of cards with prev/next navigation</source>
+                <target>Mit GSAP animierter Kartenstapel mit Zurück/Weiter-Navigation</target>
+            </trans-unit>
+            <trans-unit id="card_stack.items">
+                <source>Stack Cards</source>
+                <target>Stapelkarten</target>
+            </trans-unit>
+            <trans-unit id="card_stack.tab.config">
+                <source>Card Stack Settings</source>
+                <target>Kartenstapel-Einstellungen</target>
+            </trans-unit>
+            <trans-unit id="card_stack.settings">
+                <source>Display Settings</source>
+                <target>Anzeigeeinstellungen</target>
+            </trans-unit>
+            <!-- Stack card model -->
+            <trans-unit id="model.stack_card">
+                <source>Stack Card</source>
+                <target>Stapelkarte</target>
+            </trans-unit>
+            <trans-unit id="stack_card.title">
+                <source>Title</source>
+                <target>Titel</target>
+            </trans-unit>
+            <trans-unit id="stack_card.subtitle">
+                <source>Subtitle / Eyebrow</source>
+                <target>Untertitel / Eyebrow</target>
+            </trans-unit>
+            <trans-unit id="stack_card.body">
+                <source>Body Text</source>
+                <target>Fließtext</target>
+            </trans-unit>
+            <trans-unit id="stack_card.image">
+                <source>Image</source>
+                <target>Bild</target>
+            </trans-unit>
+            <!-- GSAP Shift Carousel content element -->
+            <trans-unit id="ce.shift_carousel">
+                <source>Shift Carousel</source>
+                <target>Schiebe-Karussell</target>
+            </trans-unit>
+            <trans-unit id="ce.shift_carousel.description">
+                <source>Row of cards that shifts one step per click, swipe or autoplay tick, scaling cards in and out at the edges</source>
+                <target>Kartenreihe, die pro Klick, Wisch oder Autoplay-Takt einen Schritt weiterrückt und die Karten an den Rändern ein- und ausskaliert</target>
+            </trans-unit>
+            <trans-unit id="shift_carousel.tab.config">
+                <source>Shift Carousel Settings</source>
+                <target>Schiebe-Karussell-Einstellungen</target>
+            </trans-unit>
+            <trans-unit id="shift_carousel.items">
+                <source>Carousel Items</source>
+                <target>Karussell-Einträge</target>
+            </trans-unit>
+            <trans-unit id="shift_carousel.settings">
+                <source>Display Settings</source>
+                <target>Anzeigeeinstellungen</target>
+            </trans-unit>
+            <!-- Shift carousel item model -->
+            <trans-unit id="model.shift_carousel_item">
+                <source>Carousel Item</source>
+                <target>Karussell-Eintrag</target>
+            </trans-unit>
+            <trans-unit id="shift_carousel_item.title">
+                <source>Title</source>
+                <target>Titel</target>
+            </trans-unit>
+            <trans-unit id="shift_carousel_item.subtitle">
+                <source>Subtitle</source>
+                <target>Untertitel</target>
+            </trans-unit>
+            <trans-unit id="shift_carousel_item.category">
+                <source>Category (for filter)</source>
+                <target>Kategorie (für Filter)</target>
+            </trans-unit>
+            <trans-unit id="shift_carousel_item.body">
+                <source>Body Text</source>
+                <target>Fließtext</target>
+            </trans-unit>
+            <trans-unit id="shift_carousel_item.image">
+                <source>Image</source>
+                <target>Bild</target>
+            </trans-unit>
+            <trans-unit id="shift_carousel_item.link">
+                <source>Link</source>
+                <target>Link</target>
+            </trans-unit>
+            <trans-unit id="shift_carousel_item.link_label">
+                <source>Link Label</source>
+                <target>Linktext</target>
+            </trans-unit>
+            <trans-unit id="shift_carousel_item.tab.link">
+                <source>Link</source>
+                <target>Link</target>
+            </trans-unit>
+            <!-- Mosaic Gallery content element -->
+            <trans-unit id="ce.mosaic_gallery">
+                <source>Mosaic Gallery</source>
+                <target>Mosaik-Galerie</target>
+            </trans-unit>
+            <trans-unit id="ce.mosaic_gallery.description">
+                <source>Image gallery with masonry and grid layouts, lightbox, hover effects and configurable columns</source>
+                <target>Bildergalerie mit Masonry- und Raster-Layout, Lightbox, Hover-Effekten und einstellbaren Spalten</target>
+            </trans-unit>
+            <trans-unit id="mosaic_gallery.tab.config">
+                <source>Gallery Settings</source>
+                <target>Galerie-Einstellungen</target>
+            </trans-unit>
+            <trans-unit id="mosaic_gallery.items">
+                <source>Gallery Images</source>
+                <target>Galeriebilder</target>
+            </trans-unit>
+            <trans-unit id="mosaic_gallery.settings">
+                <source>Display Settings</source>
+                <target>Anzeigeeinstellungen</target>
+            </trans-unit>
+            <!-- Gallery item model -->
+            <trans-unit id="model.mosaic_item">
+                <source>Gallery Image</source>
+                <target>Galeriebild</target>
+            </trans-unit>
+            <trans-unit id="mosaic_item.title">
+                <source>Title</source>
+                <target>Titel</target>
+            </trans-unit>
+            <trans-unit id="mosaic_item.caption">
+                <source>Caption</source>
+                <target>Bildunterschrift</target>
+            </trans-unit>
+            <trans-unit id="mosaic_item.image">
+                <source>Image</source>
+                <target>Bild</target>
+            </trans-unit>
+            <!-- GSAP Lightbox Gallery content element -->
+            <trans-unit id="ce.lightbox_gallery">
+                <source>Lightbox Gallery</source>
+                <target>Lightbox-Galerie</target>
+            </trans-unit>
+            <trans-unit id="ce.lightbox_gallery.description">
+                <source>Image grid with GSAP Flip lightbox expansion on click</source>
+                <target>Bilderraster, das sich bei Klick per GSAP-Flip zur Lightbox vergrößert</target>
+            </trans-unit>
+            <trans-unit id="lightbox_gallery.tab.config">
+                <source>Lightbox Gallery Settings</source>
+                <target>Lightbox-Galerie-Einstellungen</target>
+            </trans-unit>
+            <trans-unit id="lightbox_gallery.items">
+                <source>Gallery Images</source>
+                <target>Galeriebilder</target>
+            </trans-unit>
+            <trans-unit id="lightbox_gallery.settings">
+                <source>Display Settings</source>
+                <target>Anzeigeeinstellungen</target>
+            </trans-unit>
+            <!-- Gallery item model -->
+            <trans-unit id="model.gallery_item">
+                <source>Gallery Image</source>
+                <target>Galeriebild</target>
+            </trans-unit>
+            <trans-unit id="gallery_item.title">
+                <source>Title</source>
+                <target>Titel</target>
+            </trans-unit>
+            <trans-unit id="gallery_item.caption">
+                <source>Caption</source>
+                <target>Bildunterschrift</target>
+            </trans-unit>
+            <trans-unit id="gallery_item.image">
+                <source>Image</source>
+                <target>Bild</target>
+            </trans-unit>
+            <!-- Bootstrap Accordion content element -->
+            <trans-unit id="ce.bs_accordion">
+                <source>Bootstrap Accordion</source>
+                <target>Bootstrap-Akkordeon</target>
+            </trans-unit>
+            <trans-unit id="ce.bs_accordion.description">
+                <source>Collapsible content panels using Bootstrap 5 accordion</source>
+                <target>Aufklappbare Inhaltsbereiche mit dem Bootstrap-5-Akkordeon</target>
+            </trans-unit>
+            <trans-unit id="accordion.tab.config">
+                <source>Accordion Settings</source>
+                <target>Akkordeon-Einstellungen</target>
+            </trans-unit>
+            <trans-unit id="accordion.items">
+                <source>Accordion Items</source>
+                <target>Akkordeon-Einträge</target>
+            </trans-unit>
+            <trans-unit id="accordion.settings">
+                <source>Display Settings</source>
+                <target>Anzeigeeinstellungen</target>
+            </trans-unit>
+            <!-- Accordion item model -->
+            <trans-unit id="model.accordion_item">
+                <source>Accordion Item</source>
+                <target>Akkordeon-Eintrag</target>
+            </trans-unit>
+            <trans-unit id="accordion_item.title">
+                <source>Title</source>
+                <target>Titel</target>
+            </trans-unit>
+            <trans-unit id="accordion_item.body">
+                <source>Content</source>
+                <target>Inhalt</target>
+            </trans-unit>
+            <!-- Bootstrap Tabs content element -->
+            <trans-unit id="ce.bs_tabs">
+                <source>Bootstrap Tabs</source>
+                <target>Bootstrap-Tabs</target>
+            </trans-unit>
+            <trans-unit id="ce.bs_tabs.description">
+                <source>Switchable content panels using Bootstrap 5 tabs</source>
+                <target>Umschaltbare Inhaltsbereiche mit Bootstrap-5-Tabs</target>
+            </trans-unit>
+            <trans-unit id="tabs.tab.config">
+                <source>Tabs Settings</source>
+                <target>Tab-Einstellungen</target>
+            </trans-unit>
+            <trans-unit id="tabs.items">
+                <source>Tabs</source>
+                <target>Tabs</target>
+            </trans-unit>
+            <trans-unit id="tabs.settings">
+                <source>Display Settings</source>
+                <target>Anzeigeeinstellungen</target>
+            </trans-unit>
+            <!-- Tab item model -->
+            <trans-unit id="model.tab_item">
+                <source>Tab</source>
+                <target>Tab</target>
+            </trans-unit>
+            <trans-unit id="tab_item.title">
+                <source>Label</source>
+                <target>Beschriftung</target>
+            </trans-unit>
+            <trans-unit id="tab_item.body">
+                <source>Content</source>
+                <target>Inhalt</target>
+            </trans-unit>
+            <!-- Backend module group -->
+            <trans-unit id="module.conn.title">
+                <source>Conn</source>
+                <target>Conn</target>
+            </trans-unit>
+            <!-- Text Column content element -->
+            <trans-unit id="ce.text_column">
+                <source>Text (Columns)</source>
+                <target>Text (Spalten)</target>
+            </trans-unit>
+            <trans-unit id="ce.text_column.description">
+                <source>Plain text split into multiple CSS columns from tablet width up</source>
+                <target>Fließtext, der ab Tablet-Breite auf mehrere CSS-Spalten verteilt wird</target>
+            </trans-unit>
+            <!-- Timeline content element -->
+            <trans-unit id="ce.timeline">
+                <source>Timeline</source>
+                <target>Zeitleiste</target>
+            </trans-unit>
+            <trans-unit id="ce.timeline.description">
+                <source>Timeline content element</source>
+                <target>Inhaltselement Zeitleiste</target>
+            </trans-unit>
+            <trans-unit id="timeline.tab.config">
+                <source>Timeline Settings</source>
+                <target>Zeitleisten-Einstellungen</target>
+            </trans-unit>
+            <trans-unit id="timeline.settings">
+                <source>Display Settings</source>
+                <target>Anzeigeeinstellungen</target>
+            </trans-unit>
+            <trans-unit id="timeline.items">
+                <source>Items</source>
+                <target>Einträge</target>
+            </trans-unit>
+            <trans-unit id="timeline_item.date">
+                <source>Date / Period</source>
+                <target>Datum / Zeitraum</target>
+            </trans-unit>
+            <trans-unit id="timeline_item.date_precision">
+                <source>Date display</source>
+                <target>Datumsanzeige</target>
+            </trans-unit>
+            <trans-unit id="timeline_item.date_precision.full">
+                <source>Full date</source>
+                <target>Vollständiges Datum</target>
+            </trans-unit>
+            <trans-unit id="timeline_item.date_precision.year">
+                <source>Year only</source>
+                <target>Nur Jahr</target>
+            </trans-unit>
+            <trans-unit id="timeline_item.title">
+                <source>Title</source>
+                <target>Titel</target>
+            </trans-unit>
+            <trans-unit id="timeline_item.body">
+                <source>Content</source>
+                <target>Inhalt</target>
+            </trans-unit>
+            <trans-unit id="timeline_item.image">
+                <source>Image</source>
+                <target>Bild</target>
+            </trans-unit>
+            <trans-unit id="model.timeline_item">
+                <source>Timeline Item</source>
+                <target>Zeitleisten-Eintrag</target>
+            </trans-unit>
+
+            <!-- Stats content element -->
+            <trans-unit id="ce.bs_stats">
+                <source>Stats / Counters</source>
+                <target>Kennzahlen / Zähler</target>
+            </trans-unit>
+            <trans-unit id="ce.bs_stats.description">
+                <source>Animated counter grid for showcasing key metrics and numbers</source>
+                <target>Animiertes Zähler-Raster, um wichtige Kennzahlen hervorzuheben</target>
+            </trans-unit>
+            <trans-unit id="stats.tab.config">
+                <source>Stats Settings</source>
+                <target>Kennzahlen-Einstellungen</target>
+            </trans-unit>
+            <trans-unit id="stats.items">
+                <source>Stat Items</source>
+                <target>Kennzahlen</target>
+            </trans-unit>
+            <trans-unit id="stats.settings">
+                <source>Display Settings</source>
+                <target>Anzeigeeinstellungen</target>
+            </trans-unit>
+            <!-- Stat item model -->
+            <trans-unit id="model.stat_item">
+                <source>Stat Item</source>
+                <target>Kennzahl</target>
+            </trans-unit>
+            <trans-unit id="stat_item.value">
+                <source>Value (e.g. 1500)</source>
+                <target>Wert (z. B. 1500)</target>
+            </trans-unit>
+            <trans-unit id="stat_item.prefix">
+                <source>Prefix (e.g. +, ~, $)</source>
+                <target>Präfix (z. B. +, ~, $)</target>
+            </trans-unit>
+            <trans-unit id="stat_item.suffix">
+                <source>Suffix (e.g. %, k, M)</source>
+                <target>Suffix (z. B. %, k, M)</target>
+            </trans-unit>
+            <trans-unit id="stat_item.label">
+                <source>Label</source>
+                <target>Bezeichnung</target>
+            </trans-unit>
+            <trans-unit id="stat_item.description">
+                <source>Description / Subtext</source>
+                <target>Beschreibung / Untertext</target>
+            </trans-unit>
+
+            <!-- Logo Wall content element -->
+            <trans-unit id="ce.bs_logo_wall">
+                <source>Logo Wall</source>
+                <target>Logo-Wand</target>
+            </trans-unit>
+            <trans-unit id="ce.bs_logo_wall.description">
+                <source>Grid or marquee strip of partner / client logos</source>
+                <target>Raster oder Laufband mit Partner- / Kundenlogos</target>
+            </trans-unit>
+            <trans-unit id="logo_wall.tab.config">
+                <source>Logo Wall Settings</source>
+                <target>Logo-Wand-Einstellungen</target>
+            </trans-unit>
+            <trans-unit id="logo_wall.items">
+                <source>Logos</source>
+                <target>Logos</target>
+            </trans-unit>
+            <trans-unit id="logo_wall.settings">
+                <source>Display Settings</source>
+                <target>Anzeigeeinstellungen</target>
+            </trans-unit>
+            <!-- Logo item model -->
+            <trans-unit id="model.logo_item">
+                <source>Logo</source>
+                <target>Logo</target>
+            </trans-unit>
+            <trans-unit id="logo_item.image">
+                <source>Logo Image</source>
+                <target>Logo-Bild</target>
+            </trans-unit>
+            <trans-unit id="logo_item.alt">
+                <source>Alt Text / Company Name</source>
+                <target>Alternativtext / Firmenname</target>
+            </trans-unit>
+            <trans-unit id="logo_item.link">
+                <source>Link (optional)</source>
+                <target>Link (optional)</target>
+            </trans-unit>
+
+            <!-- Testimonials content element -->
+            <trans-unit id="ce.bs_testimonials">
+                <source>Testimonials</source>
+                <target>Kundenstimmen</target>
+            </trans-unit>
+            <trans-unit id="ce.bs_testimonials.description">
+                <source>Customer reviews in grid or carousel layout with star ratings</source>
+                <target>Kundenbewertungen als Raster oder Karussell mit Sternebewertung</target>
+            </trans-unit>
+            <trans-unit id="testimonials.tab.config">
+                <source>Testimonials Settings</source>
+                <target>Kundenstimmen-Einstellungen</target>
+            </trans-unit>
+            <trans-unit id="testimonials.items">
+                <source>Testimonials</source>
+                <target>Kundenstimmen</target>
+            </trans-unit>
+            <trans-unit id="testimonials.settings">
+                <source>Display Settings</source>
+                <target>Anzeigeeinstellungen</target>
+            </trans-unit>
+            <!-- Testimonial item model -->
+            <trans-unit id="model.testimonial_item">
+                <source>Testimonial</source>
+                <target>Kundenstimme</target>
+            </trans-unit>
+            <trans-unit id="testimonial_item.quote">
+                <source>Quote</source>
+                <target>Zitat</target>
+            </trans-unit>
+            <trans-unit id="testimonial_item.author_name">
+                <source>Author Name</source>
+                <target>Name des Autors</target>
+            </trans-unit>
+            <trans-unit id="testimonial_item.author_role">
+                <source>Author Role / Company</source>
+                <target>Rolle / Firma des Autors</target>
+            </trans-unit>
+            <trans-unit id="testimonial_item.rating">
+                <source>Star Rating</source>
+                <target>Sternebewertung</target>
+            </trans-unit>
+            <trans-unit id="testimonial_item.image">
+                <source>Author Photo</source>
+                <target>Foto des Autors</target>
+            </trans-unit>
+            <trans-unit id="testimonial_item.tab.author">
+                <source>Author</source>
+                <target>Autor</target>
+            </trans-unit>
+
+            <!-- Pricing content element -->
+            <trans-unit id="ce.bs_pricing">
+                <source>Pricing Table</source>
+                <target>Preistabelle</target>
+            </trans-unit>
+            <trans-unit id="ce.bs_pricing.description">
+                <source>Pricing tiers with feature lists and CTA buttons, supports featured highlight</source>
+                <target>Preispakete mit Funktionslisten und CTA-Buttons, unterstützt ein hervorgehobenes Paket</target>
+            </trans-unit>
+            <trans-unit id="pricing.tab.config">
+                <source>Pricing Settings</source>
+                <target>Preis-Einstellungen</target>
+            </trans-unit>
+            <trans-unit id="pricing.tiers">
+                <source>Pricing Tiers</source>
+                <target>Preispakete</target>
+            </trans-unit>
+            <trans-unit id="pricing.settings">
+                <source>Display Settings</source>
+                <target>Anzeigeeinstellungen</target>
+            </trans-unit>
+            <!-- Pricing tier model -->
+            <trans-unit id="model.pricing_tier">
+                <source>Pricing Tier</source>
+                <target>Preispaket</target>
+            </trans-unit>
+            <trans-unit id="pricing_tier.name">
+                <source>Plan Name</source>
+                <target>Paketname</target>
+            </trans-unit>
+            <trans-unit id="pricing_tier.tagline">
+                <source>Tagline / Subtitle</source>
+                <target>Slogan / Untertitel</target>
+            </trans-unit>
+            <trans-unit id="pricing_tier.currency">
+                <source>Currency Symbol</source>
+                <target>Währungssymbol</target>
+            </trans-unit>
+            <trans-unit id="pricing_tier.amount">
+                <source>Price Amount</source>
+                <target>Preis</target>
+            </trans-unit>
+            <trans-unit id="pricing_tier.period">
+                <source>Billing Period (e.g. month, year)</source>
+                <target>Abrechnungszeitraum (z. B. Monat, Jahr)</target>
+            </trans-unit>
+            <trans-unit id="pricing_tier.price_note">
+                <source>Price Note (e.g. billed annually)</source>
+                <target>Preishinweis (z. B. jährliche Abrechnung)</target>
+            </trans-unit>
+            <trans-unit id="pricing_tier.features">
+                <source>Features (one per line; prefix with - for unavailable)</source>
+                <target>Funktionen (eine pro Zeile; mit - beginnen für nicht enthalten)</target>
+            </trans-unit>
+            <trans-unit id="pricing_tier.cta_label">
+                <source>Button Label</source>
+                <target>Button-Text</target>
+            </trans-unit>
+            <trans-unit id="pricing_tier.cta_link">
+                <source>Button Link</source>
+                <target>Button-Link</target>
+            </trans-unit>
+            <trans-unit id="pricing_tier.featured">
+                <source>Highlighted / Featured</source>
+                <target>Hervorgehoben / Empfohlen</target>
+            </trans-unit>
+            <trans-unit id="pricing_tier.badge_text">
+                <source>Badge Text (e.g. Most Popular)</source>
+                <target>Badge-Text (z. B. Am beliebtesten)</target>
+            </trans-unit>
+            <trans-unit id="pricing_tier.tab.cta">
+                <source>Call to Action</source>
+                <target>Handlungsaufforderung</target>
+            </trans-unit>
+            <trans-unit id="pricing_tier.tab.highlight">
+                <source>Highlight</source>
+                <target>Hervorhebung</target>
+            </trans-unit>
+
+            <!-- Feature Grid content element -->
+            <trans-unit id="ce.bs_feature_grid">
+                <source>Feature Grid</source>
+                <target>Funktionsraster</target>
+            </trans-unit>
+            <trans-unit id="ce.bs_feature_grid.description">
+                <source>Icon and text feature grid with steps and horizontal variants</source>
+                <target>Raster aus Icon und Text, auch als Schritte oder horizontale Variante</target>
+            </trans-unit>
+            <trans-unit id="feature_grid.tab.config">
+                <source>Feature Grid Settings</source>
+                <target>Funktionsraster-Einstellungen</target>
+            </trans-unit>
+            <trans-unit id="feature_grid.items">
+                <source>Features</source>
+                <target>Funktionen</target>
+            </trans-unit>
+            <trans-unit id="feature_grid.settings">
+                <source>Display Settings</source>
+                <target>Anzeigeeinstellungen</target>
+            </trans-unit>
+            <!-- Feature item model -->
+            <trans-unit id="model.feature_item">
+                <source>Feature</source>
+                <target>Funktion</target>
+            </trans-unit>
+            <trans-unit id="feature_item.icon">
+                <source>Icon Class (e.g. bi bi-star)</source>
+                <target>Icon-Klasse (z. B. bi bi-star)</target>
+            </trans-unit>
+            <trans-unit id="feature_item.image">
+                <source>Icon Image (overrides icon class)</source>
+                <target>Icon-Bild (überschreibt die Icon-Klasse)</target>
+            </trans-unit>
+            <trans-unit id="feature_item.title">
+                <source>Title</source>
+                <target>Titel</target>
+            </trans-unit>
+            <trans-unit id="feature_item.body">
+                <source>Description</source>
+                <target>Beschreibung</target>
+            </trans-unit>
+            <trans-unit id="feature_item.link">
+                <source>Link</source>
+                <target>Link</target>
+            </trans-unit>
+            <trans-unit id="feature_item.link_label">
+                <source>Link Label</source>
+                <target>Linktext</target>
+            </trans-unit>
+            <trans-unit id="feature_item.tab.link">
+                <source>Link</source>
+                <target>Link</target>
+            </trans-unit>
+
+            <!-- Person record (standalone, not a content-element child) -->
+            <trans-unit id="model.person">
+                <source>Person</source>
+                <target>Person</target>
+            </trans-unit>
+            <trans-unit id="person.name">
+                <source>Name</source>
+                <target>Name</target>
+            </trans-unit>
+            <trans-unit id="person.role">
+                <source>Role / Job title</source>
+                <target>Rolle / Berufsbezeichnung</target>
+            </trans-unit>
+            <trans-unit id="person.image">
+                <source>Photo</source>
+                <target>Foto</target>
+            </trans-unit>
+            <trans-unit id="person.bio">
+                <source>Bio</source>
+                <target>Kurzbiografie</target>
+            </trans-unit>
+            <trans-unit id="person.email">
+                <source>Email</source>
+                <target>E-Mail</target>
+            </trans-unit>
+            <trans-unit id="person.phone">
+                <source>Phone</source>
+                <target>Telefon</target>
+            </trans-unit>
+            <trans-unit id="person.link">
+                <source>Link</source>
+                <target>Link</target>
+            </trans-unit>
+            <trans-unit id="person.link_label">
+                <source>Link label</source>
+                <target>Linktext</target>
+            </trans-unit>
+            <trans-unit id="person.accent">
+                <source>Accent color</source>
+                <target>Akzentfarbe</target>
+            </trans-unit>
+            <trans-unit id="person.image_side">
+                <source>Image side (Visit Card style)</source>
+                <target>Bildseite (Stil Visitenkarte)</target>
+            </trans-unit>
+            <trans-unit id="person.tab.contact">
+                <source>Contact</source>
+                <target>Kontakt</target>
+            </trans-unit>
+
+            <!-- People content element -->
+            <trans-unit id="ce.people">
+                <source>People</source>
+                <target>Personen</target>
+            </trans-unit>
+            <trans-unit id="ce.people.description">
+                <source>Renders Person records — hand-picked or a whole folder — as team cards, contact cards, flip cards, reveal cards, a visit card or a contact banner</source>
+                <target>Zeigt Personen-Datensätze – einzeln ausgewählt oder einen ganzen Ordner – als Team-Karten, Kontaktkarten, Wendekarten, Reveal-Karten, Visitenkarte oder Kontakt-Banner</target>
+            </trans-unit>
+            <trans-unit id="people.tab.config">
+                <source>People Settings</source>
+                <target>Personen-Einstellungen</target>
+            </trans-unit>
+            <trans-unit id="people.settings">
+                <source>Display Settings</source>
+                <target>Anzeigeeinstellungen</target>
+            </trans-unit>
+
+            <!-- Text Icon content element -->
+            <trans-unit id="ce.text_icon">
+                <source>Text Icon</source>
+                <target>Text mit Icon</target>
+            </trans-unit>
+            <trans-unit id="ce.text_icon.description">
+                <source>Header, subheader and text with an icon from Bootstrap Icons or Font Awesome</source>
+                <target>Überschrift, Unterüberschrift und Text mit einem Icon aus Bootstrap Icons oder Font Awesome</target>
+            </trans-unit>
+            <trans-unit id="text_icon.tab.icon">
+                <source>Icon</source>
+                <target>Icon</target>
+            </trans-unit>
+            <trans-unit id="text_icon.library">
+                <source>Icon library</source>
+                <target>Icon-Bibliothek</target>
+            </trans-unit>
+            <trans-unit id="text_icon.library.bootstrap">
+                <source>Bootstrap Icons</source>
+                <target>Bootstrap Icons</target>
+            </trans-unit>
+            <trans-unit id="text_icon.library.fontawesome">
+                <source>Font Awesome</source>
+                <target>Font Awesome</target>
+            </trans-unit>
+            <trans-unit id="text_icon.library.ionicons">
+                <source>Ionicons</source>
+                <target>Ionicons</target>
+            </trans-unit>
+            <trans-unit id="text_icon.style">
+                <source>Icon style</source>
+                <target>Icon-Stil</target>
+            </trans-unit>
+            <trans-unit id="text_icon.style.solid">
+                <source>Solid</source>
+                <target>Solid</target>
+            </trans-unit>
+            <trans-unit id="text_icon.style.regular">
+                <source>Regular</source>
+                <target>Regular</target>
+            </trans-unit>
+            <trans-unit id="text_icon.style.filled">
+                <source>Filled</source>
+                <target>Gefüllt</target>
+            </trans-unit>
+            <trans-unit id="text_icon.style.outline">
+                <source>Outline</source>
+                <target>Outline</target>
+            </trans-unit>
+            <trans-unit id="text_icon.style.sharp">
+                <source>Sharp</source>
+                <target>Sharp</target>
+            </trans-unit>
+            <trans-unit id="text_icon.name">
+                <source>Icon</source>
+                <target>Icon</target>
+            </trans-unit>
+            <trans-unit id="text_icon.name.empty">
+                <source>— select icon —</source>
+                <target>— Icon auswählen —</target>
+            </trans-unit>
+            <trans-unit id="text_icon.position">
+                <source>Icon position</source>
+                <target>Icon-Position</target>
+            </trans-unit>
+            <trans-unit id="text_icon.position.top">
+                <source>Top</source>
+                <target>Oben</target>
+            </trans-unit>
+            <trans-unit id="text_icon.position.left">
+                <source>Left</source>
+                <target>Links</target>
+            </trans-unit>
+            <trans-unit id="text_icon.position.right">
+                <source>Right</source>
+                <target>Rechts</target>
+            </trans-unit>
+            <trans-unit id="text_icon.shape">
+                <source>Badge shape</source>
+                <target>Form des Hintergrunds</target>
+            </trans-unit>
+            <trans-unit id="text_icon.shape.none">
+                <source>None</source>
+                <target>Keine</target>
+            </trans-unit>
+            <trans-unit id="text_icon.shape.square">
+                <source>Square</source>
+                <target>Quadrat</target>
+            </trans-unit>
+            <trans-unit id="text_icon.shape.circle">
+                <source>Circle</source>
+                <target>Kreis</target>
+            </trans-unit>
+            <trans-unit id="text_icon.shape.hexagon">
+                <source>Hexagon</source>
+                <target>Sechseck</target>
+            </trans-unit>
+            <trans-unit id="text_icon.size">
+                <source>Icon size</source>
+                <target>Icon-Größe</target>
+            </trans-unit>
+            <trans-unit id="text_icon.size.small">
+                <source>Small</source>
+                <target>Klein</target>
+            </trans-unit>
+            <trans-unit id="text_icon.size.medium">
+                <source>Medium</source>
+                <target>Mittel</target>
+            </trans-unit>
+            <trans-unit id="text_icon.size.large">
+                <source>Large</source>
+                <target>Groß</target>
+            </trans-unit>
+            <trans-unit id="text_icon.size.xlarge">
+                <source>Extra Large</source>
+                <target>Extra groß</target>
+            </trans-unit>
+            <trans-unit id="text_icon.size.xxlarge">
+                <source>Extra Extra Large</source>
+                <target>Extra extra groß</target>
+            </trans-unit>
+            <trans-unit id="text_icon.color">
+                <source>Icon color (empty = theme default)</source>
+                <target>Icon-Farbe (leer = Theme-Standard)</target>
+            </trans-unit>
+            <trans-unit id="text_icon.bg">
+                <source>Badge background color (empty = theme default)</source>
+                <target>Hintergrundfarbe der Form (leer = Theme-Standard)</target>
+            </trans-unit>
+            <!-- Process/Steps content element -->
+            <trans-unit id="ce.bs_process">
+                <source>Process/Steps</source>
+                <target>Prozess/Schritte</target>
+            </trans-unit>
+            <trans-unit id="ce.bs_process.description">
+                <source>Numbered step-by-step process, e.g. "How we work"</source>
+                <target>Nummerierter Ablauf Schritt für Schritt, z. B. „So arbeiten wir“</target>
+            </trans-unit>
+            <trans-unit id="process.tab.config">
+                <source>Process Settings</source>
+                <target>Prozess-Einstellungen</target>
+            </trans-unit>
+            <trans-unit id="process.items">
+                <source>Steps</source>
+                <target>Schritte</target>
+            </trans-unit>
+            <trans-unit id="process.settings">
+                <source>Display Settings</source>
+                <target>Anzeigeeinstellungen</target>
+            </trans-unit>
+            <trans-unit id="model.process_step">
+                <source>Process Step</source>
+                <target>Prozessschritt</target>
+            </trans-unit>
+            <trans-unit id="process_step.title">
+                <source>Title</source>
+                <target>Titel</target>
+            </trans-unit>
+            <trans-unit id="process_step.icon">
+                <source>Icon (optional)</source>
+                <target>Icon (optional)</target>
+            </trans-unit>
+            <trans-unit id="process_step.icon.description">
+                <source>Pick an icon from the browser. Leave empty to show the step number instead.</source>
+                <target>Icon aus der Auswahl wählen. Leer lassen, um stattdessen die Schrittnummer anzuzeigen.</target>
+            </trans-unit>
+            <trans-unit id="process_step.body">
+                <source>Description</source>
+                <target>Beschreibung</target>
+            </trans-unit>
+            <!-- Before/After Image Slider content element -->
+            <trans-unit id="ce.bs_before_after">
+                <source>Before/After Image Slider</source>
+                <target>Vorher/Nachher-Bildvergleich</target>
+            </trans-unit>
+            <trans-unit id="ce.bs_before_after.description">
+                <source>Drag-to-compare image slider, e.g. for redesign or renovation showcases</source>
+                <target>Bildvergleich per Schieberegler, z. B. für Redesigns oder Renovierungen</target>
+            </trans-unit>
+            <trans-unit id="before_after.before_image">
+                <source>Before Image</source>
+                <target>Vorher-Bild</target>
+            </trans-unit>
+            <trans-unit id="before_after.before_label">
+                <source>Before Label</source>
+                <target>Vorher-Beschriftung</target>
+            </trans-unit>
+            <trans-unit id="before_after.after_image">
+                <source>After Image</source>
+                <target>Nachher-Bild</target>
+            </trans-unit>
+            <trans-unit id="before_after.after_label">
+                <source>After Label</source>
+                <target>Nachher-Beschriftung</target>
+            </trans-unit>
+            <trans-unit id="before_after.tab.config">
+                <source>Before/After Settings</source>
+                <target>Vorher/Nachher-Einstellungen</target>
+            </trans-unit>
+            <trans-unit id="before_after.start">
+                <source>Initial position</source>
+                <target>Startposition</target>
+            </trans-unit>
+            <trans-unit id="before_after.start.description">
+                <source>Where the divider starts, from 0 (fully "before") to 100 (fully "after").</source>
+                <target>Wo der Trenner beginnt, von 0 (komplett „Vorher“) bis 100 (komplett „Nachher“).</target>
+            </trans-unit>
+            <trans-unit id="before_after.direction">
+                <source>Reveal direction</source>
+                <target>Richtung</target>
+            </trans-unit>
+            <trans-unit id="before_after.direction.left_right">
+                <source>Left → Right</source>
+                <target>Links → Rechts</target>
+            </trans-unit>
+            <trans-unit id="before_after.direction.top_bottom">
+                <source>Top → Bottom</source>
+                <target>Oben → Unten</target>
+            </trans-unit>
+            <trans-unit id="before_after.direction.diagonal_tlbr">
+                <source>Diagonal ↘ (Top-Left → Bottom-Right)</source>
+                <target>Diagonal ↘ (oben links → unten rechts)</target>
+            </trans-unit>
+            <trans-unit id="before_after.direction.diagonal_bltr">
+                <source>Diagonal ↗ (Bottom-Left → Top-Right)</source>
+                <target>Diagonal ↗ (unten links → oben rechts)</target>
+            </trans-unit>
+            <trans-unit id="before_after.handle_icon">
+                <source>Handle icon</source>
+                <target>Icon des Griffs</target>
+            </trans-unit>
+            <trans-unit id="before_after.handle_icon.description">
+                <source>Leave empty to use the default arrows icon.</source>
+                <target>Leer lassen, um das Standard-Pfeil-Icon zu verwenden.</target>
+            </trans-unit>
+            <trans-unit id="before_after.handle_color">
+                <source>Handle/divider color</source>
+                <target>Farbe von Griff/Trenner</target>
+            </trans-unit>
+            <trans-unit id="before_after.handle_color.description">
+                <source>Background color of the divider line and the round grip button. Leave empty to use the theme default.</source>
+                <target>Hintergrundfarbe der Trennlinie und des runden Griffs. Leer lassen für den Theme-Standard.</target>
+            </trans-unit>
+            <trans-unit id="before_after.handle_border_color">
+                <source>Handle border color</source>
+                <target>Rahmenfarbe des Griffs</target>
+            </trans-unit>
+            <trans-unit id="before_after.handle_border_color.description">
+                <source>Border color of the round grip button. Leave empty to use the theme default.</source>
+                <target>Rahmenfarbe des runden Griffs. Leer lassen für den Theme-Standard.</target>
+            </trans-unit>
+            <!-- Quote content element -->
+            <trans-unit id="ce.quote">
+                <source>Quote</source>
+                <target>Zitat</target>
+            </trans-unit>
+            <trans-unit id="ce.quote.description">
+                <source>Standalone pull-quote with optional author attribution</source>
+                <target>Eigenständiges, hervorgehobenes Zitat mit optionaler Angabe des Autors</target>
+            </trans-unit>
+            <trans-unit id="quote.author">
+                <source>Author Name</source>
+                <target>Name des Autors</target>
+            </trans-unit>
+            <trans-unit id="quote.role">
+                <source>Author Role</source>
+                <target>Rolle des Autors</target>
+            </trans-unit>
+            <trans-unit id="quote.image">
+                <source>Author Image</source>
+                <target>Bild des Autors</target>
+            </trans-unit>
+            <trans-unit id="quote.tab.config">
+                <source>Quote Settings</source>
+                <target>Zitat-Einstellungen</target>
+            </trans-unit>
+            <trans-unit id="quote.settings">
+                <source>Display Settings</source>
+                <target>Anzeigeeinstellungen</target>
+            </trans-unit>
+            <!-- Alert/Notice Banner content element -->
+            <trans-unit id="ce.alert">
+                <source>Alert/Notice Banner</source>
+                <target>Hinweis-Banner</target>
+            </trans-unit>
+            <trans-unit id="ce.alert.description">
+                <source>Dismissible Bootstrap alert banner for announcements</source>
+                <target>Schließbares Bootstrap-Hinweisbanner für Ankündigungen</target>
+            </trans-unit>
+            <trans-unit id="alert.tab.config">
+                <source>Alert Settings</source>
+                <target>Hinweis-Einstellungen</target>
+            </trans-unit>
+            <trans-unit id="alert.settings">
+                <source>Display Settings</source>
+                <target>Anzeigeeinstellungen</target>
+            </trans-unit>
+            <trans-unit id="alert.customIconName">
+                <source>Custom icon (Bootstrap Icons)</source>
+                <target>Eigenes Icon (Bootstrap Icons)</target>
+            </trans-unit>
+            <trans-unit id="alert.customIconName.description">
+                <source>Only used when Style (in Display Settings above) is set to Custom, and no custom icon image is uploaded below.</source>
+                <target>Wird nur verwendet, wenn „Style“ (in den Anzeigeeinstellungen oben) auf „Custom“ steht und unten kein eigenes Icon-Bild hochgeladen ist.</target>
+            </trans-unit>
+            <trans-unit id="alert.customIconImage">
+                <source>Custom icon (image)</source>
+                <target>Eigenes Icon (Bild)</target>
+            </trans-unit>
+            <trans-unit id="alert.customIconImage.description">
+                <source>Overrides the Bootstrap Icons name above. Only used when Style (in Display Settings above) is set to Custom.</source>
+                <target>Überschreibt den Bootstrap-Icons-Namen oben. Wird nur verwendet, wenn „Style“ (in den Anzeigeeinstellungen oben) auf „Custom“ steht.</target>
+            </trans-unit>
+            <!-- Video Hero content element -->
+            <trans-unit id="ce.video_hero">
+                <source>Video Hero</source>
+                <target>Video-Hero</target>
+            </trans-unit>
+            <trans-unit id="ce.video_hero.description">
+                <source>Full-width video hero — self-hosted, YouTube or Vimeo — as a muted background loop or click-to-play</source>
+                <target>Video-Hero über die volle Breite – selbst gehostet, YouTube oder Vimeo – als stummer Hintergrund-Loop oder mit Klick zum Abspielen</target>
+            </trans-unit>
+            <trans-unit id="video_hero.media">
+                <source>Video</source>
+                <target>Video</target>
+            </trans-unit>
+            <trans-unit id="video_hero.media.description">
+                <source>Upload an mp4, webm or mov file, or use "Add online media" in the file browser to paste a YouTube/Vimeo URL instead.</source>
+                <target>Eine mp4-, webm- oder mov-Datei hochladen oder im Dateibrowser „Online-Medien hinzufügen“ verwenden, um eine YouTube-/Vimeo-URL einzufügen.</target>
+            </trans-unit>
+            <trans-unit id="video_hero.poster">
+                <source>Poster image</source>
+                <target>Vorschaubild</target>
+            </trans-unit>
+            <trans-unit id="video_hero.poster.description">
+                <source>Shown before playback starts (Click to play mode) or while the video loads. Leave empty to auto-derive a thumbnail for YouTube/Vimeo.</source>
+                <target>Wird vor dem Abspielen (Modus „Click to play“) oder während das Video lädt angezeigt. Leer lassen, um bei YouTube/Vimeo automatisch ein Vorschaubild zu verwenden.</target>
+            </trans-unit>
+            <trans-unit id="video_hero.settings">
+                <source>Display Settings</source>
+                <target>Anzeigeeinstellungen</target>
+            </trans-unit>
+            <trans-unit id="video_hero.tab.config">
+                <source>Video Hero Settings</source>
+                <target>Video-Hero-Einstellungen</target>
+            </trans-unit>
+            <!-- Map & Location content element -->
+            <trans-unit id="ce.map">
+                <source>Map &amp; Location</source>
+                <target>Karte &amp; Standort</target>
+            </trans-unit>
+            <trans-unit id="ce.map.description">
+                <source>Address/phone/email panel next to a map — illustrative-only by default, or a real keyless Google Maps embed</source>
+                <target>Adresse/Telefon/E-Mail neben einer Karte – standardmäßig nur illustrativ oder als echte Google-Maps-Einbettung ohne API-Schlüssel</target>
+            </trans-unit>
+            <trans-unit id="map.illustration_image">
+                <source>Illustration image</source>
+                <target>Illustrationsbild</target>
+            </trans-unit>
+            <trans-unit id="map.illustration_image.description">
+                <source>Only used when "Map provider" (Map Settings tab → Display sheet) is set to Illustrative — ignored for Google Maps. Fills the map canvas in place of the decorative placeholder — e.g. a branded graphic or a photo of your office. Leave empty to keep the placeholder.</source>
+                <target>Wird nur verwendet, wenn „Map provider“ (Reiter Karten-Einstellungen → Blatt „Display“) auf „Illustrative“ steht – bei Google Maps ignoriert. Füllt die Kartenfläche anstelle des dekorativen Platzhalters, z. B. mit einer Marken-Grafik oder einem Foto Ihres Büros. Leer lassen, um den Platzhalter zu behalten.</target>
+            </trans-unit>
+            <trans-unit id="map.settings">
+                <source>Display Settings</source>
+                <target>Anzeigeeinstellungen</target>
+            </trans-unit>
+            <trans-unit id="map.tab.config">
+                <source>Map Settings</source>
+                <target>Karten-Einstellungen</target>
+            </trans-unit>
+            <!-- sys_file_reference TCA override — adds "Muted" next to core's own
+                 "Autoplay" checkbox in the video overlay palette (see
+                 Configuration/TCA/Overrides/sys_file_reference.php). Used by Video
+                 Hero's Background loop mode; ignored by Click to play. -->
+            <trans-unit id="sys_file_reference.muted">
+                <source>Muted</source>
+                <target>Stumm</target>
+            </trans-unit>
+            <trans-unit id="sys_file_reference.muted.description">
+                <source>Used by Video Hero's Background loop mode. Most browsers block autoplay with sound, so leaving this unchecked while Autoplay is checked will likely prevent the video from autoplaying at all.</source>
+                <target>Wird vom Video-Hero im Modus „Background loop“ verwendet. Die meisten Browser blockieren Autoplay mit Ton; ist dies nicht angehakt, Autoplay aber schon, startet das Video wahrscheinlich gar nicht automatisch.</target>
+            </trans-unit>
+            <!-- Subpage Cards -->
+            <trans-unit id="ce.subpage_cards">
+                <source>Subpage Cards</source>
+                <target>Unterseiten-Karten</target>
+            </trans-unit>
+            <trans-unit id="ce.subpage_cards.description">
+                <source>Card grid of pages: subpages of the current page, subpages of selected pages, or selected pages. Teaser, link and image come from the page's "Card" tab</source>
+                <target>Kartenraster aus Seiten: Unterseiten der aktuellen Seite, Unterseiten ausgewählter Seiten oder ausgewählte Seiten. Teaser, Link und Bild kommen aus dem Reiter „Karte“ der Seite</target>
+            </trans-unit>
+            <trans-unit id="subpage_cards.tab.config">
+                <source>Subpage Cards Settings</source>
+                <target>Unterseiten-Karten-Einstellungen</target>
+            </trans-unit>
+            <trans-unit id="subpage_cards.settings">
+                <source>Display Settings</source>
+                <target>Anzeigeeinstellungen</target>
+            </trans-unit>
+            <trans-unit id="subpage_cards.source">
+                <source>Pages to show</source>
+                <target>Anzuzeigende Seiten</target>
+            </trans-unit>
+            <trans-unit id="subpage_cards.source.current">
+                <source>Subpages of the current page</source>
+                <target>Unterseiten der aktuellen Seite</target>
+            </trans-unit>
+            <trans-unit id="subpage_cards.source.subpages">
+                <source>Subpages of the selected pages</source>
+                <target>Unterseiten der ausgewählten Seiten</target>
+            </trans-unit>
+            <trans-unit id="subpage_cards.source.selected">
+                <source>Selected pages</source>
+                <target>Ausgewählte Seiten</target>
+            </trans-unit>
+            <trans-unit id="subpage_cards.pages">
+                <source>Pages</source>
+                <target>Seiten</target>
+            </trans-unit>
+            <trans-unit id="subpage_cards.pages.description">
+                <source>"Subpages of the selected pages": the subpages of these pages are shown (empty = current page). "Selected pages": exactly these pages are shown.</source>
+                <target>„Unterseiten der ausgewählten Seiten“: die Unterseiten dieser Seiten werden angezeigt (leer = aktuelle Seite). „Ausgewählte Seiten“: genau diese Seiten werden angezeigt.</target>
+            </trans-unit>
+            <trans-unit id="pages.tab.card">
+                <source>Card</source>
+                <target>Karte</target>
+            </trans-unit>
+            <trans-unit id="pages.card_teaser">
+                <source>Card teaser text</source>
+                <target>Teasertext der Karte</target>
+            </trans-unit>
+            <trans-unit id="pages.card_teaser.description">
+                <source>Shown on "Subpage Cards" elements. Empty = the page abstract is used.</source>
+                <target>Wird in „Unterseiten-Karten“-Elementen angezeigt. Leer = die Kurzfassung (Abstract) der Seite wird verwendet.</target>
+            </trans-unit>
+            <trans-unit id="pages.card_link">
+                <source>Card link</source>
+                <target>Link der Karte</target>
+            </trans-unit>
+            <trans-unit id="pages.card_link.description">
+                <source>Empty = the card links to this page.</source>
+                <target>Leer = die Karte verlinkt auf diese Seite.</target>
             </trans-unit>
             <trans-unit id="pages.card_link_label">
                 <source>Card link label</source>
@@ -43,6 +1584,92 @@
             <trans-unit id="pages.card_link_label.description">
                 <source>Button text for this card. Empty = the card link's title, then the element's link label, then "More".</source>
                 <target>Buttontext für diese Karte. Leer = Titel des Karten-Links, dann Linktext des Elements, sonst „Mehr“.</target>
+            </trans-unit>
+            <trans-unit id="pages.card_media">
+                <source>Card image</source>
+                <target>Bild der Karte</target>
+            </trans-unit>
+            <trans-unit id="pages.card_media.description">
+                <source>Empty = the first image of the page's "Resources" tab is used.</source>
+                <target>Leer = das erste Bild aus dem Reiter „Ressourcen“ der Seite wird verwendet.</target>
+            </trans-unit>
+
+            <!-- Flip Card content element -->
+            <trans-unit id="ce.flip_card">
+                <source>Flip Card</source>
+                <target>Wendekarte</target>
+            </trans-unit>
+            <trans-unit id="ce.flip_card.description">
+                <source>Grid of cards that turn over in 3D on hover or click to reveal text and a link on the back</source>
+                <target>Kartenraster, dessen Karten sich bei Hover oder Klick in 3D umdrehen und auf der Rückseite Text und einen Link zeigen</target>
+            </trans-unit>
+            <trans-unit id="flip_card.tab.config">
+                <source>Flip Card Settings</source>
+                <target>Wendekarten-Einstellungen</target>
+            </trans-unit>
+            <trans-unit id="flip_card.items">
+                <source>Cards</source>
+                <target>Karten</target>
+            </trans-unit>
+            <trans-unit id="flip_card.settings">
+                <source>Display Settings</source>
+                <target>Anzeigeeinstellungen</target>
+            </trans-unit>
+            <trans-unit id="model.flip_card_item">
+                <source>Flip Card</source>
+                <target>Wendekarte</target>
+            </trans-unit>
+            <trans-unit id="flip_card_item.tab.front">
+                <source>Front</source>
+                <target>Vorderseite</target>
+            </trans-unit>
+            <trans-unit id="flip_card_item.tab.back">
+                <source>Back</source>
+                <target>Rückseite</target>
+            </trans-unit>
+            <trans-unit id="flip_card_item.image">
+                <source>Background image</source>
+                <target>Hintergrundbild</target>
+            </trans-unit>
+            <trans-unit id="flip_card_item.palette.colors">
+                <source>Colors</source>
+                <target>Farben</target>
+            </trans-unit>
+            <trans-unit id="flip_card_item.bg_color">
+                <source>Background color</source>
+                <target>Hintergrundfarbe</target>
+            </trans-unit>
+            <trans-unit id="flip_card_item.bg_color.description">
+                <source>With a background image this tints the image instead of the default dark gradient; lower the opacity to let the image show through.</source>
+                <target>Mit Hintergrundbild färbt sie das Bild statt des standardmäßigen dunklen Verlaufs ein; mit geringerer Deckkraft scheint das Bild durch.</target>
+            </trans-unit>
+            <trans-unit id="flip_card_item.title_color">
+                <source>Header color</source>
+                <target>Farbe der Überschrift</target>
+            </trans-unit>
+            <trans-unit id="flip_card_item.subtitle_color">
+                <source>Subheader color</source>
+                <target>Farbe der Unterüberschrift</target>
+            </trans-unit>
+            <trans-unit id="flip_card_item.text_color">
+                <source>Text color</source>
+                <target>Textfarbe</target>
+            </trans-unit>
+            <trans-unit id="flip_card_item.text_color.description">
+                <source>Body text and its links. A font color set in the text editor still wins.</source>
+                <target>Fließtext und seine Links. Eine im Texteditor gesetzte Schriftfarbe hat Vorrang.</target>
+            </trans-unit>
+            <trans-unit id="flip_card_item.image.description">
+                <source>Fills this side of the card; the text is shown over it on a dark gradient.</source>
+                <target>Füllt diese Seite der Karte; der Text liegt darüber auf einem dunklen Verlauf.</target>
+            </trans-unit>
+            <trans-unit id="pages.card_subtitle">
+                <source>Card subtitle</source>
+                <target>Karten-Untertitel</target>
+            </trans-unit>
+            <trans-unit id="pages.card_subtitle.description">
+                <source>Shown on "Subpage Cards" elements. Empty = the page subtitle is used.</source>
+                <target>Wird in „Subpage Cards“-Elementen angezeigt. Leer = Untertitel der Seite wird verwendet.</target>
             </trans-unit>
             <trans-unit id="align.auto">
                 <source>Auto (same as title)</source>
@@ -595,7 +2222,8 @@
                 <source>Large (≥992px)</source>
                 <target>Groß (≥992px)</target>
             </trans-unit>
-            <!-- Comparison Table -->
+
+            <!-- Comparison Table content element -->
             <trans-unit id="ce.comparison_table">
                 <source>Comparison Table</source>
                 <target>Vergleichstabelle</target>

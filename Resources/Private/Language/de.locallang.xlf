@@ -24,6 +24,52 @@
                 <source>Get in touch</source>
                 <target>Jetzt anfragen</target>
             </trans-unit>
+            <!-- Accordion frontend -->
+            <trans-unit id="accordion.empty">
+                <source>No accordion items have been added yet.</source>
+                <target>Es wurden noch keine Elemente hinzugefügt.</target>
+            </trans-unit>
+            <!-- Tabs frontend -->
+            <trans-unit id="tabs.empty">
+                <source>No tabs have been added yet.</source>
+                <target>Es wurden noch keine Tabs angelegt.</target>
+            </trans-unit>
+            <!-- FAQ frontend -->
+            <trans-unit id="faq.empty">
+                <source>No questions have been added yet.</source>
+                <target>Es wurden noch keine Fragen hinzugefügt.</target>
+            </trans-unit>
+            <!-- Process/Steps frontend -->
+            <trans-unit id="process.empty">
+                <source>No steps have been added yet.</source>
+                <target>Es wurden noch keine Schritte angelegt.</target>
+            </trans-unit>
+            <!-- Before/After Image Slider frontend -->
+            <trans-unit id="before_after.empty">
+                <source>Please add a before and an after image.</source>
+                <target>Bitte ein Vorher- und ein Nachher-Bild hinzufügen.</target>
+            </trans-unit>
+            <trans-unit id="before_after.slider.label">
+                <source>Drag to compare before and after</source>
+                <target>Ziehen, um Vorher und Nachher zu vergleichen</target>
+            </trans-unit>
+            <trans-unit id="before_after.before.alt">
+                <source>Before</source>
+                <target>Vorher</target>
+            </trans-unit>
+            <trans-unit id="before_after.after.alt">
+                <source>After</source>
+                <target>Nachher</target>
+            </trans-unit>
+            <!-- Alert/Notice Banner frontend -->
+            <trans-unit id="alert.close">
+                <source>Close</source>
+                <target>Schließen</target>
+            </trans-unit>
+            <trans-unit id="alert.expand">
+                <source>Show notice</source>
+                <target>Hinweis anzeigen</target>
+            </trans-unit>
             <!-- Shared filter bar -->
             <trans-unit id="filter.search.placeholder">
                 <source>Search…</source>
@@ -45,14 +91,19 @@
                 <source>Tags</source>
                 <target>Tags</target>
             </trans-unit>
-            <trans-unit id="accordion.empty">
-                <source>No accordion items have been added yet.</source>
-                <target>Es wurden noch keine Elemente hinzugefügt.</target>
+            <trans-unit id="contact_info.directions">
+                <source>Get directions</source>
+                <target>Route planen</target>
             </trans-unit>
-            <trans-unit id="faq.empty">
-                <source>No questions have been added yet.</source>
-                <target>Es wurden noch keine Fragen hinzugefügt.</target>
+            <trans-unit id="video_hero.play">
+                <source>Play video</source>
+                <target>Video abspielen</target>
             </trans-unit>
+            <trans-unit id="map.load">
+                <source>Load map</source>
+                <target>Karte laden</target>
+            </trans-unit>
+            <!-- Subpage Cards frontend -->
             <trans-unit id="subpage_cards.more">
                 <source>More</source>
                 <target>Mehr</target>
