@@ -15,3 +15,8 @@ services:
   # itemsProcFunc targets are instantiated via GeneralUtility::makeInstance().
   Connetation\T3wtkElements\Service\ButtonStyleItemsProcFunc:
     public: true
+
+  # Data processors with constructor injection are fetched from the container
+  # by class name (TypoScript dataProcessing), so they must be public.
+  Connetation\T3wtkElements\DataProcessing\LocationsProcessor:
+    public: true

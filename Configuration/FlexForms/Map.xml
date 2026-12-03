@@ -157,8 +157,46 @@
                 <sheetTitle>Location</sheetTitle>
                 <type>array</type>
                 <el>
+                    <settings.source>
+                        <label>LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:map.source</label>
+                        <description>LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:map.source.description</description>
+                        <onChange>reload</onChange>
+                        <config>
+                            <type>select</type>
+                            <renderType>selectSingle</renderType>
+                            <default>contact</default>
+                            <items>
+                                <numIndex index="0"><label>LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:map.source.contact</label><value>contact</value></numIndex>
+                                <numIndex index="1"><label>LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:map.source.manual</label><value>manual</value></numIndex>
+                                <numIndex index="2"><label>LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:map.source.folder</label><value>folder</value></numIndex>
+                            </items>
+                        </config>
+                    </settings.source>
+                    <settings.locations>
+                        <label>LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:map.locations</label>
+                        <displayCond>FIELD:settings.source:=:manual</displayCond>
+                        <onChange>reload</onChange>
+                        <config>
+                            <type>group</type>
+                            <allowed>tx_conn_t3wtk_elements_domain_model_location</allowed>
+                            <size>5</size>
+                            <maxitems>50</maxitems>
+                        </config>
+                    </settings.locations>
+                    <settings.locationsFolder>
+                        <label>LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:map.locations_folder</label>
+                        <displayCond>FIELD:settings.source:=:folder</displayCond>
+                        <onChange>reload</onChange>
+                        <config>
+                            <type>group</type>
+                            <allowed>pages</allowed>
+                            <size>1</size>
+                            <maxitems>1</maxitems>
+                        </config>
+                    </settings.locationsFolder>
                     <settings.contact.address.company>
                         <label>Company name</label>
+                        <displayCond>FIELD:settings.source:!IN:manual,folder</displayCond>
                         <description>Leave empty to use the site-wide company name (Site Settings → Contact Information). Only fill this in when this element shows a different office than the default.</description>
                         <config>
                             <type>input</type>
@@ -168,6 +206,7 @@
                     </settings.contact.address.company>
                     <settings.contact.address.street>
                         <label>Street address</label>
+                        <displayCond>FIELD:settings.source:!IN:manual,folder</displayCond>
                         <description>Leave empty to use the site-wide street address.</description>
                         <config>
                             <type>input</type>
@@ -177,6 +216,7 @@
                     </settings.contact.address.street>
                     <settings.contact.address.zip>
                         <label>ZIP / Postal code</label>
+                        <displayCond>FIELD:settings.source:!IN:manual,folder</displayCond>
                         <description>Leave empty to use the site-wide ZIP code.</description>
                         <config>
                             <type>input</type>
@@ -186,6 +226,7 @@
                     </settings.contact.address.zip>
                     <settings.contact.address.city>
                         <label>City</label>
+                        <displayCond>FIELD:settings.source:!IN:manual,folder</displayCond>
                         <description>Leave empty to use the site-wide city.</description>
                         <config>
                             <type>input</type>
@@ -195,6 +236,7 @@
                     </settings.contact.address.city>
                     <settings.contact.address.country>
                         <label>Country</label>
+                        <displayCond>FIELD:settings.source:!IN:manual,folder</displayCond>
                         <description>Leave empty to use the site-wide country.</description>
                         <config>
                             <type>input</type>
@@ -204,6 +246,7 @@
                     </settings.contact.address.country>
                     <settings.contact.address.url>
                         <label>Directions link (e.g. Google Maps)</label>
+                        <displayCond>FIELD:settings.source:!IN:manual,folder</displayCond>
                         <description>Used for the "Get directions" button. Leave empty to use the site-wide link — but if you overrode the address above for a different office, set this too, or directions will point to the wrong place.</description>
                         <config>
                             <type>link</type>
@@ -212,6 +255,7 @@
                     </settings.contact.address.url>
                     <settings.contact.phone>
                         <label>Phone number</label>
+                        <displayCond>FIELD:settings.source:!IN:manual,folder</displayCond>
                         <description>Leave empty to use the site-wide phone number.</description>
                         <config>
                             <type>input</type>
@@ -221,6 +265,7 @@
                     </settings.contact.phone>
                     <settings.contact.email>
                         <label>E-mail address</label>
+                        <displayCond>FIELD:settings.source:!IN:manual,folder</displayCond>
                         <description>Leave empty to use the site-wide e-mail address.</description>
                         <config>
                             <type>input</type>
@@ -230,6 +275,7 @@
                     </settings.contact.email>
                     <settings.contact.officeHours>
                         <label>Office hours</label>
+                        <displayCond>FIELD:settings.source:!IN:manual,folder</displayCond>
                         <description>Leave empty to use the site-wide office hours.</description>
                         <config>
                             <type>input</type>
@@ -237,6 +283,20 @@
                             <eval>trim</eval>
                         </config>
                     </settings.contact.officeHours>
+                    <settings.pins>
+                        <label>LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:map.pins</label>
+                        <description>LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:map.pins.description</description>
+                        <displayCond>
+                            <AND>
+                                <numIndex index="0">FIELD:sDEF.settings.showMap:!=:0</numIndex>
+                                <numIndex index="1">FIELD:sDEF.settings.provider:!=:google</numIndex>
+                            </AND>
+                        </displayCond>
+                        <config>
+                            <type>input</type>
+                            <renderType>connMapPins</renderType>
+                        </config>
+                    </settings.pins>
                 </el>
             </ROOT>
         </location>
@@ -302,6 +362,16 @@
                             <opacity>1</opacity>
                         </config>
                     </settings.panelColor>
+                    <settings.structuredData>
+                        <label>LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:map.structured_data</label>
+                        <description>LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:map.structured_data.description</description>
+                        <displayCond>FIELD:location.settings.source:IN:manual,folder</displayCond>
+                        <config>
+                            <type>check</type>
+                            <renderType>checkboxToggle</renderType>
+                            <default>0</default>
+                        </config>
+                    </settings.structuredData>
                 </el>
             </ROOT>
         </panel>

@@ -54,3 +54,9 @@ $GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['nodeRegistry'][1752000004] = [
     'class'     => \Connetation\T3wtkElements\Form\Element\GridPreviewElement::class,
 ];
 
+// Map & Location: pins of the selected locations on the illustration (FlexForm settings.pins).
+$GLOBALS['TYPO3_CONF_VARS']['SYS']['formEngine']['nodeRegistry'][1752000005] = [
+    'nodeName' => 'connMapPins',
+    'priority'  => 40,
+    'class'     => \Connetation\T3wtkElements\Form\Element\MapPinsElement::class,
+];

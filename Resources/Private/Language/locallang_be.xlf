@@ -1831,6 +1831,218 @@
             <trans-unit id="preview.highlight">
                 <source>Highlighted</source>
             </trans-unit>
+
+            <!-- Locations with opening hours (Map & Location) -->
+            <trans-unit id="map.source">
+                <source>Address source</source>
+            </trans-unit>
+            <trans-unit id="map.source.description">
+                <source>"Site settings": one address from Site Settings → Contact Information, with the overrides below (as before). "Locations": one or more Location records with opening hours; several locations get tabs and, on the illustration, pins.</source>
+            </trans-unit>
+            <trans-unit id="map.source.contact">
+                <source>Site settings (one address)</source>
+            </trans-unit>
+            <trans-unit id="map.source.manual">
+                <source>Locations: hand-pick</source>
+            </trans-unit>
+            <trans-unit id="map.source.folder">
+                <source>Locations: all in a folder</source>
+            </trans-unit>
+            <trans-unit id="map.locations">
+                <source>Locations</source>
+            </trans-unit>
+            <trans-unit id="map.locations_folder">
+                <source>Folder with Location records</source>
+            </trans-unit>
+            <trans-unit id="map.pins">
+                <source>Pins on the map</source>
+            </trans-unit>
+            <trans-unit id="map.pins.description">
+                <source>Drag each location (or the address) onto the illustration (Media tab) or the placeholder. Positions are kept in percent. Next to the info panel the map takes the panel's height and the image is cropped around the pins, so all of them stay visible; stacked (below 992 px) the whole image is shown. "Enlarge" opens a large view for precise pins. Locations without a pin are still listed.</source>
+            </trans-unit>
+            <trans-unit id="map.pins.no_locations">
+                <source>Select locations first and save, then place their pins here.</source>
+            </trans-unit>
+            <trans-unit id="map.pins.not_placed">
+                <source>not placed</source>
+            </trans-unit>
+            <trans-unit id="map.pins.place">
+                <source>Place on map</source>
+            </trans-unit>
+            <trans-unit id="map.pins.remove">
+                <source>Remove pin</source>
+            </trans-unit>
+            <trans-unit id="map.pins.help">
+                <source>Select a location, then click on the map – or drag a pin. Arrow keys move the selected pin.</source>
+            </trans-unit>
+            <trans-unit id="map.pins.save_hint">
+                <source>A new image or new locations appear here after saving.</source>
+            </trans-unit>
+            <trans-unit id="map.structured_data">
+                <source>Structured data for search engines</source>
+            </trans-unit>
+            <trans-unit id="map.structured_data.description">
+                <source>Adds the locations with address and opening hours as LocalBusiness (schema.org JSON-LD) to the page. Only switch on in one element per location, e.g. on the contact page.</source>
+            </trans-unit>
+            <trans-unit id="model.location">
+                <source>Location</source>
+            </trans-unit>
+            <trans-unit id="model.location_hours">
+                <source>Opening hours</source>
+            </trans-unit>
+            <trans-unit id="model.location_exception">
+                <source>Special opening hours</source>
+            </trans-unit>
+            <trans-unit id="location.name">
+                <source>Name</source>
+            </trans-unit>
+            <trans-unit id="location.name.description">
+                <source>Shown on the tab and the pin, e.g. "Vienna" or "Head office".</source>
+            </trans-unit>
+            <trans-unit id="location.company">
+                <source>Company name</source>
+            </trans-unit>
+            <trans-unit id="location.company.description">
+                <source>Empty = the company name from Site Settings → Contact Information.</source>
+            </trans-unit>
+            <trans-unit id="location.street">
+                <source>Street address</source>
+            </trans-unit>
+            <trans-unit id="location.zip">
+                <source>ZIP / Postal code</source>
+            </trans-unit>
+            <trans-unit id="location.city">
+                <source>City</source>
+            </trans-unit>
+            <trans-unit id="location.country">
+                <source>Country</source>
+            </trans-unit>
+            <trans-unit id="location.phone">
+                <source>Phone</source>
+            </trans-unit>
+            <trans-unit id="location.email">
+                <source>Email</source>
+            </trans-unit>
+            <trans-unit id="location.directions_url">
+                <source>Directions link</source>
+            </trans-unit>
+            <trans-unit id="location.directions_url.description">
+                <source>Empty = a Google Maps directions link to the address (or the coordinates) is generated.</source>
+            </trans-unit>
+            <trans-unit id="location.latitude">
+                <source>Latitude</source>
+            </trans-unit>
+            <trans-unit id="location.longitude">
+                <source>Longitude</source>
+            </trans-unit>
+            <trans-unit id="location.coordinates.description">
+                <source>Optional. For search engines and directions; in Google Maps: right-click the place and click the numbers to copy them.</source>
+            </trans-unit>
+            <trans-unit id="location.palette.address">
+                <source>Address</source>
+            </trans-unit>
+            <trans-unit id="location.palette.contact">
+                <source>Contact</source>
+            </trans-unit>
+            <trans-unit id="location.palette.coordinates">
+                <source>Coordinates</source>
+            </trans-unit>
+            <trans-unit id="location.tab.hours">
+                <source>Opening hours</source>
+            </trans-unit>
+            <trans-unit id="location.opening_hours">
+                <source>Regular opening hours</source>
+            </trans-unit>
+            <trans-unit id="location.opening_hours.description">
+                <source>One row per time slot. For a lunch break add two rows with the same days (08:00–12:00 and 13:00–17:00). Days without a row are shown as closed.</source>
+            </trans-unit>
+            <trans-unit id="location.exceptions">
+                <source>Special opening hours</source>
+            </trans-unit>
+            <trans-unit id="location.exceptions.description">
+                <source>Public holidays, company holidays or shorter hours. They replace the regular hours on these days and are hidden once they are over.</source>
+            </trans-unit>
+            <trans-unit id="location.hours_note">
+                <source>Note on opening hours</source>
+            </trans-unit>
+            <trans-unit id="location.hours_note.description">
+                <source>Shown below the opening hours, e.g. "Appointments outside these hours on request".</source>
+            </trans-unit>
+            <trans-unit id="location_hours.days">
+                <source>Days</source>
+            </trans-unit>
+            <trans-unit id="location_hours.opens">
+                <source>Opens</source>
+            </trans-unit>
+            <trans-unit id="location_hours.closes">
+                <source>Closes</source>
+            </trans-unit>
+            <trans-unit id="location_exception.date_from">
+                <source>Date (from)</source>
+            </trans-unit>
+            <trans-unit id="location_exception.date_to">
+                <source>Until (optional)</source>
+            </trans-unit>
+            <trans-unit id="location_exception.date_to.description">
+                <source>Empty = a single day.</source>
+            </trans-unit>
+            <trans-unit id="location_exception.closed">
+                <source>Closed all day</source>
+            </trans-unit>
+            <trans-unit id="location_exception.opens">
+                <source>Opens</source>
+            </trans-unit>
+            <trans-unit id="location_exception.closes">
+                <source>Closes</source>
+            </trans-unit>
+            <trans-unit id="location_exception.note">
+                <source>Note</source>
+            </trans-unit>
+            <trans-unit id="location_exception.note.description">
+                <source>Shown to visitors, e.g. "Christmas" or "Company holiday".</source>
+            </trans-unit>
+            <trans-unit id="preview.locations">
+                <source>Locations</source>
+            </trans-unit>
+            <trans-unit id="preview.pins">
+                <source>Pins</source>
+            </trans-unit>
+            <trans-unit id="preview.structured_data">
+                <source>Structured data</source>
+            </trans-unit>
+
+            <!-- Pin picker: large view -->
+            <trans-unit id="map.pins.enlarge">
+                <source>Enlarge</source>
+            </trans-unit>
+            <trans-unit id="map.pins.close">
+                <source>Close large view</source>
+            </trans-unit>
+
+            <!-- Location: own map image with pin -->
+            <trans-unit id="location.tab.map">
+                <source>Map</source>
+            </trans-unit>
+            <trans-unit id="location.map_image">
+                <source>Map image</source>
+            </trans-unit>
+            <trans-unit id="location.map_image.description">
+                <source>Optional: a map section of this location (e.g. a street map screenshot). Shown in Map &amp; Location while this location is selected, instead of the element's illustration. Save, then set the pin below.</source>
+            </trans-unit>
+            <trans-unit id="location.map_pin">
+                <source>Pin</source>
+            </trans-unit>
+            <trans-unit id="location.map_pin.description">
+                <source>Click on the image or drag the pin to the entrance. The map is cropped around the pin to fit the info panel.</source>
+            </trans-unit>
+            <trans-unit id="map.pins.no_image">
+                <source>Add a map image above and save, then set the pin here.</source>
+            </trans-unit>
+
+            <!-- Pin for the single address -->
+            <trans-unit id="map.pins.address">
+                <source>Address</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

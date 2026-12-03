@@ -442,6 +442,75 @@ element is used across a site. Key settings: provider (static/google),
 zoom, panel position, grid color, privacy mode (loads the Google iframe
 only after consent).
 
+.. _ce-map-locations:
+
+Locations and opening hours
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Address source** (Location tab) switches the element from the single
+address of the site settings (default) to **Location** records
+(``tx_conn_t3wtk_elements_domain_model_location``), hand-picked or all
+records of a storage folder, like the Person records of :ref:`ce-people`.
+
+A Location has a name (shown on tabs and pins), address, phone, email, an
+optional directions link (empty = a Google Maps directions link is
+generated), optional coordinates and, on the *Opening hours* tab:
+
+- **Regular opening hours**: one row per time slot with the weekdays it
+  applies to. Two rows with the same days give a lunch break
+  (08:00–12:00, 13:00–17:00). Days without a row are shown as closed.
+- **Special opening hours**: a date or date range that is closed or has its
+  own hours, with a note for visitors ("Christmas"). They replace the
+  regular hours on those days and disappear once they are over.
+- **Note on opening hours**, shown below the table.
+
+In the frontend several locations get tabs in the info panel; the panel
+shows address, contact, the week (consecutive days with the same hours in
+one row) with today highlighted, upcoming special
+opening hours and an *Open now* / *Closed now* badge. Today, the badge and
+past special hours are worked out in the browser (pages are cached), in the
+site's PHP time zone (``date_default_timezone_get()``).
+
+**Pins** (Illustrative provider): the *Pins on the map* field shows the
+illustration (Media tab, default crop) or the placeholder grid with one pin
+per selected location. Editors select a location and click on the map, or
+drag a pin; arrow keys move the selected pin (Shift = larger steps), Delete
+removes it; *Enlarge* opens a large view for precise placing. Positions are
+stored in percent (``settings.pins``, JSON ``{"<uid>": [x, y]}``) of the
+default crop (art direction is off for the illustration then). Clicking a
+pin selects the location.
+
+**Pin for the single address**: with *Address source* "Site settings" the
+same field shows one pin, *Address* (``{"contact": [x, y]}``); the map is then
+laid out like the location maps (cropped around the pin).
+
+**Map per location**: a Location can have its own *Map image* (tab *Map*,
+e.g. a street map section) with one pin, set with the same picker
+(``map_pin``, ``{"self": [x, y]}``). While that location is selected, its
+map is shown instead of the element's illustration (the *overview*);
+locations without their own map show the overview.
+
+Layout: map and info panel sit side by side from 992 px. There the map takes
+the panel's height; the image is scaled as large as possible (up to filling
+the map) while all its pins stay visible, and moved so the pins are
+centered. If the pins are far apart (overview of distant branches), the
+remaining band is filled with a blurred copy of the image. Stacked (below
+992 px) the whole image is shown at its own aspect ratio. With *Space between
+map and info panel* "None", map and panel form one unit (no border or
+rounded corners where they meet). A new image or new locations show up in the pin field
+after saving.
+
+**Google Maps**: the keyless embed shows one place, so the map follows the
+selected tab.
+
+**Structured data** (Info Panel tab, off by default): adds the locations as
+``LocalBusiness`` JSON-LD with address, coordinates,
+``openingHoursSpecification`` and ``specialOpeningHoursSpecification``.
+Switch it on in one element per location only (e.g. on the contact page).
+
+Location records are not translatable (like Person records); day names and
+labels come from the language files.
+
 ----
 
 Layout: Grid containers

@@ -10,6 +10,12 @@
     <div class="conn-be-preview__pair">
         <f:if condition="{record.tx_conn_t3wtk_elements_map_illustration_image}"><figure class="conn-be-preview__thumb"><span class="conn-be-preview__thumb-img"><f:for each="{record.tx_conn_t3wtk_elements_map_illustration_image}" as="image" iteration="img"><f:if condition="{img.isFirst}"><f:image image="{image}" width="160c" height="90c" alt="" /></f:if></f:for></span></figure></f:if>
         <address class="conn-be-preview__address">
+            <f:if condition="{settings.source} == 'manual' || {settings.source} == 'folder'">
+                <f:then>
+                    <strong><f:translate key="{L}locations" /></strong><br>
+                    <f:translate key="LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:map.source.{settings.source}" />
+                </f:then>
+                <f:else>
             <f:if condition="{address.company} || {address.street} || {address.city}">
                 <f:then>
                     <f:if condition="{address.company}"><strong>{address.company}</strong><br></f:if>
@@ -20,6 +26,8 @@
                 </f:then>
                 <f:else><span class="conn-be-preview__muted"><f:translate key="{L}address_from_site" /></span></f:else>
             </f:if>
+                </f:else>
+            </f:if>
         </address>
     </div>
     <ul class="conn-be-preview__facts">
@@ -28,6 +36,8 @@
         <f:if condition="{settings.zoom}"><li><f:translate key="{L}zoom" />: <strong>{settings.zoom}</strong></li></f:if>
         <f:if condition="{settings.showInfoPanel}"><li class="is-flag"><f:translate key="{L}info_panel" /></li></f:if>
         <f:if condition="{settings.showDirectionsButton}"><li class="is-flag"><f:translate key="{L}directions" /></li></f:if>
+        <f:if condition="{settings.pins}"><li class="is-flag"><f:translate key="{L}pins" /></li></f:if>
+        <f:if condition="{settings.structuredData}"><li class="is-flag"><f:translate key="{L}structured_data" /></li></f:if>
     </ul>
 </div>
 </html>

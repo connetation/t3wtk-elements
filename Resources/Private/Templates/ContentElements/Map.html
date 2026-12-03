@@ -12,7 +12,7 @@
     href="EXT:conn_t3wtk_elements/Resources/Public/Css/map.css" />
 <f:asset.css identifier="conn-t3wtk-elements-contact-info-css"
     href="EXT:conn_t3wtk_elements/Resources/Public/Css/contact-info.css" />
-<f:if condition="{settings.showMap}">
+<f:if condition="{settings.showMap} || {locations}">
     <f:asset.script identifier="conn-t3wtk-elements-map-js"
         src="EXT:conn_t3wtk_elements/Resources/Public/Js/components/map.js"
         type="module"
@@ -21,7 +21,30 @@
 
 <f:variable name="addressText">{settings.contact.address.street}, {settings.contact.address.zip} {settings.contact.address.city}, {settings.contact.address.country}</f:variable>
 
+<f:comment>Source "Locations" (LocationsProcessor): the first location is shown first.</f:comment>
+<f:variable name="hasLocations" value="0" />
+<f:variable name="hasPins" value="0" />
+<f:if condition="{locations}">
+    <f:variable name="hasLocations" value="1" />
+    <f:variable name="addressText" value="{locations.0.mapsQuery}" />
+    <f:if condition="{settings.provider} == 'static'">
+        <f:for each="{locations}" as="location"><f:if condition="{location.pin}"><f:variable name="hasPins" value="1" /></f:if></f:for>
+    </f:if>
+</f:if>
+
 <f:variable name="illustrationImage" value="{conn:firstFile(uid: data.uid, field: 'tx_conn_t3wtk_elements_map_illustration_image')}" />
+
+<f:comment>Locations on the illustrative map: one view per location with its own map image, plus the overview (element illustration or placeholder with all pins).</f:comment>
+<f:variable name="useViews" value="0" />
+<f:variable name="canvasRatio" value="{locationsMapRatio}" />
+<f:if condition="{hasLocations} && {settings.provider} == 'static'">
+    <f:variable name="useViews" value="1" />
+    <f:if condition="{locations.0.mapRatio}"><f:variable name="canvasRatio" value="{locations.0.mapRatio}" /></f:if>
+</f:if>
+<f:comment>Single address with a pin on the illustrative map: same layout (one overview view with that pin).</f:comment>
+<f:if condition="!{hasLocations} && {contactPin} && {settings.provider} == 'static'">
+    <f:variable name="useViews" value="1" />
+</f:if>
 
 <f:variable name="hasIllustrationImage" value="0" />
 <f:if condition="{settings.provider} == 'static' && {illustrationImage}">
@@ -33,6 +56,10 @@
     <f:variable name="showGrid" value="0" />
 </f:if>
 
+<f:comment>Gap "None" with map and panel: one unit (conn-map--joined).</f:comment>
+<f:variable name="joined" value="0" />
+<f:if condition="{settings.showMap} && {settings.showInfoPanel} && {settings.gap} == 'none'"><f:variable name="joined" value="1" /></f:if>
+
 <f:variable name="gapValue">1.5rem</f:variable>
 <f:switch expression="{settings.gap}">
     <f:case value="none"><f:variable name="gapValue">0</f:variable></f:case>
@@ -40,26 +67,30 @@
     <f:case value="lg"><f:variable name="gapValue">3rem</f:variable></f:case>
 </f:switch>
 
-<div data-radius="{settings.borderRadius}" class="conn-map row conn-map--panel-{settings.panelPosition}{f:if(condition: '{settings.showMap} && {settings.showInfoPanel}', then: ' conn-map--stacked')}"
+<div data-radius="{settings.borderRadius}" data-time-zone="{locationsTimeZone}" class="conn-map{f:if(condition: hasLocations, then: ' conn-map--locations')}{f:if(condition: useViews, then: ' conn-map--views')} row conn-map--panel-{settings.panelPosition}{f:if(condition: '{settings.showMap} && {settings.showInfoPanel}', then: ' conn-map--stacked')}{f:if(condition: joined, then: ' conn-map--joined')}"
      style="--bs-gutter-x: {gapValue}; --bs-gutter-y: {gapValue};">
     <f:if condition="{settings.showMap}">
-        <div class="{f:if(condition: settings.showInfoPanel, then: 'col-md-7', else: 'col-12')} conn-map__canvas-col">
-            <div class="conn-map__canvas conn-map__canvas--{settings.height}"
-                 style="--conn-map-h-desktop: {settings.height}px; --conn-map-h-tablet: {settings.heightTablet}px; --conn-map-h-mobile: {settings.heightMobile}px;"
+        <div class="{f:if(condition: settings.showInfoPanel, then: 'col-lg-7', else: 'col-12')} conn-map__canvas-col">
+            <f:comment>Locations on the illustrative map (conn-map__canvas--views): stacked, the map has the image's aspect ratio; side by side it takes the panel's height and map.ts crops the image around the pins.</f:comment>
+            <div class="conn-map__canvas conn-map__canvas--{settings.height}{f:if(condition: useViews, then: ' conn-map__canvas--views')}"
+                 style="--conn-map-h-desktop: {settings.height}px; --conn-map-h-tablet: {settings.heightTablet}px; --conn-map-h-mobile: {settings.heightMobile}px;{f:if(condition: useViews, then: ' --conn-map-ratio: {canvasRatio};')}"
                  data-provider="{settings.provider}"
                  data-auto-load="{f:if(condition: settings.privacyMode, then: '0', else: '1')}"
                  data-address="{addressText}"
                  data-zoom="{settings.zoom}">
-                <f:if condition="{hasIllustrationImage}">
+                <f:if condition="{useViews}">
+                    <f:then><f:render section="Views" arguments="{_all}" /></f:then>
+                    <f:else>
+                <f:if condition="{hasIllustrationImage} && !{hasLocations}">
                     <f:if condition="{settings.contact.address.url}">
                         <f:then>
                             <f:variable name="directionsLabel"><f:if condition="{settings.directionsLabel}"><f:then>{settings.directionsLabel}</f:then><f:else><f:translate key="contact_info.directions" extensionName="conn_t3wtk_elements" /></f:else></f:if></f:variable>
                             <f:link.typolink parameter="{settings.contact.address.url}" target="_blank" class="conn-map__illustration-link" additionalAttributes="{'aria-label': directionsLabel}">
-                                <conn:aiLabel file="{illustrationImage}" class="position-absolute top-0 start-0 w-100 h-100 z-0"><conn:responsiveImage image="{illustrationImage}" class="conn-map__illustration-img" alt="{illustrationImage.alternative}" widths="600,900,1200" sizes="(min-width: 768px) 58vw, 100vw" /></conn:aiLabel>
+                                <conn:aiLabel file="{illustrationImage}" class="position-absolute top-0 start-0 w-100 h-100 z-0"><conn:responsiveImage image="{illustrationImage}" class="conn-map__illustration-img" alt="{illustrationImage.alternative}" widths="600,900,1200" sizes="(min-width: 992px) 58vw, 100vw" /></conn:aiLabel>
                             </f:link.typolink>
                         </f:then>
                         <f:else>
-                            <conn:aiLabel file="{illustrationImage}" class="position-absolute top-0 start-0 w-100 h-100 z-0"><conn:responsiveImage image="{illustrationImage}" class="conn-map__illustration-img" alt="{illustrationImage.alternative}" widths="600,900,1200" sizes="(min-width: 768px) 58vw, 100vw" /></conn:aiLabel>
+                            <conn:aiLabel file="{illustrationImage}" class="position-absolute top-0 start-0 w-100 h-100 z-0"><conn:responsiveImage image="{illustrationImage}" class="conn-map__illustration-img" alt="{illustrationImage.alternative}" widths="600,900,1200" sizes="(min-width: 992px) 58vw, 100vw" /></conn:aiLabel>
                         </f:else>
                     </f:if>
                 </f:if>
@@ -76,22 +107,130 @@
                         </f:if>
                     </div>
                 </f:if>
+                    </f:else>
+                </f:if>
             </div>
         </div>
     </f:if>
 
     <f:if condition="{settings.showInfoPanel}">
-        <div class="{f:if(condition: settings.showMap, then: 'col-md-5', else: 'col-12')} conn-map__panel-col">
+        <div class="{f:if(condition: settings.showMap, then: 'col-lg-5', else: 'col-12')} conn-map__panel-col">
             <div class="conn-map__panel" style="{f:if(condition: settings.panelColor, then: '--conn-map-panel-bg: {settings.panelColor};')}">
                 <f:if condition="{data.header} && {data.header_layout} != 100">
                     <h3 class="conn-map__heading">{data.header}</h3>
                 </f:if>
-                <f:render partial="ContactInfo/Panel" arguments="{settings: settings}" />
+                <f:if condition="{hasLocations}">
+                    <f:then>
+                        <f:render section="Locations" arguments="{_all}" />
+                    </f:then>
+                    <f:else>
+                        <f:render partial="ContactInfo/Panel" arguments="{settings: settings}" />
+                    </f:else>
+                </f:if>
             </div>
         </div>
     </f:if>
 </div>
 
+<f:if condition="{locationsJsonLd}">
+    <script type="application/ld+json"><f:format.raw>{locationsJsonLd}</f:format.raw></script>
+</f:if>
+
+</f:section>
+
+<f:section name="Views">
+    <f:comment>Overview: element illustration (or placeholder grid) with the pins of all locations. Hidden while a location with its own map image is selected.</f:comment>
+    <div class="conn-map__view{f:if(condition: locations.0.mapImage, then: ' is-inactive')}" data-view="overview" data-ratio="{locationsMapRatio}">
+        <f:if condition="{hasIllustrationImage}">
+            <f:comment>Pins are placed on the default crop, so every screen size uses it (no art direction).</f:comment>
+            <conn:aiLabel file="{illustrationImage}" class="position-absolute top-0 start-0 w-100 h-100 z-0"><conn:responsiveImage image="{illustrationImage}" class="conn-map__illustration-img" alt="{illustrationImage.alternative}" widths="600,900,1200" sizes="(min-width: 992px) 58vw, 100vw" artDirection="0" /></conn:aiLabel>
+        </f:if>
+        <f:if condition="{showGrid}">
+            <div class="conn-map__decorative" aria-hidden="true">
+                <div class="conn-map__grid" style="{f:if(condition: settings.gridColor, then: '--conn-map-grid-color: {settings.gridColor};')}"></div>
+            </div>
+        </f:if>
+        <f:if condition="{contactPin}">
+            <div class="conn-map__pins">
+                <span class="conn-map__pin is-active" style="--conn-map-pin-x: {contactPin.x}%; --conn-map-pin-y: {contactPin.y}%;" aria-hidden="true"></span>
+            </div>
+        </f:if>
+        <f:if condition="{hasPins}">
+            <div class="conn-map__pins">
+                <f:for each="{locations}" as="location" iteration="i">
+                    <f:if condition="{location.pin}">
+                        <button type="button" class="conn-map__pin{f:if(condition: i.isFirst, then: ' is-active')}"
+                                style="--conn-map-pin-x: {location.pin.x}%; --conn-map-pin-y: {location.pin.y}%;"
+                                data-location="{location.uid}"
+                                aria-controls="c{data.uid}-location-{location.uid}"
+                                aria-pressed="{f:if(condition: i.isFirst, then: 'true', else: 'false')}"
+                                aria-label="{f:translate(key: 'locations.pin', extensionName: 'conn_t3wtk_elements', arguments: {0: location.name})}">
+                            <span class="conn-map__pin-label" aria-hidden="true">{location.name}</span>
+                        </button>
+                    </f:if>
+                </f:for>
+            </div>
+        </f:if>
+    </div>
+    <f:for each="{locations}" as="location" iteration="i">
+        <f:if condition="{location.mapImage}">
+            <f:comment>The location's own map image with its pin.</f:comment>
+            <div class="conn-map__view{f:if(condition: i.isFirst, else: ' is-inactive')}" data-view="{location.uid}" data-ratio="{location.mapRatio}">
+                <conn:aiLabel file="{location.mapImage}" class="position-absolute top-0 start-0 w-100 h-100 z-0"><conn:responsiveImage image="{location.mapImage}" class="conn-map__illustration-img" alt="{location.mapImage.alternative}" widths="600,900,1200,1800" sizes="(min-width: 992px) 58vw, 100vw" artDirection="0" loading="{f:if(condition: i.isFirst, then: 'eager', else: 'lazy')}" /></conn:aiLabel>
+                <f:if condition="{location.mapPin}">
+                    <div class="conn-map__pins">
+                        <span class="conn-map__pin is-active" style="--conn-map-pin-x: {location.mapPin.x}%; --conn-map-pin-y: {location.mapPin.y}%;" aria-hidden="true">
+                            <span class="conn-map__pin-label">{location.name}</span>
+                        </span>
+                    </div>
+                </f:if>
+            </div>
+        </f:if>
+    </f:for>
+</f:section>
+
+<f:section name="Locations">
+    <f:comment>Info panel for Location records: tabs when there are several, one tab panel each.</f:comment>
+    <f:variable name="multiple" value="0" />
+    <f:if condition="{locations -> f:count()} > 1"><f:variable name="multiple" value="1" /></f:if>
+    <f:if condition="{multiple}">
+        <div class="conn-map__tabs" role="tablist" aria-label="{f:translate(key: 'locations.label', extensionName: 'conn_t3wtk_elements')}">
+            <f:for each="{locations}" as="location" iteration="i">
+                <button type="button" class="conn-map__tab" role="tab" id="c{data.uid}-location-tab-{location.uid}"
+                        data-location="{location.uid}"
+                        aria-controls="c{data.uid}-location-{location.uid}"
+                        aria-selected="{f:if(condition: i.isFirst, then: 'true', else: 'false')}"
+                        tabindex="{f:if(condition: i.isFirst, then: '0', else: '-1')}">{location.name}</button>
+            </f:for>
+        </div>
+    </f:if>
+    <f:for each="{locations}" as="location" iteration="i">
+        <f:variable name="hoursHtml" value="" />
+        <f:if condition="{location.hasHours} || {location.exceptions} || {location.hoursNote}">
+            <f:variable name="hoursHtml"><f:render partial="Map/OpeningHours" arguments="{location: location}" /></f:variable>
+        </f:if>
+        <f:comment>Only the active location is shown (is-inactive), see map.ts. role/aria-labelledby only with tabs (empty = none).</f:comment>
+        <div class="conn-map__location{f:if(condition: i.isFirst, else: ' is-inactive')}" id="c{data.uid}-location-{location.uid}"
+             data-location="{location.uid}"
+             data-maps-query="{location.mapsQuery}"
+             data-schedule="{location.schedule}"
+             role="{f:if(condition: multiple, then: 'tabpanel')}"
+             aria-labelledby="{f:if(condition: multiple, then: 'c{data.uid}-location-tab-{location.uid}')}">
+            <f:render partial="ContactInfo/Panel" arguments="{
+                settings: {
+                    showDirectionsButton: settings.showDirectionsButton,
+                    directionsLabel: settings.directionsLabel,
+                    contact: {
+                        address: {company: location.company, street: location.street, zip: location.zip, city: location.city, country: location.country, url: location.directionsUrl},
+                        phone: location.phone,
+                        phoneDial: location.phoneDial,
+                        email: location.email
+                    }
+                },
+                hours: hoursHtml
+            }" />
+        </div>
+    </f:for>
 </f:section>
 
 </html>

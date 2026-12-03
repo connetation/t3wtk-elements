@@ -6,6 +6,42 @@
 Upgrading
 =========
 
+.. _upgrade-3-5:
+
+To 3.5.0
+========
+
+New database tables for Location records (opening hours, special opening
+hours). Existing Map & Location elements keep their address from the site
+settings and render as before.
+
+Steps
+-----
+
+#. Update the package and flush caches.
+#. Apply the database changes (Admin Tools > Maintenance > Analyze Database
+   Structure, or ``vendor/bin/typo3 extension:setup``).
+
+Changes
+-------
+
+- **Map & Location: locations and opening hours.** New *Address source*
+  "Locations" with Location records (address, structured opening hours,
+  special opening hours, optional own map image with a pin), tabs for
+  several locations, *Open now* badge, pins on the illustration set with a
+  pin picker in the backend (with a large view), Google
+  Maps following the selected location and optional ``LocalBusiness``
+  JSON-LD. See :ref:`ce-map-locations`.
+- Map & Location: map and info panel now sit side by side from 992 px
+  (``col-lg-7`` / ``col-lg-5``, before: from 768 px, ``col-md-*``); below,
+  they are stacked.
+- ``Partials/ContactInfo/Panel.html`` takes an optional ``hours`` argument
+  (pre-rendered opening hours). Sitepackages overriding this partial should
+  output it in place of ``settings.contact.officeHours`` to show opening
+  hours of Location records.
+- The Google Maps embed falls back to zoom 15 when the element has no zoom
+  value stored (previously an empty ``z=`` was sent).
+
 .. _upgrade-3-4-1:
 
 To 3.4.1

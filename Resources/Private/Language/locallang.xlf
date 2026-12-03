@@ -103,6 +103,77 @@
             <trans-unit id="comparison_table.empty">
                 <source>No rows have been added yet.</source>
             </trans-unit>
+
+            <!-- Opening hours and locations (Map & Location) -->
+            <trans-unit id="day.short.1">
+                <source>Mon</source>
+            </trans-unit>
+            <trans-unit id="day.short.2">
+                <source>Tue</source>
+            </trans-unit>
+            <trans-unit id="day.short.3">
+                <source>Wed</source>
+            </trans-unit>
+            <trans-unit id="day.short.4">
+                <source>Thu</source>
+            </trans-unit>
+            <trans-unit id="day.short.5">
+                <source>Fri</source>
+            </trans-unit>
+            <trans-unit id="day.short.6">
+                <source>Sat</source>
+            </trans-unit>
+            <trans-unit id="day.short.7">
+                <source>Sun</source>
+            </trans-unit>
+            <trans-unit id="day.long.1">
+                <source>Monday</source>
+            </trans-unit>
+            <trans-unit id="day.long.2">
+                <source>Tuesday</source>
+            </trans-unit>
+            <trans-unit id="day.long.3">
+                <source>Wednesday</source>
+            </trans-unit>
+            <trans-unit id="day.long.4">
+                <source>Thursday</source>
+            </trans-unit>
+            <trans-unit id="day.long.5">
+                <source>Friday</source>
+            </trans-unit>
+            <trans-unit id="day.long.6">
+                <source>Saturday</source>
+            </trans-unit>
+            <trans-unit id="day.long.7">
+                <source>Sunday</source>
+            </trans-unit>
+            <trans-unit id="hours.title">
+                <source>Opening hours</source>
+            </trans-unit>
+            <trans-unit id="hours.closed">
+                <source>Closed</source>
+            </trans-unit>
+            <trans-unit id="hours.open_now">
+                <source>Open now</source>
+            </trans-unit>
+            <trans-unit id="hours.closed_now">
+                <source>Closed now</source>
+            </trans-unit>
+            <trans-unit id="hours.today">
+                <source>Today</source>
+            </trans-unit>
+            <trans-unit id="hours.special">
+                <source>Special opening hours</source>
+            </trans-unit>
+            <trans-unit id="date.format">
+                <source>d/m/Y</source>
+            </trans-unit>
+            <trans-unit id="locations.label">
+                <source>Locations</source>
+            </trans-unit>
+            <trans-unit id="locations.pin">
+                <source>Show location: %s</source>
+            </trans-unit>
         </body>
     </file>
 </xliff>

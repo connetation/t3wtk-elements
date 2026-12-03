@@ -1,0 +1,55 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+      data-namespace-typo3-fluid="true">
+<f:comment>
+    Opening hours of one Location (Map & Location). Expects {location} from
+    LocationsProcessor. "Open now", today's row and past special opening hours
+    are set in the browser (map.ts), because the page is cached.
+</f:comment>
+<f:variable name="LL" value="LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang.xlf:" />
+<div class="conn-contact-info__row conn-map-hours">
+    <span class="conn-contact-info__icon"><f:render partial="ContactInfo/Icon" arguments="{name: 'clock'}" /></span>
+    <div class="conn-contact-info__text">
+        <div class="conn-map-hours__head">
+            <strong class="conn-map-hours__title"><f:translate key="{LL}hours.title" /></strong>
+            <span class="conn-map-hours__status" role="status"
+                  data-label-open="{f:translate(key: '{LL}hours.open_now')}"
+                  data-label-closed="{f:translate(key: '{LL}hours.closed_now')}" hidden></span>
+        </div>
+        <f:if condition="{location.hasHours}">
+            <table class="conn-map-hours__table">
+                <tbody>
+                    <f:for each="{location.days}" as="day">
+                        <tr data-days="{day.daysList}">
+                            <th scope="row"><abbr title="{f:translate(key: '{LL}day.long.{day.from}')}"><f:translate key="{LL}day.short.{day.from}" /></abbr><f:if condition="{day.range}">–<abbr title="{f:translate(key: '{LL}day.long.{day.to}')}"><f:translate key="{LL}day.short.{day.to}" /></abbr></f:if></th>
+                            <td>
+                                <f:if condition="{day.slots}">
+                                    <f:then><span class="conn-map-hours__slots"><f:for each="{day.slots}" as="slot" iteration="s"><span class="conn-map-hours__slot">{slot}<f:if condition="{s.isLast}"><f:else>,</f:else></f:if></span> </f:for></span></f:then>
+                                    <f:else><span class="conn-map-hours__closed"><f:translate key="{LL}hours.closed" /></span></f:else>
+                                </f:if>
+                            </td>
+                        </tr>
+                    </f:for>
+                </tbody>
+            </table>
+        </f:if>
+        <f:if condition="{location.exceptions}">
+            <div class="conn-map-hours__special">
+                <p class="conn-map-hours__special-title"><f:translate key="{LL}hours.special" /></p>
+                <f:variable name="dateFormat"><f:translate key="{LL}date.format" /></f:variable>
+                <ul class="conn-map-hours__special-list">
+                    <f:for each="{location.exceptions}" as="exception">
+                        <li data-to="{exception.to}">
+                            <span class="conn-map-hours__special-date"><f:format.date format="{dateFormat}">{exception.fromDate}</f:format.date><f:if condition="{exception.singleDay}"><f:else>–<f:format.date format="{dateFormat}">{exception.toDate}</f:format.date></f:else></f:if></span>
+                            <span class="conn-map-hours__special-hours"><f:if condition="{exception.closed}"><f:then><f:translate key="{LL}hours.closed" /></f:then><f:else>{exception.slotsText}</f:else></f:if></span>
+                            <f:if condition="{exception.note}"><span class="conn-map-hours__special-note">{exception.note}</span></f:if>
+                        </li>
+                    </f:for>
+                </ul>
+            </div>
+        </f:if>
+        <f:if condition="{location.hoursNote}">
+            <p class="conn-map-hours__note">{location.hoursNote -> f:format.nl2br()}</p>
+        </f:if>
+    </div>
+</div>
+</html>

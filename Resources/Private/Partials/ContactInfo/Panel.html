@@ -40,11 +40,17 @@
         </div>
     </f:if>
 
-    <f:if condition="{settings.contact.officeHours}">
-        <div class="conn-contact-info__row">
-            <span class="conn-contact-info__icon"><f:render partial="ContactInfo/Icon" arguments="{name: 'clock'}" /></span>
-            <div class="conn-contact-info__text">{settings.contact.officeHours}</div>
-        </div>
+    <f:if condition="{hours}">
+        <f:then>
+            <f:comment>Structured opening hours (Map & Location with Location records), pre-rendered</f:comment>
+            <f:format.raw>{hours}</f:format.raw>
+        </f:then>
+        <f:else if="{settings.contact.officeHours}">
+            <div class="conn-contact-info__row">
+                <span class="conn-contact-info__icon"><f:render partial="ContactInfo/Icon" arguments="{name: 'clock'}" /></span>
+                <div class="conn-contact-info__text">{settings.contact.officeHours}</div>
+            </div>
+        </f:else>
     </f:if>
 
     <f:if condition="{settings.showDirectionsButton} && {settings.contact.address.url}">

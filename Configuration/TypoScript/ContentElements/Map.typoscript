@@ -25,5 +25,11 @@ tt_content.conn_map {
             default = 400
             legacy = sm:300,md:400,lg:550
         }
+        # Source "Locations": Location records with opening hours and pins
+        # → locations, locationsTimeZone, locationsJsonLd
+        30 = Connetation\T3wtkElements\DataProcessing\LocationsProcessor
+        30 {
+            fieldName = tx_conn_t3wtk_elements_map_settings
+        }
     }
 }

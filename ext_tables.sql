@@ -573,3 +573,80 @@ CREATE TABLE tx_conn_t3wtk_elements_domain_model_comparison_row (
     KEY parent (pid),
     KEY content_element (content_element)
 );
+
+-- ─── Location (standalone record, used by Map & Location) ────────────────────
+
+CREATE TABLE tx_conn_t3wtk_elements_domain_model_location (
+    uid           int(11) NOT NULL auto_increment,
+    pid           int(11) DEFAULT '0' NOT NULL,
+    tstamp        int(11) DEFAULT '0' NOT NULL,
+    crdate        int(11) DEFAULT '0' NOT NULL,
+    deleted       tinyint(4) DEFAULT '0' NOT NULL,
+    hidden        tinyint(4) DEFAULT '0' NOT NULL,
+    starttime     int(11) DEFAULT '0' NOT NULL,
+    endtime       int(11) DEFAULT '0' NOT NULL,
+    sorting       int(11) DEFAULT '0' NOT NULL,
+
+    name          varchar(255) DEFAULT '' NOT NULL,
+    company       varchar(255) DEFAULT '' NOT NULL,
+    street        varchar(255) DEFAULT '' NOT NULL,
+    zip           varchar(20) DEFAULT '' NOT NULL,
+    city          varchar(255) DEFAULT '' NOT NULL,
+    country       varchar(255) DEFAULT '' NOT NULL,
+    phone         varchar(60) DEFAULT '' NOT NULL,
+    email         varchar(255) DEFAULT '' NOT NULL,
+    directions_url varchar(1024) DEFAULT '' NOT NULL,
+    latitude      varchar(20) DEFAULT '' NOT NULL,
+    longitude     varchar(20) DEFAULT '' NOT NULL,
+    opening_hours int(11) DEFAULT '0' NOT NULL,
+    exceptions    int(11) DEFAULT '0' NOT NULL,
+    hours_note    text,
+    map_image     int(11) DEFAULT '0' NOT NULL,
+    map_pin       varchar(255) DEFAULT '' NOT NULL,
+
+    PRIMARY KEY (uid),
+    KEY parent (pid)
+);
+
+-- Regular opening hours: one time slot on one or more weekdays
+CREATE TABLE tx_conn_t3wtk_elements_domain_model_location_hours (
+    uid       int(11) NOT NULL auto_increment,
+    pid       int(11) DEFAULT '0' NOT NULL,
+    tstamp    int(11) DEFAULT '0' NOT NULL,
+    crdate    int(11) DEFAULT '0' NOT NULL,
+    deleted   tinyint(4) DEFAULT '0' NOT NULL,
+    hidden    tinyint(4) DEFAULT '0' NOT NULL,
+    sorting   int(11) DEFAULT '0' NOT NULL,
+    location  int(11) DEFAULT '0' NOT NULL,
+
+    days      int(11) DEFAULT '0' NOT NULL,
+    opens     time DEFAULT NULL,
+    closes    time DEFAULT NULL,
+
+    PRIMARY KEY (uid),
+    KEY parent (pid),
+    KEY location (location)
+);
+
+-- Special opening hours (holidays, closures) for a date or date range
+CREATE TABLE tx_conn_t3wtk_elements_domain_model_location_exception (
+    uid       int(11) NOT NULL auto_increment,
+    pid       int(11) DEFAULT '0' NOT NULL,
+    tstamp    int(11) DEFAULT '0' NOT NULL,
+    crdate    int(11) DEFAULT '0' NOT NULL,
+    deleted   tinyint(4) DEFAULT '0' NOT NULL,
+    hidden    tinyint(4) DEFAULT '0' NOT NULL,
+    sorting   int(11) DEFAULT '0' NOT NULL,
+    location  int(11) DEFAULT '0' NOT NULL,
+
+    date_from date DEFAULT NULL,
+    date_to   date DEFAULT NULL,
+    closed    tinyint(4) DEFAULT '1' NOT NULL,
+    opens     time DEFAULT NULL,
+    closes    time DEFAULT NULL,
+    note      varchar(255) DEFAULT '' NOT NULL,
+
+    PRIMARY KEY (uid),
+    KEY parent (pid),
+    KEY location (location)
+);
