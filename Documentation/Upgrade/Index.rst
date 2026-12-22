@@ -6,6 +6,61 @@
 Upgrading
 =========
 
+.. _upgrade-3-9:
+
+To 3.9.0
+========
+
+Requires ``connetation/t3wtk-base`` 3.6.0 (new fields on
+``sys_file_reference``). No data migration and no template changes; existing
+images and sites render as before.
+
+Steps
+-----
+
+#. Update both packages and flush caches.
+#. Apply the database changes (Admin Tools > Maintenance > Analyze Database
+   Structure, or ``vendor/bin/typo3 extension:setup``).
+
+Changes
+-------
+
+- **Focus point.** Every photo field with crops per screen size gets the
+  :guilabel:`Image fitting` switch of t3wtk-base 3.6: a point plus a shape
+  per screen size, turned into normal crops on save. Templates need no
+  change – sitepackage overrides work as they are. Card Group preselects
+  16:9; where a template cuts to a fixed shape (Card Group, Card Slider) and
+  an image has a point but no crop of its own, the cut is placed around the
+  point. See :ref:`ce-focus-point`.
+- **Map illustration:** crop only, no switch
+  (``CropVariants::addToField(…, imageFitting: false)``).
+- **Recommended with t3wtk-base 3.6: size limit for image originals.** Very
+  large originals (e.g. 15000 px, 50 MB) make the first render of every cut
+  slow and can break crops (ImageMagick runs out of resources and the image
+  is scaled into the crop's shape, distorted). Set the extension setting
+  ``imageMaxOriginalSize`` of t3wtk-base (e.g. 6000) and run
+  ``vendor/bin/typo3 conn:images:limit-originals --dry-run`` to see existing
+  files; without ``--dry-run`` it overwrites them, keep a backup.
+
+.. _upgrade-3-8-1:
+
+To 3.8.1
+========
+
+- **CTA Banner:** stylesheet rebuilt with the shared design tokens (radius,
+  colours, shadows, dark mode, reduced motion), which 3.8.0 was missing.
+  Nothing to do besides updating and flushing caches.
+
+.. _upgrade-3-8:
+
+To 3.8.0
+========
+
+- **CTA Banner: Image display "Show whole image".** New option for the
+  image layout: the image is not cut, its column takes the image's shape
+  (``conn-cta-banner--image-whole``, ``--conn-cta-image-fr``). Default stays
+  *Fill the area*, so existing banners are unchanged.
+
 .. _upgrade-3-5:
 
 To 3.5.0

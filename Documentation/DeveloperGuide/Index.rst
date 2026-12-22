@@ -188,6 +188,14 @@ Customising the generated element
   at the bottom wires it to the DOM.
 - **Icon** — replace ``Resources/Public/Icons/<name>-ce.svg`` with your
   SVG (16×16 viewBox recommended).
+- **Crop / focus point** — give a photo field crop variants in
+  ``Configuration/TCA/Overrides/zz_crop_variants.php``
+  (``CropVariants::addToField($table, $field, $ratios, $selectedRatios)``)
+  and render it with ``conn:responsiveImage`` or ``conn:backgroundVariants``;
+  the :guilabel:`Image fitting` switch comes with it (see
+  :ref:`ce-focus-point`). ``$selectedRatios`` preselects the shapes, e.g.
+  ``['default' => '16:9']``. For an image positioned otherwise (e.g. by
+  JavaScript) pass ``imageFitting: false``: crop editor only.
 
 .. _page-module-previews:
 

@@ -11,6 +11,24 @@ what it's technically built on, and its key configurable settings
 (available as FlexForm fields in the backend "Display" tab of each
 element, unless noted otherwise).
 
+.. _ce-focus-point:
+
+Images: crop or focus point
+---------------------------
+
+Photo fields have crops per screen size (Desktop, Tablet, Phone) and, from
+``connetation/t3wtk-base`` 3.6, an :guilabel:`Image fitting` switch per
+image: *Crop* (draw the section per screen size, as before) or *Focus
+point* (mark the most important point and choose a shape per screen size;
+on save the sections are cut around the point). Both end up as normal
+crops, so every element with crops per screen size uses them – including
+backgrounds (Parallax Slider, Appearance tab) and sitepackage overrides of
+the templates. Shapes are preselected per element: Card Group 16:9, the
+sliders' Phone 3:4. Only the Map illustration has no switch (crop only): the
+map is framed around its pins, so the pin is the focus point. Details and
+the site setting ``images.defaultMode``: see the t3wtk-base manual, *Crop
+or focus point*.
+
 ----
 
 Text & Content

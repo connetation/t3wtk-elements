@@ -41,8 +41,8 @@ defined('TYPO3') or die();
 
 $all = CropVariants::ALL_RATIOS;
 $fields = [
-    // Card group: always 16:9 (template aspectRatio)
-    ['tx_conn_t3wtk_elements_domain_model_card_item', 'image', ['16:9']],
+    // Card group: always 16:9 (template aspectRatio), preselected
+    ['tx_conn_t3wtk_elements_domain_model_card_item', 'image', ['16:9'], ['default' => '16:9']],
     // Carousel / Flip card / Mosaic gallery: shape is an element setting
     ['tx_conn_t3wtk_elements_domain_model_carousel_slide', 'image', ['21:9', '16:9', '4:3', '1:1']],
     ['tx_conn_t3wtk_elements_domain_model_flip_card_item', 'image', ['4:3', '1:1', '3:4']],
@@ -52,12 +52,15 @@ $fields = [
     ['tx_conn_t3wtk_elements_domain_model_stack_card', 'image', $all],
     ['tx_conn_t3wtk_elements_domain_model_timeline_item', 'image', $all],
     ['tt_content', 'tx_conn_t3wtk_elements_parallax_slider_bg_image', $all],
-    ['tt_content', 'tx_conn_t3wtk_elements_map_illustration_image', $all],
 ];
 
-foreach ($fields as [$table, $column, $ratios]) {
-    CropVariants::addToField($table, $column, $ratios);
+foreach ($fields as $field) {
+    CropVariants::addToField($field[0], $field[1], $field[2], $field[3] ?? []);
 }
+
+// Crop only, no Crop / Focus point switch: map.ts frames the illustration
+// around its pins (the pin is the focus point).
+CropVariants::addToField('tt_content', 'tx_conn_t3wtk_elements_map_illustration_image', $all, imageFitting: false);
 
 // Hero / Slider / Thumbs slider: Phone preselects portrait, as before.
 CropVariants::addToField('tx_conn_t3wtk_elements_domain_model_slide_item', 'image', $all, ['sm' => '3:4']);
@@ -67,4 +70,4 @@ $GLOBALS['TCA']['tt_content']['types']['conn_cta_banner']['columnsOverrides']['i
     $GLOBALS['TCA']['tt_content']['types']['conn_cta_banner']['columnsOverrides']['image']['config'] ?? []
 );
 
-unset($all, $fields, $table, $column, $ratios);
+unset($all, $fields, $field);
