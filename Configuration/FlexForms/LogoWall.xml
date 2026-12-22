@@ -155,6 +155,41 @@
                             </items>
                         </config>
                     </settings.direction>
+                    <settings.marqueeWidth>
+                        <label>Logo width</label>
+                        <displayCond>FIELD:settings.layout:=:marquee</displayCond>
+                        <onChange>reload</onChange>
+                        <config>
+                            <type>select</type>
+                            <renderType>selectSingle</renderType>
+                            <default>fixed</default>
+                            <items>
+                                <numIndex index="0"><label>Fixed (180 px per logo)</label><value>fixed</value></numIndex>
+                                <numIndex index="1"><label>Logos per screen (size adapts to the width)</label><value>perScreen</value></numIndex>
+                            </items>
+                        </config>
+                    </settings.marqueeWidth>
+                    <settings.perScreen>
+                        <label>Logos per screen</label>
+                        <description>How many logos fit across the width. Each logo fills an equal share; its height follows from the logo's proportions (box 2:1). Tablet and phone on "auto": at most 4 and 3.</description>
+                        <displayCond>
+                            <AND>
+                                <numIndex index="0">FIELD:settings.layout:=:marquee</numIndex>
+                                <numIndex index="1">FIELD:settings.marqueeWidth:=:perScreen</numIndex>
+                            </AND>
+                        </displayCond>
+                        <config>
+                            <type>input</type>
+                            <renderType>connResponsiveRange</renderType>
+                            <responsive>
+                                <lower>2</lower>
+                                <upper>10</upper>
+                                <step>1</step>
+                                <auto>1</auto>
+                            </responsive>
+                            <default>5</default>
+                        </config>
+                    </settings.perScreen>
                     <settings.accentBar>
                         <label>Accent bar on hover</label>
                         <displayCond>

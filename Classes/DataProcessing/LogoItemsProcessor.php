@@ -78,6 +78,13 @@ final class LogoItemsProcessor extends AbstractItemsProcessor
         $flexColumns = in_array($raw['flexColumns'] ?? 'auto', ['auto', '2', '3', '4', '5', '6'], true)
             ? ($raw['flexColumns'] ?? 'auto')
             : 'auto';
+        // Marquee "Logos per screen": equal share of the width per logo.
+        // Tablet/phone on auto use at most 4 / 3 logos.
+        $marqueeWidth = ($raw['marqueeWidth'] ?? 'fixed') === 'perScreen' ? 'perScreen' : 'fixed';
+        $perScreen = ResponsiveValue::parse($raw['perScreen'] ?? null, 2, 10, 5);
+        $perScreen['tablet'] ??= min($perScreen['desktop'], 4);
+        $perScreen['mobile'] ??= min($perScreen['desktop'], 3);
+
         $direction = in_array($raw['direction'] ?? 'left', ['left', 'right'], true)
             ? ($raw['direction'] ?? 'left')
             : 'left';
@@ -98,6 +105,8 @@ final class LogoItemsProcessor extends AbstractItemsProcessor
             'wrap'       => (bool)($raw['wrap'] ?? true),
             'gap'        => $gap,
             'flexColumns' => $flexColumns,
+            'marqueeWidth' => $marqueeWidth,
+            'perScreen'  => $perScreen,
         ];
     }
 
@@ -119,6 +128,8 @@ final class LogoItemsProcessor extends AbstractItemsProcessor
             'wrap'      => true,
             'gap'       => 'md',
             'flexColumns' => 'auto',
+            'marqueeWidth' => 'fixed',
+            'perScreen' => ['desktop' => 5, 'tablet' => 4, 'mobile' => 3],
         ];
     }
 }

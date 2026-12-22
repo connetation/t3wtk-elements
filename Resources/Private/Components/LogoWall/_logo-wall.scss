@@ -203,6 +203,36 @@
         &[data-direction="right"] .conn-logo-wall__track {
             animation-direction: reverse;
         }
+
+        // "Logos per screen": each item takes an equal share of the wall's
+        // width (container query units, the track itself is max-content).
+        // The logo fills a 2:1 box: wide logos fill the width, square/tall
+        // ones the height — so the height follows the logo automatically.
+        &.conn-logo-wall--per-screen {
+            container-type: inline-size;
+            --conn-logo-per-screen: var(--conn-logo-per-screen-desktop, 5);
+
+            @include device(tablet) { --conn-logo-per-screen: var(--conn-logo-per-screen-tablet, 4); }
+            @include device(mobile) { --conn-logo-per-screen: var(--conn-logo-per-screen-mobile, 3); }
+
+            .conn-logo-wall__item {
+                width: calc(100cqi / var(--conn-logo-per-screen));
+                padding: var(--conn-space-xs) var(--conn-space-sm);
+            }
+
+            .conn-logo-wall__link {
+                display: block;
+                width: 100%;
+            }
+
+            .conn-logo-wall__logo {
+                width: 100%;
+                height: auto;
+                max-height: none;
+                aspect-ratio: 2 / 1;
+                object-fit: contain;
+            }
+        }
     }
 }
 

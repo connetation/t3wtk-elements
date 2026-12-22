@@ -34,12 +34,17 @@
     </f:if>
 </f:if>
 
+<f:variable name="perScreenStyle"></f:variable>
+<f:if condition="{settings.layout} == 'marquee' && {settings.marqueeWidth} == 'perScreen'">
+    <f:variable name="modifiers">{modifiers} conn-logo-wall--per-screen</f:variable>
+    <f:variable name="perScreenStyle"> --conn-logo-per-screen-desktop: {settings.perScreen.desktop}; --conn-logo-per-screen-tablet: {settings.perScreen.tablet}; --conn-logo-per-screen-mobile: {settings.perScreen.mobile};</f:variable>
+</f:if>
 <section class="conn-logo-wall {modifiers}{f:if(condition: settings.columnsTablet, then: ' has-cols-tablet')}{f:if(condition: settings.columnsMobile, then: ' has-cols-mobile')}"
          id="conn-logo-wall-{data.uid}"
          data-layout="{settings.layout}"
          data-speed="{settings.speed}"
          data-direction="{settings.direction}"
-         style="--conn-logo-cols: {settings.columns}; --conn-logo-cols-tablet: {settings.columnsTablet}; --conn-logo-cols-mobile: {settings.columnsMobile}; --conn-logo-flex-cols: {settings.flexColumns}">
+         style="--conn-logo-cols: {settings.columns}; --conn-logo-cols-tablet: {settings.columnsTablet}; --conn-logo-cols-mobile: {settings.columnsMobile}; --conn-logo-flex-cols: {settings.flexColumns};{perScreenStyle}">
 
         <f:if condition="{logos}">
             <f:then>
