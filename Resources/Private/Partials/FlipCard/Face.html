@@ -7,7 +7,7 @@
     <f:if condition="{image}">
         <f:variable name="imgAlt" value="" />
         <f:if condition="{image.alternative}"><f:variable name="imgAlt" value="{image.alternative}" /></f:if>
-        <conn:responsiveImage image="{image}"
+        <conn:responsiveImage image="{image}" focus="1"
                             class="conn-flip-card__image"
                             alt="{imgAlt}"
                             title="{image.title}"

@@ -6,6 +6,47 @@
 Upgrading
 =========
 
+.. _upgrade-3-9:
+
+To 3.9.0
+========
+
+Requires ``connetation/t3wtk-base`` 3.6.0 (new fields on
+``sys_file_reference``). No data migration; existing images and sites render
+as before.
+
+Steps
+-----
+
+#. Update both packages and flush caches.
+#. Apply the database changes (Admin Tools > Maintenance > Analyze Database
+   Structure, or ``vendor/bin/typo3 extension:setup``).
+
+Changes
+-------
+
+- **Focus point.** CTA Banner (image layout), Card Group, Hero Slider, Card
+  Slider, Thumbnails Slider, Carousel, Shift Carousel, Card Stack, Flip Card,
+  Timeline and Mosaic Gallery render their images with ``focus="1"``: an image set to
+  *Focus point* in :guilabel:`Image fitting` is shown uncropped and keeps its
+  focus point in view wherever the element cuts it (Card Group, Card Slider:
+  the 16:9 cut is placed around the point). Images on *Crop* – all existing images,
+  unless the site setting ``images.defaultMode`` is switched to ``focus`` –
+  render exactly as before. See :ref:`ce-focus-point`.
+- **Mosaic Gallery:** the image rules no longer set ``object-position: center``
+  (it was the default anyway), so the focus point can take effect.
+- **No switch** on the Map illustration and the Parallax Slider background
+  (``CropVariants::addToField(…, imageFitting: false)``): they keep only the
+  crop editor.
+- **CTA Banner: Image display "Show whole image".** New option for the
+  image layout: the image is not cut, its column takes the image's shape
+  (``conn-cta-banner--image-whole``, ``--conn-cta-image-fr``). Default stays
+  *Fill the area*, so existing banners are unchanged.
+- Sitepackages overriding ``Templates/ContentElements/CTABanner.html`` or
+  the partials of these elements (``Slide.html``, ``Item.html``,
+  ``Card.html``, ``Face.html``, Timeline layouts): add ``focus="1"`` to
+  ``conn:responsiveImage`` to get the focus point.
+
 .. _upgrade-3-5:
 
 To 3.5.0

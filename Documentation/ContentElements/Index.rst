@@ -11,6 +11,25 @@ what it's technically built on, and its key configurable settings
 (available as FlexForm fields in the backend "Display" tab of each
 element, unless noted otherwise).
 
+.. _ce-focus-point:
+
+Images: crop or focus point
+---------------------------
+
+Photo fields have crops per screen size (Desktop, Tablet, Phone) and, from
+``connetation/t3wtk-base`` 3.6, an :guilabel:`Image fitting` switch per
+image: *Crop* (fixed section, as before) or *Focus point* (the image stays
+whole; where the element has to cut it to fill its box, the marked point
+stays visible). Elements that support the focus point: CTA Banner (image
+layout), Card Group, Hero Slider, Card Slider, Thumbnails Slider, Carousel,
+Shift Carousel, Card Stack, Flip Card (front and back), Timeline and Mosaic
+Gallery. In all other elements an image in Focus point mode is shown
+uncropped. No switch, only the crop: the Map illustration (the map is framed
+around its pins, so the pin is the focus point), the Parallax Slider
+background and the background image in the Appearance tab. Details, the site
+setting ``images.defaultMode`` and why switching it changes no page: see the
+t3wtk-base manual, *Crop or focus point*.
+
 ----
 
 Text & Content
@@ -88,10 +107,10 @@ none — then the Appearance-tab background provides a full-width band.
 Border radius: the shared options (theme, none, small, medium, large, pill),
 applied to the box or, without a box, to the image. Settings are validated by
 ``CtaBannerSettingsProcessor``. No JavaScript. Image display: *Fill the
-area* (default – the image fills its half and is cut to fit) or *Show whole
-image* (nothing is cut; from 768 px the image column takes the shape of the
-image – a portrait gets a narrower column – and text and image are centred
-vertically).
+area* (default – the image fills its half and is cut to fit; supports the
+focus point, see :ref:`ce-focus-point`) or *Show whole image* (nothing is
+cut; from 768 px the image column takes the shape of the image – a portrait
+gets a narrower column – and text and image are centred vertically).
 
 ----
 
@@ -314,7 +333,7 @@ Full-width image slider with text overlay and CTA button — the classic
 "hero banner slider." Each slide: title, subtitle, body, image, link,
 plus optional per-slide text animation and positioning. Key settings:
 autoplay + delay, fade vs. slide effect, height, navigation/pagination
-visibility.
+visibility. Slide images support the focus point (see :ref:`ce-focus-point`).
 
 .. _ce-swiper-slider:
 
@@ -326,7 +345,8 @@ Card Slider
 Responsive card slider with a configurable number of slides visible per
 view — for showcasing multiple items side by side rather than one
 full-width hero at a time. Key settings: slides per view, loop, autoplay
-+ delay, navigation/pagination visibility.
++ delay, navigation/pagination visibility. Slide images support the focus
+point; the 16:9 cut is placed around it (see :ref:`ce-focus-point`).
 
 .. _ce-swiper-parallax-slider:
 
@@ -350,7 +370,7 @@ Thumbnails Slider
 Full-height image slider with an interactive thumbnail strip for direct
 navigation (Swiper's thumbs module, two synced Swiper instances). Key
 settings: height, thumbnails per view, autoplay + delay, lightbox on
-click.
+click. Slide images support the focus point (see :ref:`ce-focus-point`).
 
 ----
 

@@ -21,7 +21,7 @@
                         <f:if condition="{item.imageFile.alternative}"><f:variable name="itemImgAlt" value="{item.imageFile.alternative}" /></f:if>
                         <div class="conn-timeline__image">
                             <conn:aiLabel file="{item.imageFile}">
-                                <conn:responsiveImage image="{item.imageFile}"
+                                <conn:responsiveImage image="{item.imageFile}" focus="1"
                                                     class="img-fluid rounded"
                                                     alt="{itemImgAlt}"
                                                     title="{item.imageFile.title}"

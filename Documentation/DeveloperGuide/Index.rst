@@ -188,6 +188,15 @@ Customising the generated element
   at the bottom wires it to the DOM.
 - **Icon** — replace ``Resources/Public/Icons/<name>-ce.svg`` with your
   SVG (16×16 viewBox recommended).
+- **Focus point** — for an image that fills a box (``object-fit: cover``):
+  give the field crop variants in
+  ``Configuration/TCA/Overrides/zz_crop_variants.php`` and render it with
+  ``<conn:responsiveImage … focus="1" />``. Leave ``focus`` off for logos,
+  icons, avatars and images that must keep a fixed position (see
+  :ref:`ce-focus-point`). Fields whose template does not use the focus
+  point (backgrounds, images positioned by JavaScript) get
+  ``CropVariants::addToField(…, imageFitting: false)``: crop editor only,
+  no switch.
 
 .. _page-module-previews:
 

@@ -12,7 +12,7 @@
         <f:if condition="{settings.openInLightbox}">
             <f:then>
                 <a href="{fullUri}" class="glightbox" data-gallery="carousel-{carouselId}" data-title="{item.title}" data-description="{slideCaption}">
-                    <conn:responsiveImage image="{item.imageFile}"
+                    <conn:responsiveImage image="{item.imageFile}" focus="1"
                                         class="d-block w-100"
                                         alt="{slideImgAlt}"
                                         title="{item.imageFile.title}"
@@ -23,7 +23,7 @@
                 </a>
             </f:then>
             <f:else>
-                <conn:responsiveImage image="{item.imageFile}"
+                <conn:responsiveImage image="{item.imageFile}" focus="1"
                                     class="d-block w-100"
                                     alt="{slideImgAlt}"
                                     title="{item.imageFile.title}"

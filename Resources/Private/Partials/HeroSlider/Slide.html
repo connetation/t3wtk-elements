@@ -16,7 +16,8 @@
                                     widths="640,960,1280,1920,2560,3840"
                                     sizes="100vw"
                                     loading="{f:if(condition: '{isFirst} && {eagerFirst}', then: 'eager', else: 'lazy')}"
-                                    fetchpriority="{f:if(condition: '{isFirst} && {eagerFirst}', then: 'high', else: '')}" />
+                                    fetchpriority="{f:if(condition: '{isFirst} && {eagerFirst}', then: 'high', else: '')}"
+                                    focus="1" />
                 {conn:aiLabel(file: slide.imageFile, labelledByAlt: 1)}
             </div>
         </f:then>

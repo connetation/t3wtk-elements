@@ -51,13 +51,17 @@ $fields = [
     ['tx_conn_t3wtk_elements_domain_model_shift_carousel_item', 'image', $all],
     ['tx_conn_t3wtk_elements_domain_model_stack_card', 'image', $all],
     ['tx_conn_t3wtk_elements_domain_model_timeline_item', 'image', $all],
-    ['tt_content', 'tx_conn_t3wtk_elements_parallax_slider_bg_image', $all],
-    ['tt_content', 'tx_conn_t3wtk_elements_map_illustration_image', $all],
 ];
 
 foreach ($fields as [$table, $column, $ratios]) {
     CropVariants::addToField($table, $column, $ratios);
 }
+
+// No Crop / Focus point switch, always the crop editor: the parallax
+// background is drawn by conn:backgroundVariants, and the map illustration is
+// framed around its pins by map.ts (the pin is the focus point).
+CropVariants::addToField('tt_content', 'tx_conn_t3wtk_elements_parallax_slider_bg_image', $all, imageFitting: false);
+CropVariants::addToField('tt_content', 'tx_conn_t3wtk_elements_map_illustration_image', $all, imageFitting: false);
 
 // Hero / Slider / Thumbs slider: Phone preselects portrait, as before.
 CropVariants::addToField('tx_conn_t3wtk_elements_domain_model_slide_item', 'image', $all, ['sm' => '3:4']);

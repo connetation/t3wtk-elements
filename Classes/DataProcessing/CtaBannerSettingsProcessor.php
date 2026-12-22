@@ -24,6 +24,7 @@ declare(strict_types=1);
 namespace Connetation\T3wtkElements\DataProcessing;
 
 use Connetation\T3wtkBase\Service\ButtonStyleItemsProcFunc;
+use Connetation\T3wtkBase\Utility\ImageMode;
 use Connetation\T3wtkBase\Utility\RadiusOptions;
 use TYPO3\CMS\Core\Imaging\ImageManipulation\CropVariantCollection;
 use TYPO3\CMS\Core\Resource\FileInterface;
@@ -99,7 +100,7 @@ final class CtaBannerSettingsProcessor implements DataProcessorInterface
         $imageFit = $this->pick($raw['imageFit'] ?? null, self::IMAGE_FITS, 'cover');
         $imageStyle = '';
         if ($layout === 'image' && $imageFit === 'whole') {
-            $ratio = $this->imageRatio((array)($processedData['data'] ?? []));
+            $ratio = $this->imageRatio($cObj, (array)($processedData['data'] ?? []));
             if ($ratio !== null) {
                 $imageStyle = '--conn-cta-image-fr: ' . round(max(0.5, min(1.5, $ratio)), 3) . 'fr;';
             }
@@ -125,12 +126,12 @@ final class CtaBannerSettingsProcessor implements DataProcessorInterface
     }
 
     /**
-     * Width / height of the image as shown on desktop: its Desktop crop, or
-     * the whole file.
+     * Width / height of the image as shown on desktop: the whole file in Focus
+     * point mode (ImageMode), else its Desktop crop (or the whole file).
      *
      * @param array<string, mixed> $data the content record
      */
-    private function imageRatio(array $data): ?float
+    private function imageRatio(ContentObjectRenderer $cObj, array $data): ?float
     {
         $collector = GeneralUtility::makeInstance(FileCollector::class);
         $collector->addFilesFromRelation('tt_content', 'image', $data);
@@ -140,7 +141,8 @@ final class CtaBannerSettingsProcessor implements DataProcessorInterface
         }
         $width = (float)$file->getProperty('width');
         $height = (float)$file->getProperty('height');
-        if ($file->hasProperty('crop')) {
+        $site = $cObj->getRequest()->getAttribute('site');
+        if (ImageMode::forFile($file, $site) === ImageMode::CROP && $file->hasProperty('crop')) {
             $area = CropVariantCollection::create((string)$file->getProperty('crop'))->getCropArea('default');
             if (!$area->isEmpty()) {
                 $absolute = $area->makeAbsoluteBasedOnFile($file)->asArray();
