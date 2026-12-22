@@ -25,17 +25,25 @@ namespace Connetation\T3wtkElements\DataProcessing;
 
 use Connetation\T3wtkBase\Service\ButtonStyleItemsProcFunc;
 use Connetation\T3wtkBase\Utility\RadiusOptions;
+use TYPO3\CMS\Core\Imaging\ImageManipulation\CropVariantCollection;
+use TYPO3\CMS\Core\Resource\FileInterface;
 use TYPO3\CMS\Core\Service\FlexFormService;
 use TYPO3\CMS\Core\TypoScript\TypoScriptService;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
 use TYPO3\CMS\Frontend\ContentObject\DataProcessorInterface;
+use TYPO3\CMS\Frontend\Resource\FileCollector;
 
 /**
  * Validated settings for the CTA Banner (conn_cta_banner):
  *
  *   settings.layout        centered | split | image
  *   settings.imagePosition right | left
+ *   settings.imageFit      cover (fill the half, cut to fit) | whole (no cut:
+ *                          the image column takes the image's shape)
+ *   settings.imageStyle    "whole": --conn-cta-image-fr, the image column's
+ *                          share (image width / height, clamped to 0.5–1.5,
+ *                          next to 1.5fr text) – empty otherwise
  *   settings.box           accent | subtle | custom | none
  *   settings.boxStyle      CSS custom properties for the "custom" box
  *                          (background/text colour, #rrggbb or #rrggbbaa with opacity)
@@ -49,6 +57,7 @@ final class CtaBannerSettingsProcessor implements DataProcessorInterface
     private const SETTINGS_FIELD = 'tx_conn_t3wtk_elements_cta_banner_settings';
     private const LAYOUTS = ['centered', 'split', 'image'];
     private const IMAGE_POSITIONS = ['right', 'left'];
+    private const IMAGE_FITS = ['cover', 'whole'];
     private const BOXES = ['accent', 'subtle', 'custom', 'none'];
     private const BUTTON_FALLBACKS = [1 => 'btn btn-primary', 2 => 'btn btn-outline-primary', 3 => 'btn btn-link'];
 
@@ -86,9 +95,21 @@ final class CtaBannerSettingsProcessor implements DataProcessorInterface
             ];
         }
 
+        $layout = $this->pick($raw['layout'] ?? null, self::LAYOUTS, 'centered');
+        $imageFit = $this->pick($raw['imageFit'] ?? null, self::IMAGE_FITS, 'cover');
+        $imageStyle = '';
+        if ($layout === 'image' && $imageFit === 'whole') {
+            $ratio = $this->imageRatio((array)($processedData['data'] ?? []));
+            if ($ratio !== null) {
+                $imageStyle = '--conn-cta-image-fr: ' . round(max(0.5, min(1.5, $ratio)), 3) . 'fr;';
+            }
+        }
+
         $settings = [
-            'layout'        => $this->pick($raw['layout'] ?? null, self::LAYOUTS, 'centered'),
+            'layout'        => $layout,
             'imagePosition' => $this->pick($raw['imagePosition'] ?? null, self::IMAGE_POSITIONS, 'right'),
+            'imageFit'      => $imageFit,
+            'imageStyle'    => $imageStyle,
             'box'           => $box,
             'boxStyle'      => trim($boxStyle),
             'borderRadius'  => RadiusOptions::resolve($raw['borderRadius'] ?? null),
@@ -101,6 +122,34 @@ final class CtaBannerSettingsProcessor implements DataProcessorInterface
         $processedData['buttons'] = $buttons;
 
         return $processedData;
+    }
+
+    /**
+     * Width / height of the image as shown on desktop: its Desktop crop, or
+     * the whole file.
+     *
+     * @param array<string, mixed> $data the content record
+     */
+    private function imageRatio(array $data): ?float
+    {
+        $collector = GeneralUtility::makeInstance(FileCollector::class);
+        $collector->addFilesFromRelation('tt_content', 'image', $data);
+        $file = $collector->getFiles()[0] ?? null;
+        if (!$file instanceof FileInterface) {
+            return null;
+        }
+        $width = (float)$file->getProperty('width');
+        $height = (float)$file->getProperty('height');
+        if ($file->hasProperty('crop')) {
+            $area = CropVariantCollection::create((string)$file->getProperty('crop'))->getCropArea('default');
+            if (!$area->isEmpty()) {
+                $absolute = $area->makeAbsoluteBasedOnFile($file)->asArray();
+                $width = (float)$absolute['width'];
+                $height = (float)$absolute['height'];
+            }
+        }
+
+        return $width > 0 && $height > 0 ? $width / $height : null;
     }
 
     /**

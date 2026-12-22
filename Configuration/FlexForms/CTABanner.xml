@@ -33,6 +33,20 @@
                             </items>
                         </config>
                     </settings.imagePosition>
+                    <settings.imageFit>
+                        <label>LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:cta_banner.image_fit</label>
+                        <description>LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:cta_banner.image_fit.description</description>
+                        <displayCond>FIELD:settings.layout:=:image</displayCond>
+                        <config>
+                            <type>select</type>
+                            <renderType>selectSingle</renderType>
+                            <default>cover</default>
+                            <items>
+                                <numIndex index="0"><label>LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:cta_banner.image_fit.cover</label><value>cover</value></numIndex>
+                                <numIndex index="1"><label>LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:cta_banner.image_fit.whole</label><value>whole</value></numIndex>
+                            </items>
+                        </config>
+                    </settings.imageFit>
                     <settings.box>
                         <label>LLL:EXT:conn_t3wtk_elements/Resources/Private/Language/locallang_be.xlf:cta_banner.box</label>
                         <onChange>reload</onChange>

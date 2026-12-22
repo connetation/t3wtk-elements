@@ -168,10 +168,40 @@
         object-fit: cover;
     }
 
+    // "Show whole image": nothing is cut. The image keeps its own shape;
+    // from 768 px its column gets the share --conn-cta-image-fr (image
+    // width / height, set by CtaBannerSettingsProcessor) next to 1.5fr text,
+    // so a portrait gets a narrower column. Text and image are centred
+    // vertically against each other.
+    &--image-whole {
+        .conn-cta-banner__media {
+            min-height: 0;
+            align-self: center;
+        }
+        .conn-cta-banner__body { align-self: center; }
+
+        .conn-cta-banner__image,
+        .conn-cta-banner__media picture,
+        .conn-cta-banner__media img {
+            position: static;
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: initial;
+        }
+    }
+
     @media (min-width: 768px) {
         &--image {
             grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         }
+        &--image.conn-cta-banner--image-whole {
+            grid-template-columns: minmax(0, 1.5fr) minmax(0, var(--conn-cta-image-fr, 1fr));
+        }
+        &--image-left.conn-cta-banner--image-whole {
+            grid-template-columns: minmax(0, var(--conn-cta-image-fr, 1fr)) minmax(0, 1.5fr);
+        }
+        &--image-whole .conn-cta-banner__media { min-height: 0; }
         &--image .conn-cta-banner__media { order: 2; min-height: 100%; }
         &--image-left .conn-cta-banner__media { order: 0; }
         &--image.conn-cta-banner--box-none .conn-cta-banner__body { padding-inline: var(--conn-space-lg) 0; }

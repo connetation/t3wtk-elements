@@ -1574,6 +1574,18 @@
             <trans-unit id="cta_banner.image_position.left">
                 <source>Left</source>
             </trans-unit>
+            <trans-unit id="cta_banner.image_fit">
+                <source>Image display</source>
+            </trans-unit>
+            <trans-unit id="cta_banner.image_fit.description">
+                <source>Fill the area: the image fills its half of the banner and is cut to fit (crop or focus point decide what stays visible). Show whole image: nothing is cut – the image column takes the shape of the image, so a portrait photo gets a narrower column.</source>
+            </trans-unit>
+            <trans-unit id="cta_banner.image_fit.cover">
+                <source>Fill the area</source>
+            </trans-unit>
+            <trans-unit id="cta_banner.image_fit.whole">
+                <source>Show whole image</source>
+            </trans-unit>
             <trans-unit id="cta_banner.box">
                 <source>Box</source>
             </trans-unit>

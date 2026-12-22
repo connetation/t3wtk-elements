@@ -2074,6 +2074,22 @@
                 <source>Left</source>
                 <target>Links</target>
             </trans-unit>
+            <trans-unit id="cta_banner.image_fit">
+                <source>Image display</source>
+                <target>Bilddarstellung</target>
+            </trans-unit>
+            <trans-unit id="cta_banner.image_fit.description">
+                <source>Fill the area: the image fills its half of the banner and is cut to fit (crop or focus point decide what stays visible). Show whole image: nothing is cut – the image column takes the shape of the image, so a portrait photo gets a narrower column.</source>
+                <target>Fläche füllen: Das Bild füllt seine Hälfte des Banners und wird dafür beschnitten (Zuschnitt oder Fokuspunkt bestimmen, was sichtbar bleibt). Ganzes Bild zeigen: Nichts wird abgeschnitten – die Bildspalte übernimmt das Format des Bildes, ein Hochformat bekommt also eine schmalere Spalte.</target>
+            </trans-unit>
+            <trans-unit id="cta_banner.image_fit.cover">
+                <source>Fill the area</source>
+                <target>Fläche füllen</target>
+            </trans-unit>
+            <trans-unit id="cta_banner.image_fit.whole">
+                <source>Show whole image</source>
+                <target>Ganzes Bild zeigen</target>
+            </trans-unit>
             <trans-unit id="cta_banner.box">
                 <source>Box</source>
                 <target>Box</target>

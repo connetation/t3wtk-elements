@@ -20,11 +20,12 @@
 <f:if condition="{layout} == 'image' && !{images.0}"><f:variable name="layout">centered</f:variable></f:if>
 <f:variable name="imageLeft"></f:variable>
 <f:if condition="{layout} == 'image' && {settings.imagePosition} == 'left'"><f:variable name="imageLeft"> conn-cta-banner--image-left</f:variable></f:if>
+<f:if condition="{layout} == 'image' && {settings.imageFit} == 'whole'"><f:variable name="imageLeft">{imageLeft} conn-cta-banner--image-whole</f:variable></f:if>
 <f:variable name="headlinePosition"></f:variable>
 <f:if condition="{layout} == 'centered'"><f:variable name="headlinePosition">ce-headline-center</f:variable></f:if>
 
 <div class="conn-cta-banner conn-cta-banner--{layout} conn-cta-banner--box-{settings.box}{imageLeft}"
-     data-radius="{settings.borderRadius}" style="{settings.boxStyle}">
+     data-radius="{settings.borderRadius}" style="{settings.boxStyle} {settings.imageStyle}">
     <f:if condition="{layout} == 'image'">
         <div class="conn-cta-banner__media">
             <conn:responsiveImage image="{images.0}"

@@ -87,7 +87,11 @@ colour with opacity; outline and link buttons follow the text colour), or
 none — then the Appearance-tab background provides a full-width band.
 Border radius: the shared options (theme, none, small, medium, large, pill),
 applied to the box or, without a box, to the image. Settings are validated by
-``CtaBannerSettingsProcessor``. No JavaScript.
+``CtaBannerSettingsProcessor``. No JavaScript. Image display: *Fill the
+area* (default – the image fills its half and is cut to fit) or *Show whole
+image* (nothing is cut; from 768 px the image column takes the shape of the
+image – a portrait gets a narrower column – and text and image are centred
+vertically).
 
 ----
 
