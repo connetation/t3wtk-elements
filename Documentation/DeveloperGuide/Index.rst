@@ -195,7 +195,9 @@ Customising the generated element
   the :guilabel:`Image fitting` switch comes with it (see
   :ref:`ce-focus-point`). ``$selectedRatios`` preselects the shapes, e.g.
   ``['default' => '16:9']``. For an image positioned otherwise (e.g. by
-  JavaScript) pass ``imageFitting: false``: crop editor only.
+  JavaScript) pass ``imageFitting: false``: crop editor only. Do not set
+  ``object-position`` on an ``object-fit: cover`` image, it would override
+  the focus point; with ``object-fit: contain`` set it to ``center``.
 
 .. _page-module-previews:
 

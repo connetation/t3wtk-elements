@@ -83,6 +83,7 @@
         margin: 0 auto 1rem;
         aspect-ratio: 360 / 452;
         object-fit: contain;
+        object-position: center;
     }
 
     &__photo-placeholder {
@@ -267,7 +268,9 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
-        object-position: top;
+
+        // Without a focus point (conn:responsiveImage) show the top: faces.
+        &:not([style*="--conn-focus:"]) { object-position: top; }
     }
 
     &__thumb-placeholder {
@@ -393,6 +396,7 @@
         width: 100%;
         height: 100%;
         object-fit: contain;
+        object-position: center;
         padding: var(--conn-space-sm);
         transition: transform 0.45s ease, filter 0.5s ease;
     }
@@ -685,6 +689,7 @@
         width: 42%;
         height: 94%;
         object-fit: contain;
+        object-position: center;
         z-index: 2;
         filter: drop-shadow(0 16px 20px rgba(0, 0, 0, 0.35));
         pointer-events: none;

@@ -6,6 +6,23 @@
 Upgrading
 =========
 
+.. _upgrade-3-9-1:
+
+To 3.9.1
+========
+
+Update together with ``connetation/t3wtk-base`` 3.6.2. No data migration and
+no template changes; flush caches.
+
+- **Focus point stays in view.** Elements that trim an image to their own box
+  (e.g. Hero Slider) now keep the focus point visible, also with the shape
+  *Original*; before, they always trimmed around the centre. Images that
+  already have a focus point can therefore show a different section. Images
+  in Crop mode or without a point are unchanged.
+- **Mosaic Gallery, People, Carousel:** stylesheets adapted to it. A
+  sitepackage rule that sets ``object-position`` on an image still wins over
+  the focus point.
+
 .. _upgrade-3-9:
 
 To 3.9.0

@@ -23,7 +23,9 @@ point* (mark the most important point and choose a shape per screen size;
 on save the sections are cut around the point). Both end up as normal
 crops, so every element with crops per screen size uses them – including
 backgrounds (Parallax Slider, Appearance tab) and sitepackage overrides of
-the templates. Shapes are preselected per element: Card Group 16:9, the
+the templates. Where an element trims the image once more to its own box
+(e.g. Hero Slider), the focus point stays in view (from t3wtk-base 3.6.2).
+Shapes are preselected per element: Card Group 16:9, the
 sliders' Phone 3:4. Only the Map illustration has no switch (crop only): the
 map is framed around its pins, so the pin is the focus point. Details and
 the site setting ``images.defaultMode``: see the t3wtk-base manual, *Crop
@@ -333,6 +335,28 @@ Full-width image slider with text overlay and CTA button — the classic
 plus optional per-slide text animation and positioning. Key settings:
 autoplay + delay, fade vs. slide effect, height, navigation/pagination
 visibility.
+
+**Image size:** 3840 × 1200 px is a good size for the default height (50 % of
+the window). The slider delivers at most 3840 px (4K); smaller screens get
+smaller versions of the same upload, so nobody loads more than needed. A
+1920 px image is enlarged on every wider screen and looks soft there.
+
+**What is visible:** the slide is as wide as the window and its height follows
+the window height, so the image is trimmed differently on every screen. Of a
+3840 × 1200 px image at the default height:
+
+==================  ==============  ======================
+Window              Slide           Image height visible
+==================  ==============  ======================
+2560 × 1080 px      2560 × 540 px   68 %
+3440 × 1440 px      3440 × 720 px   67 %
+3840 × 2160 px      3840 × 1080 px  90 %
+5120 × 1440 px      5120 × 720 px   45 %
+==================  ==============  ======================
+
+Keep the important part within about 45 % of the image height and set the
+focus point on it (:ref:`ce-focus-point`): it then stays in view on every
+screen. Without a focus point the image is trimmed evenly around its centre.
 
 .. _ce-swiper-slider:
 
