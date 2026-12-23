@@ -22,6 +22,10 @@ no template changes; flush caches.
 - **Mosaic Gallery, People, Carousel:** stylesheets adapted to it. A
   sitepackage rule that sets ``object-position`` on an image still wins over
   the focus point.
+- **Logo Wall, marquee:** no more gap at the end of a round when fewer logos
+  are set than fit across the wall (e.g. 10 per screen with 8 logos, or the
+  fixed width on wide screens). The logos are repeated as often as needed;
+  the speed stays the same.
 
 .. _upgrade-3-9:
 

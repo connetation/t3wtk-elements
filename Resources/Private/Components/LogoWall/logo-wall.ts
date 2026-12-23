@@ -20,7 +20,8 @@
 /**
  * Connetation Elements – Logo Wall
  * Grid: GSAP stagger entrance on scroll.
- * Marquee: duplicates items for seamless infinite scroll; pauses on hover.
+ * Marquee: repeats the items as often as the wall's width needs for a
+ * seamless infinite scroll; pauses on hover.
  */
 
 import { gsap } from 'gsap';
@@ -52,13 +53,29 @@ class LogoWall {
         const track = this.el.querySelector<HTMLElement>(LogoWall.TRACK_SEL);
         if (!track) return;
 
-        // Duplicate original items so the marquee loops seamlessly at -50%
         const originals = Array.from(track.querySelectorAll<HTMLElement>(LogoWall.ITEM_SEL));
-        originals.forEach(item => track.appendChild(item.cloneNode(true)));
+        if (!originals.length) return;
 
-        // Set animation duration from data attribute (seconds)
+        // Seconds for one pass of the original items
         const speed = parseInt(this.el.dataset.speed || '30', 10);
-        this.el.style.setProperty('--conn-marquee-duration', `${speed}s`);
+        const append = (): void => originals.forEach(item => track.appendChild(item.cloneNode(true)));
+
+        // The track consists of two equal halves and loops at -50%. Each half
+        // must be at least as wide as the wall, else the end of the loop shows
+        // a gap: repeat the items per half until it is. The duration grows
+        // with it, so the logos keep their speed.
+        let repeats = 0;
+        const fill = (): void => {
+            const itemsWidth = originals.reduce((sum, item) => sum + item.getBoundingClientRect().width, 0);
+            // -0.01: rounding must not add a repeat when the items fit exactly
+            const needed = itemsWidth > 0 ? Math.max(1, Math.ceil(this.el.clientWidth / itemsWidth - 0.01)) : 1;
+            if (needed <= repeats) return;
+            for (let sets = repeats === 0 ? 1 : repeats * 2; sets < needed * 2; sets++) append();
+            repeats = needed;
+            this.el.style.setProperty('--conn-marquee-duration', `${speed * repeats}s`);
+        };
+        fill();
+        new ResizeObserver(fill).observe(this.el);
 
         this.el.addEventListener('mouseenter', () => this.el.classList.add('conn-logo-wall--paused'));
         this.el.addEventListener('mouseleave', () => this.el.classList.remove('conn-logo-wall--paused'));
