@@ -162,9 +162,9 @@ causes an "Unknown column" SQL error when saving the element in the
 backend.
 
 #. **Build assets** — ``npm run build`` locally, or via DDEV as above.
-#. **Flush TYPO3 caches** — Admin Tools > Maintenance > Flush all caches,
+#. **Flush TYPO3 caches** — System > Maintenance > Flush all caches,
    so TYPO3 picks up the new TCA and SQL definitions.
-#. **Apply database schema** *(with-items elements only)* — Admin Tools >
+#. **Apply database schema** *(with-items elements only)* — System >
    Maintenance > Analyze Database Structure > apply changes. Skipping
    this step leaves the new column missing from the database, causing a
    ``SQL error: Unknown column '...' in 'INSERT INTO'`` when saving.

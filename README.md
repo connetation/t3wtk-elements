@@ -162,11 +162,11 @@ ddev exec "cd /var/www/html/vendor/connetation/t3wtk-elements && npm run build"
 
 **2. Flush TYPO3 caches** — so TYPO3 picks up the new TCA and SQL definitions
 
-Admin Tools → Maintenance → Flush all caches
+System → Maintenance → Flush all caches
 
 **3. Apply database schema** *(with-items elements only)*
 
-Admin Tools → Maintenance → Analyze Database Structure → apply changes
+System → Maintenance → Analyze Database Structure → apply changes
 
 Skipping step 3 leaves the new column missing from the database, which causes `SQL error: Unknown column '...' in 'INSERT INTO'` when saving the element.
 

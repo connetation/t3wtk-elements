@@ -36,7 +36,7 @@ Steps
 -----
 
 #. Update both packages and flush caches.
-#. Apply the database changes (Admin Tools > Maintenance > Analyze Database
+#. Apply the database changes (System > Maintenance > Analyze Database
    Structure, or ``vendor/bin/typo3 extension:setup``).
 
 Changes
@@ -91,7 +91,7 @@ Steps
 -----
 
 #. Update the package and flush caches.
-#. Apply the database changes (Admin Tools > Maintenance > Analyze Database
+#. Apply the database changes (System > Maintenance > Analyze Database
    Structure, or ``vendor/bin/typo3 extension:setup``).
 
 Changes
